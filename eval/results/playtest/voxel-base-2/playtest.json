@@ -1,0 +1,92 @@
+{
+  "workspace": "voxel-base-2/ws",
+  "url": "index.html",
+  "seconds": 11.927,
+  "canvas": {
+    "width": 960,
+    "height": 540,
+    "contexts": [
+      "2d"
+    ]
+  },
+  "hookKeys": null,
+  "fps": 56.6,
+  "consoleErrors": [],
+  "pageErrors": [
+    "The root document of this element is not valid for pointer lock."
+  ],
+  "shots": [
+    {
+      "name": "spawn",
+      "file": "shot-00-spawn.png",
+      "colors": 104,
+      "topShare": 0.422,
+      "meanLuma": 124.8,
+      "changeFromPrevious": null
+    },
+    {
+      "name": "walk-forward",
+      "file": "shot-01-walk-forward.png",
+      "colors": 53,
+      "topShare": 0.337,
+      "meanLuma": 127.9,
+      "changeFromPrevious": 26.78
+    },
+    {
+      "name": "turn-right",
+      "file": "shot-02-turn-right.png",
+      "colors": 53,
+      "topShare": 0.337,
+      "meanLuma": 127.9,
+      "changeFromPrevious": 0
+    },
+    {
+      "name": "jump",
+      "file": "shot-03-jump.png",
+      "colors": 48,
+      "topShare": 0.601,
+      "meanLuma": 154.3,
+      "changeFromPrevious": 40.14
+    },
+    {
+      "name": "look-down",
+      "file": "shot-04-look-down.png",
+      "colors": 53,
+      "topShare": 0.337,
+      "meanLuma": 127.9,
+      "changeFromPrevious": 40.14
+    },
+    {
+      "name": "break",
+      "file": "shot-05-break.png",
+      "colors": 53,
+      "topShare": 0.337,
+      "meanLuma": 127.9,
+      "changeFromPrevious": 0
+    },
+    {
+      "name": "place",
+      "file": "shot-07-place.png",
+      "colors": 53,
+      "topShare": 0.337,
+      "meanLuma": 127.9,
+      "changeFromPrevious": 0.2
+    },
+    {
+      "name": "strafe",
+      "file": "shot-08-strafe.png",
+      "colors": 54,
+      "topShare": 0.425,
+      "meanLuma": 121.6,
+      "changeFromPrevious": 21.84
+    },
+    {
+      "name": "idle-3s",
+      "file": "shot-09-idle-3s.png",
+      "colors": 54,
+      "topShare": 0.425,
+      "meanLuma": 121.6,
+      "changeFromPrevious": 0
+    }
+  ]
+}

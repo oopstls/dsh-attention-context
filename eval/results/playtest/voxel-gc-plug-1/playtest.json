@@ -1,0 +1,90 @@
+{
+  "workspace": "voxel-gc-plug-1/ws",
+  "url": "index.html",
+  "seconds": 14.489,
+  "canvas": {
+    "width": 960,
+    "height": 540,
+    "contexts": [
+      "2d"
+    ]
+  },
+  "hookKeys": null,
+  "fps": 20.5,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "shots": [
+    {
+      "name": "spawn",
+      "file": "shot-00-spawn.png",
+      "colors": 51,
+      "topShare": 0.373,
+      "meanLuma": 102.4,
+      "changeFromPrevious": null
+    },
+    {
+      "name": "walk-forward",
+      "file": "shot-01-walk-forward.png",
+      "colors": 44,
+      "topShare": 0.41,
+      "meanLuma": 84.5,
+      "changeFromPrevious": 20.07
+    },
+    {
+      "name": "turn-right",
+      "file": "shot-02-turn-right.png",
+      "colors": 44,
+      "topShare": 0.41,
+      "meanLuma": 84.5,
+      "changeFromPrevious": 0
+    },
+    {
+      "name": "jump",
+      "file": "shot-03-jump.png",
+      "colors": 55,
+      "topShare": 0.394,
+      "meanLuma": 102.9,
+      "changeFromPrevious": 21.34
+    },
+    {
+      "name": "look-down",
+      "file": "shot-04-look-down.png",
+      "colors": 44,
+      "topShare": 0.41,
+      "meanLuma": 84.5,
+      "changeFromPrevious": 21.34
+    },
+    {
+      "name": "break",
+      "file": "shot-05-break.png",
+      "colors": 67,
+      "topShare": 0.387,
+      "meanLuma": 85.6,
+      "changeFromPrevious": 1.23
+    },
+    {
+      "name": "place",
+      "file": "shot-07-place.png",
+      "colors": 67,
+      "topShare": 0.387,
+      "meanLuma": 85.6,
+      "changeFromPrevious": 0.33
+    },
+    {
+      "name": "strafe",
+      "file": "shot-08-strafe.png",
+      "colors": 67,
+      "topShare": 0.375,
+      "meanLuma": 85.3,
+      "changeFromPrevious": 6.15
+    },
+    {
+      "name": "idle-3s",
+      "file": "shot-09-idle-3s.png",
+      "colors": 67,
+      "topShare": 0.375,
+      "meanLuma": 85.3,
+      "changeFromPrevious": 0
+    }
+  ]
+}

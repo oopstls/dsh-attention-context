@@ -1,0 +1,92 @@
+{
+  "workspace": "voxel-gc-base-2/ws",
+  "url": "index.html",
+  "seconds": 14.48,
+  "canvas": {
+    "width": 960,
+    "height": 540,
+    "contexts": [
+      "2d"
+    ]
+  },
+  "hookKeys": null,
+  "fps": 26.7,
+  "consoleErrors": [],
+  "pageErrors": [
+    "The root document of this element is not valid for pointer lock."
+  ],
+  "shots": [
+    {
+      "name": "spawn",
+      "file": "shot-00-spawn.png",
+      "colors": 45,
+      "topShare": 0.66,
+      "meanLuma": 167.5,
+      "changeFromPrevious": null
+    },
+    {
+      "name": "walk-forward",
+      "file": "shot-01-walk-forward.png",
+      "colors": 46,
+      "topShare": 0.388,
+      "meanLuma": 129.6,
+      "changeFromPrevious": 53.35
+    },
+    {
+      "name": "turn-right",
+      "file": "shot-02-turn-right.png",
+      "colors": 46,
+      "topShare": 0.388,
+      "meanLuma": 129.6,
+      "changeFromPrevious": 0.01
+    },
+    {
+      "name": "jump",
+      "file": "shot-03-jump.png",
+      "colors": 51,
+      "topShare": 0.523,
+      "meanLuma": 156.7,
+      "changeFromPrevious": 40.91
+    },
+    {
+      "name": "look-down",
+      "file": "shot-04-look-down.png",
+      "colors": 46,
+      "topShare": 0.388,
+      "meanLuma": 129.6,
+      "changeFromPrevious": 40.9
+    },
+    {
+      "name": "break",
+      "file": "shot-05-break.png",
+      "colors": 46,
+      "topShare": 0.388,
+      "meanLuma": 129.6,
+      "changeFromPrevious": 0.01
+    },
+    {
+      "name": "place",
+      "file": "shot-07-place.png",
+      "colors": 45,
+      "topShare": 0.388,
+      "meanLuma": 129.6,
+      "changeFromPrevious": 0.79
+    },
+    {
+      "name": "strafe",
+      "file": "shot-08-strafe.png",
+      "colors": 80,
+      "topShare": 0.378,
+      "meanLuma": 130.5,
+      "changeFromPrevious": 26.58
+    },
+    {
+      "name": "idle-3s",
+      "file": "shot-09-idle-3s.png",
+      "colors": 78,
+      "topShare": 0.378,
+      "meanLuma": 130.5,
+      "changeFromPrevious": 0.02
+    }
+  ]
+}

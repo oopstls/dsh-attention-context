@@ -1,0 +1,8 @@
+{
+ "levels": {
+  "e1m1": "name: Gatehouse\nsky: #8FA9C8\nfog: 8 46\nambient: 0.24\nfacing: E\ngrid:\n####################\n#......#....g.....h#\n#..P...D......#...##\n#......#....L..#...#\n###D####...........#\n#..b...#####R#######\n#..g...#....g......#\n#......#..........E#\n#..r...#...L.......#\n####################\n",
+  "e1m2": "name: Armory\nsky: #9AA0A8\nfog: 6 40\nambient: 0.2\nfacing: S\ngrid:\nMMMMMMMMMMMMMMMMMMMMMMMMMM\nM.P......M.......s......?M\nM........D..............MM\nM...2....M....S.....g...MM\nM........MMMMMMDMMMMMMMMMM\nMMMMDMMMMM.......M.......M\nM........M...g...Y...L...M\nM..y..S..D.......M.....E.M\nM........M...s...M.......M\nMMMMMMMMMMMMMMMMMMMMMMMMMM\n",
+  "e1m3": "name: Foundry\nsky: #B08A6A\nfog: 5 36\nambient: 0.16\nfacing: E\ngrid:\nBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB\nB.P....B......L.......B......B\nB......B..c.......c...D..3...B\nB......D..............B......B\nB...a..B..L.......L...BBBBRBBB\nBBBDBBBB..............B......B\nB......B..c.......g...B..o...B\nB..h...BBBBBBBDBBBBBBBB......B\nB......B......L.......B..c...B\nB..r...D..........s...R....E.B\nBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB\n"
+ },
+ "e1m4": "name: Keep\nsky: #6E7F99\nfog: 6 42\nambient: 0.18\nfacing: N\ngrid:\nMMMMMMMMMMMMMMMMMMMMMMMM\nM....M.....L.....M....EM\nM.c..M...........Y.....M\nM....R..w.....w..M..a..M\nM....M...........MMMMMMM\nMMDMMMMMMMRMMMMMMM.....M\nM.........g......D..y..M\nM..h..L.......g..M.....M\nM.....?..........M..o..M\nMMMMMMMMMDMMMMMMMMMMMMMM\nM...r...M.......c......M\nM.......D..3...........M\nM...P...M.......L...b..M\nMMMMMMMMMMMMMMMMMMMMMMMM\n"
+}

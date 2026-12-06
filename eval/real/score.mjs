@@ -227,13 +227,16 @@ if (scenario.startsWith('X:')) {
   // Long tasks with per-turn workspace snapshots (SNAPSHOT=1): score every turn's state against what
   // should hold at that turn (cached in turn-checks.json, as it takes a while).
   const snaps = path.join(run, 'snapshots')
-  if (scenario === 'X:voxel' && fs.existsSync(snaps)) {
+  const perTurnVerifier = { 'X:voxel': ['verify_voxel.mjs'], 'X:fps': ['verify_fps.mjs', '--browser'] }[scenario]
+  if (perTurnVerifier !== undefined && fs.existsSync(snaps)) {
     const cache = path.join(run, 'turn-checks.json')
     const byTurn = fs.existsSync(cache) ? JSON.parse(fs.readFileSync(cache, 'utf8')) : {}
     for (const k of fs.readdirSync(snaps).map(Number).filter(Number.isFinite).sort((a, b) => a - b)) {
       if (byTurn[k] !== undefined) continue
-      const out = JSON.parse(execFileSync('node', [path.join(path.dirname(new URL(import.meta.url).pathname), '../tasks/verify_voxel.mjs'), path.join(snaps, String(k)), '--turn', String(k), '--json'], { maxBuffer: 1 << 26 }).toString().trim().split('\n').at(-1))
+      const [script, ...extra] = perTurnVerifier
+      const out = JSON.parse(execFileSync('node', [path.join(path.dirname(new URL(import.meta.url).pathname), '../tasks', script), path.join(snaps, String(k)), '--turn', String(k), '--json', ...extra], { maxBuffer: 1 << 26 }).toString().trim().split('\n').at(-1))
       byTurn[k] = { passed: out.passed, total: out.total, ids: Object.keys(out.checks), failed: Object.keys(out.checks).filter(c => !out.checks[c]) }
+      fs.writeFileSync(cache, JSON.stringify(byTurn, null, 1))
     }
     fs.writeFileSync(cache, JSON.stringify(byTurn, null, 1))
     answers.perTurn = Object.fromEntries(Object.entries(byTurn).map(([k, v]) => [k, `${v.passed}/${v.total}`]))
@@ -251,6 +254,18 @@ if (scenario.startsWith('X:')) {
   const out = JSON.parse(execFileSync('python3', [path.join(path.dirname(new URL(import.meta.url).pathname), '../tasks/verify.py'), scenario.slice(2), path.join(run, 'ws'), path.join(run, 'final.txt')]).toString())
   answers.checks = `${out.passed}/${out.total}`
   answers.failed = Object.entries(out.checks).filter(([, v]) => v === false).map(([key]) => key)
+  if (scenario === 'X:fps') {
+    // Fixed views and a recorded play session of the final build (eval/real/showcase.mjs).
+    const dir = path.join(run, 'showcase')
+    if (!fs.existsSync(path.join(dir, 'showcase.json'))) {
+      try { execFileSync('node', [path.join(path.dirname(new URL(import.meta.url).pathname), 'showcase.mjs'), path.join(run, 'ws'), dir], { stdio: 'ignore', timeout: 300_000 }) } catch { /* recorded below as missing */ }
+    }
+    const sc = fs.existsSync(path.join(dir, 'showcase.json')) ? JSON.parse(fs.readFileSync(path.join(dir, 'showcase.json'), 'utf8')) : null
+    answers.showcase = sc === null ? 'missing' : {
+      play: sc.play?.summary ?? sc.play?.error ?? null, fps: sc.play?.fps ?? null, pageErrors: sc.play?.pageErrors?.length ?? null,
+      suspiciousViews: Object.entries(sc.views).filter(([, v]) => v.error || v.black > 0 || (v.centreSky ?? 0) > 0.5 || v.colours < 16).map(([k]) => k),
+    }
+  }
 }
 
 if (scenario === 'M1') {

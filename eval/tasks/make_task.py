@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build an evaluation task workspace: make_task.py <task> <dir> (billing, triage, session, marathon, voxel, or a suite.py task). Deterministic."""
+"""Build an evaluation task workspace: make_task.py <task> <dir> (billing, triage, session, marathon, voxel, fps, or a suite.py task). Deterministic."""
 import json, os, random, sys, textwrap
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -471,7 +471,12 @@ def voxel(root):
     import voxel as v
     v.build(root, write)
 
-TASKS = {'billing': billing, 'triage': triage, 'session': session, 'marathon': marathon, 'voxel': voxel}
+def fps(root):
+    import fps as f
+    f.build(root, write)
+
+
+TASKS = {'billing': billing, 'triage': triage, 'session': session, 'marathon': marathon, 'voxel': voxel, 'fps': fps}
 import suite as _suite
 TASKS.update({name: (lambda f: lambda root: f(root, write))(f) for name, f in _suite.TASKS.items()})
 
