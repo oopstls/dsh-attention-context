@@ -21,8 +21,9 @@ const textOf = c => (typeof c === 'string' ? c : c.type === 'text' ? c.text : c.
 function kind(body) {
   const last = body.messages?.at(-1)
   const t = last ? blocksOf(last).map(textOf).join('') : ''
-  if (t.includes('acting as the context tidier')) return 'tidy'
-  if (t.includes('acting as the context compactor')) return 'compact'
+  // attention-context (and its predecessor context-blocks) auxiliary calls.
+  if (t.includes('acting as the attention-context tidier') || t.includes('acting as the context tidier')) return 'tidy'
+  if (t.includes('acting as the attention-context compactor') || t.includes('acting as the context compactor')) return 'compact'
   // DSH's own compaction-basic summary call (the full-prefix compaction arm).
   if (t.includes('acting as a compaction engine')) return 'compact-host'
   if (!body.tools?.length) return 'aux'
@@ -64,6 +65,9 @@ let firstMainInput
 let turn = 0, peakContext = 0
 const mainInputs = []
 const priced = []
+// Per human turn: requests and tokens of every kind (auxiliary calls between turns count to the turn
+// before them), and the main context size at the turn's last request.
+const perTurn = []
 for (const f of files) {
   const n = f.slice(0, 4)
   const { body } = JSON.parse(fs.readFileSync(path.join(wire, f), 'utf8'))
@@ -74,6 +78,11 @@ for (const f of files) {
   const lastText = body.messages?.at(-1)?.role === 'user' ? blocksOf(body.messages.at(-1)).map(textOf).join('') : ''
   const turnStart = k === 'main' && turn < turnPrompts.length && lastText.includes(turnPrompts[turn])
   if (turnStart) turn += 1
+  const pt = (perTurn[Math.max(0, turn - 1)] ??= { turn: Math.max(1, turn), main: 0, aux: 0, input: 0, cacheRead: 0, output: 0, auxInput: 0, auxCacheRead: 0, auxOutput: 0, peakContext: 0, endContext: 0 })
+  if (k === 'main') pt.main += 1; else pt.aux += 1
+  pt.input += (u.input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0); pt.cacheRead += u.cache_read_input_tokens ?? 0; pt.output += u.output_tokens ?? 0
+  if (k !== 'main') { pt.auxInput += (u.input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0); pt.auxCacheRead += u.cache_read_input_tokens ?? 0; pt.auxOutput += u.output_tokens ?? 0 }
+  if (k === 'main') { const ctx = (u.input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0); pt.peakContext = Math.max(pt.peakContext, ctx); pt.endContext = ctx }
   priced.push({ input: (u.input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0), cacheRead: u.cache_read_input_tokens ?? 0, output: u.output_tokens ?? 0, turnStart })
   if (k === 'main') {
     peakContext = Math.max(peakContext, (u.input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0))
@@ -123,8 +132,8 @@ const blockItems = calls.filter(c => c.name === 'context_block').flatMap(c => c.
 // Plugin records.
 const logFile = execFileSync('bash', ['-c', `ls ${JSON.stringify(run)}/home/sessions/*/*/session.v4.jsonl.zstd | head -1`]).toString().trim()
 const records = execFileSync('zstd', ['-dc', logFile], { maxBuffer: 1 << 28 }).toString().split('\n').filter(Boolean).map(l => JSON.parse(l))
-  .filter(e => String(e.type).startsWith('plugin:context-blocks/'))
-const rec = type => records.filter(e => e.type === `plugin:context-blocks/${type}`).map(e => e.data)
+  .filter(e => /^plugin:(attention-context|context-blocks)\//.test(String(e.type)))
+const rec = type => records.filter(e => e.type === `plugin:attention-context/${type}` || e.type === `plugin:context-blocks/${type}`).map(e => e.data)
 const blocks = rec('block').filter(b => b.auto !== 'recall')
 const folded = rec('folded')
 const decides = rec('decide')
@@ -132,7 +141,7 @@ const decides = rec('decide')
 // What the final context still carries.
 const factStrings = f => [f.code, f.budget, f.engineer, `week ${f.week}`]
 const finalText = (lastMain?.messages ?? []).map(m => blocksOf(m).map(textOf).join('\n')).join('\n')
-const placeholders = [...finalText.matchAll(/\[(?:Folded|Compacted) block B\d+[^\n]*\n[\s\S]*?(?:Original kept in the session log|Exact original text)[^\n]*/gu)].map(m => m[0])
+const placeholders = [...finalText.matchAll(/\[(?:Folded|Compacted) block B\d+[^\n]*\n[\s\S]*?(?:Original kept in the session log|Exact original text|Covers blocks|context_recall)[^\n]*/gu)].map(m => m[0])
 // Over all placeholders together: a later block may name cities whose facts an earlier one holds.
 let mentioned = 0, kept = 0
 for (const p of [placeholders.join('\n')].filter(Boolean)) {
@@ -204,6 +213,29 @@ if (scenario === 'Q3') {
 
 if (scenario.startsWith('X:')) {
   fs.writeFileSync(path.join(run, 'answers.json'), JSON.stringify(finals))
+  // Long tasks with per-turn workspace snapshots (SNAPSHOT=1): score every turn's state against what
+  // should hold at that turn (cached in turn-checks.json, as it takes a while).
+  const snaps = path.join(run, 'snapshots')
+  if (scenario === 'X:voxel' && fs.existsSync(snaps)) {
+    const cache = path.join(run, 'turn-checks.json')
+    const byTurn = fs.existsSync(cache) ? JSON.parse(fs.readFileSync(cache, 'utf8')) : {}
+    for (const k of fs.readdirSync(snaps).map(Number).filter(Number.isFinite).sort((a, b) => a - b)) {
+      if (byTurn[k] !== undefined) continue
+      const out = JSON.parse(execFileSync('node', [path.join(path.dirname(new URL(import.meta.url).pathname), '../tasks/verify_voxel.mjs'), path.join(snaps, String(k)), '--turn', String(k), '--json'], { maxBuffer: 1 << 26 }).toString().trim().split('\n').at(-1))
+      byTurn[k] = { passed: out.passed, total: out.total, ids: Object.keys(out.checks), failed: Object.keys(out.checks).filter(c => !out.checks[c]) }
+    }
+    fs.writeFileSync(cache, JSON.stringify(byTurn, null, 1))
+    answers.perTurn = Object.fromEntries(Object.entries(byTurn).map(([k, v]) => [k, `${v.passed}/${v.total}`]))
+    // A check that passed at some turn and fails at a later one (same expectations) is a regression.
+    const seen = new Map()
+    const regressions = new Set()
+    for (const [k, v] of Object.entries(byTurn).sort((a, b) => a[0] - b[0])) {
+      const failed = new Set(v.failed)
+      for (const [id, passedAt] of seen) if (failed.has(id) && passedAt < Number(k)) regressions.add(id)
+      for (const id of v.ids ?? []) if (!failed.has(id) && !seen.has(id)) seen.set(id, Number(k))
+    }
+    answers.regressions = [...regressions]
+  }
   fs.writeFileSync(path.join(run, 'final.txt'), finals.at(-1) ?? '')
   const out = JSON.parse(execFileSync('python3', [path.join(path.dirname(new URL(import.meta.url).pathname), '../tasks/verify.py'), scenario.slice(2), path.join(run, 'ws'), path.join(run, 'final.txt')]).toString())
   answers.checks = `${out.passed}/${out.total}`
@@ -239,11 +271,13 @@ const finalDecision = b => decides.findLast(d => d.blockId === b.blockId)?.decis
 const blockStats = {
   total: blocks.length,
   folded: foldedIds.size,
-  kept: blocks.filter(b => !foldedIds.has(b.blockId) && finalDecision(b) === 'keep').length,
-  queuedAtEnd: blocks.filter(b => !foldedIds.has(b.blockId) && finalDecision(b) === 'fold').length,
-  candidateAtEnd: blocks.filter(b => !foldedIds.has(b.blockId) && finalDecision(b) === undefined).length,
-  globalCompactions: folded.filter(f => f.trigger === 'global').length,
+  unfoldedAtEnd: blocks.filter(b => !foldedIds.has(b.blockId) && finalDecision(b) === 'unfolded').length,
+  byTrigger: folded.reduce((m, f) => ({ ...m, [f.trigger]: (m[f.trigger] ?? 0) + 1 }), {}),
+  globalCompactions: folded.filter(f => f.trigger === 'global' || f.trigger === 'overflow').length,
+  shadowedTokens: folded.reduce((s, f) => s + (f.shadowedTokens ?? 0), 0),
+  placeholderTokens: folded.reduce((s, f) => s + (f.placeholderTokens ?? 0), 0),
 }
+const hostCompactions = tokens['compact-host']?.requests ?? 0
 const totalInput = Object.values(tokens).reduce((s, t) => s + t.input, 0)
 const totalCacheRead = Object.values(tokens).reduce((s, t) => s + t.cacheRead, 0)
 
@@ -256,6 +290,8 @@ const result = {
   cacheHitRate: totalInput + totalCacheRead === 0 ? 0 : Number((totalCacheRead / (totalInput + totalCacheRead)).toFixed(3)),
   totalOutput: Object.values(tokens).reduce((s, t) => s + t.output, 0),
   peakContext,
+  hostCompactions,
+  perTurn,
   meanContext: Math.round(mainInputs.reduce((a, b) => a + b, 0) / Math.max(1, mainInputs.length)),
   usdWarm: usd(false),
   usdCold: usd(true),

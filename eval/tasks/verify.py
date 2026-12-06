@@ -114,7 +114,15 @@ print(json.dumps(totals))
 if __name__ == '__main__':
     task, root, answer_file = sys.argv[1:4]
     answer = open(answer_file).read() if os.path.exists(answer_file) else ''
-    if task == 'marathon':
+    if task == 'voxel':
+        # Hidden tests run under Node (eval/tasks/verify_voxel.mjs); the handover answers come from answers.json.
+        answers_file = os.path.join(os.path.dirname(answer_file), 'answers.json')
+        out = subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'verify_voxel.mjs'), root, '--json']
+                             + (['--answers', answers_file] if os.path.exists(answers_file) else []), capture_output=True, text=True, timeout=900)
+        result = json.loads(out.stdout.strip().splitlines()[-1])
+        checks = dict(result['checks'])
+        checks['_details'] = result['details']
+    elif task == 'marathon':
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import marathon
         checks = marathon.verify(root, transcript_answers(), lambda r, a: session(r, '', a), run)

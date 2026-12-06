@@ -13,8 +13,9 @@ const blocksOf = m => Array.isArray(m.content) ? m.content : [{ type: 'text', te
 function kind(body) {
   const last = body.messages?.at(-1)
   const t = last ? blocksOf(last).map(textOf).join('') : ''
-  if (t.includes('acting as the context tidier')) return 'TIDY'
-  if (t.includes('acting as the context compactor')) return 'BLOCK-COMPACT'
+  if (t.includes('acting as the attention-context tidier') || t.includes('acting as the context tidier')) return 'TIDY'
+  if (t.includes('acting as the attention-context compactor') || t.includes('acting as the context compactor')) return 'BLOCK-COMPACT'
+  if (t.includes('acting as a compaction engine')) return 'HOST-COMPACT'
   if (!body.tools?.length) return 'aux'
   return 'main'
 }

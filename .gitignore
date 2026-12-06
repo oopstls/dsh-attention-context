@@ -1,3 +1,5 @@
 node_modules
 .env
 *.local.yml
+# Raw long-run directories (wire logs, session homes, snapshots); summaries are committed separately.
+eval/results/runs/

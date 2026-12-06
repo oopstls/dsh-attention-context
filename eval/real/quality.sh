@@ -14,7 +14,7 @@
 # Score with score.mjs <run-dir>.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-PLUGIN_DIR="$(cd "$1" && pwd)"; SCEN="$2"; RUN="$3"; OVERLAY="${4:-$HERE/overlays/r10.yml}"
+PLUGIN_DIR="$(cd "$1" && pwd)"; SCEN="$2"; RUN="$3"; OVERLAY="${4:-none}"
 export PLUGIN_DIR
 case "$SCEN" in
   Q1)
@@ -64,6 +64,8 @@ esac
 # Without the plugin there is nothing for a ratio overlay to configure.
 # KEEP_OVERLAY=1 keeps it (e.g. a compaction-basic threshold for a run without any plugin).
 if [ "${PATCH:-}" = none ] && [ "${KEEP_OVERLAY:-0}" != 1 ]; then unset EXTRA_PATCH; fi
+# An overlay argument of "none" runs the plugin with its own defaults.
+if [ "${EXTRA_PATCH:-}" = none ] || [ "${EXTRA_PATCH:-}" = "$HERE/overlays/none" ]; then unset EXTRA_PATCH; fi
 echo "$SCEN" > "$(mkdir -p "$RUN" && cd "$RUN" && pwd)/scenario"
 # PAUSE (seconds between turns, default 20) longer than the overlay's cacheColdMs lets idle work finish.
 ARGS=("${T[0]}")

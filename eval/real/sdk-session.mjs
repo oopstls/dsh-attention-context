@@ -7,6 +7,7 @@
  *     "@sleep N"   wait N seconds before the next turn (the process stays up)
  *     "@restart"   close the process and resume the same session in a new one
  *
+ * SNAPSHOT=1 copies the workspace to <run-dir>/snapshots/<turn> after every turn.
  * Run with: node --import <dsh>/node_modules/tsx/dist/esm/index.mjs (TSX_TSCONFIG_PATH=<dsh>/tsconfig.json),
  * which `sdk-session.sh` does. Env: PLUGIN_DIR (plugin build to install; default this checkout), PATCH ("none" = without the plugin), EXTRA_PATCH, FIXTURE, MODEL.
  */
@@ -74,6 +75,12 @@ try {
     fs.writeFileSync(path.join(run, 'session-id'), sessionId)
     fs.writeFileSync(path.join(run, 'turns', `${n}.json`), JSON.stringify({ turn, finalResponse: result.finalResponse, finishReason: result.finishReason }, null, 1))
     console.error(`   ${result.finishReason}: ${String(result.finalResponse).slice(0, 300).replace(/\n/g, ' ')}`)
+    // SNAPSHOT=1 keeps a copy of the workspace after every turn (without node_modules and .git), so a
+    // verifier can score each turn's state, not only the last one.
+    if (process.env.SNAPSHOT === '1') {
+      const wsReal = fs.realpathSync(path.join(run, 'ws'))
+      fs.cpSync(wsReal, path.join(run, 'snapshots', String(n)), { recursive: true, filter: (p) => !/[/\\](node_modules|\.git)([/\\]|$)/.test(p.slice(wsReal.length)) })
+    }
   }
 } finally {
   await harness.close()
