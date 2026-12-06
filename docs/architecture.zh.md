@@ -35,7 +35,8 @@ stateDiagram-v2
 ```
 
 - **日志即唯一事实**：全部块状态、额外花费（`aux-usage`）、Fork 继承状态均由只追加日志纯函数派生。
-- **日常整理不破历史缓存**：后台 `tidy` 严格只覆盖 `organizedThroughStep + 1 .. snapshotStep`，绝不回头折叠旧 `unfolded` 块。
+- **日常整理不破历史缓存**：后台 `tidy` 严格只覆盖 `organizedThroughStep + 1 .. snapshotStep`，绝不回头折叠旧 `unfolded` 块。只有最后一个已落地折叠之前的空隙会物化为 `unfolded` 块；其后的尾段（仍在进行的工作）保持未决，下一次整理会重新考虑它。
+- **进行中的轮次指令保持原文**：轮次未结束时，本轮的用户消息是折叠屏障，原地保留，不会被引用到“已归档历史”标题之下。
 - **全局压缩永不卡死**：接管 `ctx.compaction`（patch 中禁用 `compaction-basic`），配齐物理窗口阈值、`CONTEXT_WINDOW_EXCEEDED` 自动重试、模型切换预检、`toolResultPruner` 联动、L1/L2/L3 三级降级与非阻塞 `openJobs` 标注。
 
 ## 3. 调试与验证

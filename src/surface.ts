@@ -5,7 +5,9 @@
  * node owned by those steps. System and developer messages and non-quotable
  * preserved user-message kinds are barriers; built-in quotable user messages
  * (and quotes carried by earlier placeholders via `qs`) are folded into the
- * block and reproduced verbatim at the top of the placeholder.
+ * block and reproduced verbatim at the top of the placeholder — except the
+ * open turn's own user messages, which stay in place as barriers until the
+ * turn ends (they are the live instruction, not archived history).
  *
  * @module dsh-attention-context/surface
  */
@@ -40,10 +42,14 @@ export function stepAt(state: AttentionContextState, seq: number): number {
 
 /** Classifies current surface nodes from the projection's owner table; reads no event. */
 export class SurfaceMap {
+  private readonly liveFrom: number | null
+
   constructor(
     private readonly state: AttentionContextState,
     private readonly preserveKinds: ReadonlySet<string>,
-  ) {}
+  ) {
+    this.liveFrom = state.openTurn === null ? null : state.openTurnFrom ?? null
+  }
 
   ownerOf(seq: number): NodeOwner {
     const node = Object.hasOwn(this.state.nodes, String(seq)) ? this.state.nodes[String(seq)] : undefined
@@ -55,6 +61,8 @@ export class SurfaceMap {
   quotable(seq: number): Quote | undefined {
     const node = Object.hasOwn(this.state.nodes, String(seq)) ? this.state.nodes[String(seq)] : undefined
     if (node?.k === undefined || node.q === undefined || !this.preserveKinds.has(node.k)) return undefined
+    // The running turn's own user messages stay verbatim in place (a barrier) until the turn ends.
+    if (this.liveFrom !== null && node.f >= this.liveFrom) return undefined
     return { afterStep: node.f, text: node.q, ...node.n === undefined ? {} : { fullChars: node.n } }
   }
 

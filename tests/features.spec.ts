@@ -80,9 +80,7 @@ describe('unified all-blocks model & incremental-only background tidy', () => {
   })
 
   it('keeps a proposed fold unfolded when a later step in the same session failed the same way before harvest', async () => {
-    // Tidy starts at step 3 (delayed via microtask? No, fixture is sync), so let's verify tidy starts after step 4
-    // when step 5 already recorded the recurring failure before harvest.
-    const { ctx, agent, service } = await run([
+    const { ctx, agent, events, service } = await run([
       bash('npm test FAIL'), bash('pip install dep'), bash('npm test'), bash('npm test FAIL'), bash('cat b'), { text: 'done' },
     ], {
       outputChars: 1500,
@@ -90,19 +88,22 @@ describe('unified all-blocks model & incremental-only background tidy', () => {
       tidyAnswer: '{"blocks":[{"from":1,"to":3,"title":"env repair","decision":"fold","summary":"installed dep"}]}',
       setup: (inner) => {
         inner.on('agent/pre-step', async ({ agent: subject }, next) => {
-          if (inner.attentionContext.state(subject.session).steps.length === 4) {
-            inner.attentionContext.modelTriggerTidy(subject)
-            await inner.attentionContext.tidySettled(subject.session)
-          }
+          const steps = inner.attentionContext.state(subject.session).steps.length
+          // Requested after step 3; the tidy starts in this pre-step over steps 1–3.
+          if (steps === 3) inner.attentionContext.modelTriggerTidy(subject)
+          if (steps === 4) await inner.attentionContext.tidySettled(subject.session)
           return next()
         }, { prepend: true })
       },
     })
     try {
       const state = service.state(agent.session)
-      // Step 4 had 'npm test FAIL', objecting to folding steps 1–3, so steps 1–3 stayed unfolded!
-      const b1 = state.order.map(id => state.blocks[id]!).find(b => b.from === 1 && b.to === 3)!
-      expect(b1.status).toBe('unfolded')
+      // Step 4 had 'npm test FAIL', objecting to folding steps 1–3: they were not folded, and since no
+      // fold landed they stay undecided (offered to the next tidy again) rather than frozen as unfolded.
+      expect(records(events, 'plugin:attention-context/tidy-harvested').length).toBeGreaterThan(0)
+      expect(state.order.map(id => state.blocks[id]!).some(b => b.from <= 3 && b.status === 'folded')).toBe(false)
+      expect(state.order.map(id => state.blocks[id]!).some(b => b.from === 1 && b.to === 3)).toBe(false)
+      expect(state.organizedThroughStep).toBe(0)
     } finally { await ctx.fiber.dispose() }
   })
 
@@ -250,14 +251,16 @@ describe('turn boundaries, verbatim user quotes, pruner & reject safety', () => 
       tidyAnswer: '{"blocks":[{"from":1,"to":3,"title":"phase 1+2","decision":"fold","summary":"read a and b"}]}',
     })
     try {
-      // Fold B1 (steps 1–3) captured midRule verbatim.
+      // Fold B1 (steps 1–3) landed while turn 2 was still open: turn 2's own instruction (midRule, owned by
+      // step 3) stayed verbatim in place as a barrier, so B1 has a part on each side of it and does not
+      // quote it under the "archived history" header.
       const state1 = service.state(agent.session)
       expect(state1.blocks['B1']).toMatchObject({ from: 1, to: 3, status: 'folded' })
-      expect(state1.blocks['B1']!.folded!.placeholderSeqs).toHaveLength(1)
-      const reqAfterB1 = requestText(adapter.requests[4]!)
-      expect(reqAfterB1).toContain('User messages in these steps, verbatim:')
-      expect(reqAfterB1).toContain(midRule)
-      expect(reqAfterB1).not.toContain('part 2/')
+      expect(state1.blocks['B1']!.folded!.placeholderSeqs).toHaveLength(2)
+      const reqAfterB1 = requestText(adapter.requests.find(r => requestText(r).includes('[Folded block B1'))!)
+      expect(reqAfterB1).toContain('part 2/2')
+      expect(reqAfterB1.split(midRule)).toHaveLength(2)
+      expect(reqAfterB1).toContain(`${JSON.stringify(midRule).slice(1, -1)}"}],"source":{"kind":"user"}`)
 
       // Now force an outer fold over steps 1–5 (absorbing B1): midRule MUST survive via node.qs!
       const outer = service.formBlock(agent.session, { from: 1, to: 5, title: 'outer combined', by: 'user', decision: 'fold', summary: 'all combined' })

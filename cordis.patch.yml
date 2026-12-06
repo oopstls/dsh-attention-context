@@ -25,12 +25,12 @@
         backgroundTidy: true
         tidyEveryTokens: 50000
         idleTidyTokens: 4000
-        tidyMaxTokens: 8000
+        tidyMaxTokens: 16000
         compactRatio: 0.7
         compactTargetRatio: 0.55
         compactKeepRatio: 0.1
         compactHeadroomTokens: 32768
-        compactMaxTokens: 12000
+        compactMaxTokens: 32000
         maxOverflowRetries: 2
         recallMaxTokens: 20000
         recallCollapseSteps: 10

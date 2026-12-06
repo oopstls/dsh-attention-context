@@ -111,7 +111,7 @@ export function placeholderContent(
     activityLine(state, block, stepTokens),
     ...block.auto === 'global' ? [] : changeLines(state, block),
     ...covered.length === 0 ? [] : [`Covers blocks: ${covered.map(id => `${id} (${clip(state.blocks[id]!.title, 40)})`).join(', ')}`],
-    `Exact original text: context_recall({"block":"${block.id}"})${covered.length === 0 ? '' : ' (shows covered block summaries; pass deep:true to penetrate child blocks, or recall child ids directly via blocks:[...])'}; pass "query" to fetch only matching lines.${segments > 1 ? ` Split into ${segments} parts around system messages.` : ''}`,
+    `Exact original text: context_recall({"block":"${block.id}"})${covered.length === 0 ? '' : ' (shows covered block summaries; pass deep:true to penetrate child blocks, or recall child ids directly via blocks:[...])'}; pass "query" to fetch only matching lines.${segments > 1 ? ` Split into ${segments} parts around messages kept in place (system messages, the running turn's instructions).` : ''}`,
   ]
   return [{ type: 'text', text: lines.join('\n') }]
 }

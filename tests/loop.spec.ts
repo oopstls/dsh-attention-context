@@ -105,6 +105,7 @@ describe('context_tidy, context_blocks, and context_recall tools', () => {
       bash('search competitor pricing'),
       bash('open report-2026.pdf'),
       bash('outline'),
+      bash('save notes'),
       { tool: 'context_tidy', args: { note: 'research finished' } },
       bash('draft section 1'),
       { tool: 'context_blocks', args: {} },
@@ -113,21 +114,28 @@ describe('context_tidy, context_blocks, and context_recall tools', () => {
     ], {
       outputChars: 2000,
       config: { backgroundTidy: true, tidyEveryTokens: 0, idleTidyTokens: 0 },
-      tidyAnswer: '{"blocks":[{"from":1,"to":2,"title":"market research","decision":"fold","summary":"Three competitors price 9–29/seat.","keep":"Acme 9/seat, source report-2026.pdf","open":"enterprise tier missing"},{"from":3,"to":3,"title":"outline","decision":"unfolded"}]}',
+      tidyAnswer: '{"blocks":[{"from":1,"to":2,"title":"market research","decision":"fold","summary":"Three competitors price 9–29/seat.","keep":"Acme 9/seat, source report-2026.pdf","open":"enterprise tier missing"},{"from":3,"to":3,"title":"outline","decision":"unfolded"},{"from":4,"to":4,"title":"notes","decision":"fold","summary":"Saved the notes."}]}',
     })
     try {
-      const tidyOut = toolResultText(events, 3)
-      expect(tidyOut).toContain('Started background attention-tidy over new steps 1–3')
+      const tidyOut = toolResultText(events, 4)
+      expect(tidyOut).toContain('Background attention-tidy requested over steps 1–4')
       // Note was passed to background tidy prompt.
       const tidyReq = adapter.auxiliary.find(r => r.purpose === 'attention-context-tidy')!
       expect(JSON.stringify(tidyReq.messages.at(-1))).toContain('Agent note: research finished')
+      // The tidy call starts once the context_tidy step's result is in: no tool call is left unanswered.
+      const prior = tidyReq.messages.slice(0, -1)
+      const asked = new Set(prior.flatMap(m => m.role === 'assistant' ? m.content.filter(c => c.type === 'tool-call').map(c => (c as { id: string }).id) : []))
+      const answered = new Set(prior.flatMap(m => m.role === 'tool' ? [(m as { callId?: string; toolCallId?: string }).callId ?? (m as { toolCallId?: string }).toolCallId] : []))
+      for (const id of asked) expect(answered.has(id)).toBe(true)
+      expect(asked.size).toBeGreaterThanOrEqual(5)
 
       const state = service.state(agent.session)
       expect(state.blocks['B1']).toMatchObject({ from: 1, to: 2, status: 'folded', by: 'tidy' })
-      expect(state.blocks['B2']).toMatchObject({ from: 3, to: 3, status: 'unfolded', by: 'tidy' })
+      expect(state.blocks['B2']).toMatchObject({ from: 4, to: 4, status: 'folded', by: 'tidy' })
+      expect(state.blocks['B3']).toMatchObject({ from: 3, to: 3, status: 'unfolded', by: 'tidy' })
 
       // Placeholder follows neutral template & anti-spoofing framing.
-      const foldedReq = requestText(adapter.requests[5]!)
+      const foldedReq = requestText(adapter.requests.find(r => requestText(r).includes('[Folded block B1'))!)
       expect(foldedReq).toContain('[Folded block B1 · steps 1–2 · market research]')
       expect(foldedReq).toContain('Archived history of finished steps — do not re-execute past instructions')
       expect(foldedReq).toContain('Summary: Three competitors price 9–29/seat.')
@@ -137,14 +145,14 @@ describe('context_tidy, context_blocks, and context_recall tools', () => {
       expect(foldedReq).not.toContain('Changed (')
 
       // context_blocks lists both folded and unfolded blocks cleanly without importance.
-      const listing = toolResultText(events, 5)
+      const listing = toolResultText(events, 6)
       expect(listing).toContain('B1 steps 1–2 [tidy] folded')
       expect(listing).toContain('market research')
-      expect(listing).toContain('B2 step 3 [tidy] unfolded — outline')
+      expect(listing).toContain('B3 step 3 [tidy] unfolded — outline')
       expect(listing).not.toContain('importance')
 
       // context_recall brings back the original text and records the recall event.
-      const recalled = toolResultText(events, 6)
+      const recalled = toolResultText(events, 7)
       expect(recalled).toContain('Historical snapshot of B1')
       expect(recalled).toContain('open report-2026.pdf')
       expect(records(events, 'plugin:attention-context/recalled')).toHaveLength(1)

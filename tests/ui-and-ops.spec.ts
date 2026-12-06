@@ -56,7 +56,7 @@ describe('wire projection (attentionContext)', () => {
     ], {
       outputChars: 1500,
       config: { backgroundTidy: true, tidyEveryTokens: 0, idleTidyTokens: 0 },
-      tidyAnswer: '{"blocks":[{"from":1,"to":1,"title":"read a","decision":"fold","summary":"Read file a."},{"from":2,"to":2,"title":"read b","decision":"unfolded"}]}',
+      tidyAnswer: '{"blocks":[{"from":1,"to":1,"title":"read a","decision":"unfolded"},{"from":2,"to":2,"title":"read b","decision":"fold","summary":"Read file b."}]}',
     })
     try {
       expect(ctx.sessionProjections.summaryKeys().has('attentionContext')).toBe(false)
@@ -81,14 +81,14 @@ describe('wire projection (attentionContext)', () => {
 describe('human /attention slash command', () => {
   it('supports status, strategy, show, fold (unfolded -> folded), recall (with --deep, non-recording), tidy, and error help', async () => {
     const { ctx, agent, service } = await run([
-      bash('cat alpha'), bash('cat beta'), bash('cat gamma'),
+      bash('cat alpha'), bash('cat beta'), bash('cat gamma'), bash('cat epsilon'),
       { tool: 'context_tidy', args: {} },
       bash('cat delta'),
       { text: 'done' },
     ], {
       outputChars: 1500,
       config: { backgroundTidy: true, tidyEveryTokens: 0, idleTidyTokens: 0 },
-      tidyAnswer: '{"blocks":[{"from":1,"to":2,"title":"early reads","decision":"fold","summary":"read alpha and beta","keep":"alpha=1, beta=2"},{"from":3,"to":3,"title":"gamma check","decision":"unfolded"}]}',
+      tidyAnswer: '{"blocks":[{"from":1,"to":2,"title":"early reads","decision":"fold","summary":"read alpha and beta","keep":"alpha=1, beta=2"},{"from":3,"to":3,"title":"gamma check","decision":"unfolded"},{"from":4,"to":4,"title":"epsilon","decision":"fold","summary":"read epsilon"}]}',
       setup: async (inner) => { await inner.plugin(CommandsPlugin) },
     })
     try {
@@ -101,7 +101,7 @@ describe('human /attention slash command', () => {
       const status = await exec('/attention')
       expect(status.kind).toBe('success')
       expect(status.text).toContain('B1')
-      expect(status.text).toContain('B2')
+      expect(status.text).toContain('B3')
       expect(status.text).toContain('unfolded')
 
       const strat = await exec('/attention strategy')
@@ -122,12 +122,12 @@ describe('human /attention slash command', () => {
       expect(paged.text).toContain('Messages 3–')
       expect(service.state(agent.session).blocks['B1']!.recalls).toBe(0)
 
-      // Force-fold unfolded B2 immediately!
-      const folded = await exec('/attention fold B2')
+      // Force-fold unfolded B3 immediately!
+      const folded = await exec('/attention fold B3')
       expect(folded.kind).toBe('success')
       expect(folded.text).toContain('folded immediately')
-      expect(service.state(agent.session).blocks['B2']!.status).toBe('folded')
-      expect(service.state(agent.session).blocks['B2']!.folded?.trigger).toBe('forced')
+      expect(service.state(agent.session).blocks['B3']!.status).toBe('folded')
+      expect(service.state(agent.session).blocks['B3']!.folded?.trigger).toBe('forced')
 
       // Unknown subcommand returns usage error.
       const bad = await exec('/attention bogus')

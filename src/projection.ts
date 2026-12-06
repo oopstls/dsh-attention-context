@@ -167,6 +167,12 @@ const stateSchema = z.object({
   }).nullable(),
   openCompactions: z.array(z.string()),
   openTurn: z.number().int().nonnegative().nullable(),
+  /**
+   * First global step of the open turn (`null` between turns). User messages owned by steps from here on
+   * are the live instructions of the running turn: they stay verbatim on the surface (fold barriers)
+   * instead of being quoted into a placeholder under the "archived history" disclaimer.
+   */
+  openTurnFrom: z.number().int().positive().nullable().optional(),
   lastRequestSeq: z.number().int().nonnegative().nullable(),
   lastRequestTime: z.number().nullable(),
   env: z.array(envEntrySchema),
@@ -698,7 +704,7 @@ function applySurface(state: AttentionContextState, event: SessionEvent): Attent
 function applyEventInner(state: AttentionContextState, event: SessionEvent): AttentionContextState {
   switch (event.type) {
     case 'turn/start':
-      return { ...state, openTurn: event.data.turn }
+      return { ...state, openTurn: event.data.turn, openTurnFrom: state.steps.length + 1 }
     case 'step/start':
       return { ...state, steps: [...state.steps, { seq: event.seq, calls: [] }], lastStepCallId: null }
     case 'tool/call': {
@@ -781,6 +787,7 @@ function applyEventInner(state: AttentionContextState, event: SessionEvent): Att
           openCompactions: [],
           openJobs: {},
           openTurn: null,
+          openTurnFrom: null,
           overhead: { tidyCalls: 0, compactCalls: 0, inputCached: 0, inputUncached: 0, output: 0, estimatedCalls: 0 },
           inherited: {
             mode: 'fork',
@@ -790,14 +797,15 @@ function applyEventInner(state: AttentionContextState, event: SessionEvent): Att
           },
         }
       }
-      return state.openCompactions.length === 0 && Object.keys(state.openJobs).length === 0 && state.openTurn === null
+      return state.openCompactions.length === 0 && Object.keys(state.openJobs).length === 0 && state.openTurn === null && (state.openTurnFrom ?? null) === null
         ? state
-        : { ...state, openCompactions: [], openJobs: {}, openTurn: null }
+        : { ...state, openCompactions: [], openJobs: {}, openTurn: null, openTurnFrom: null }
     }
     case 'turn/end':
       return {
         ...state,
         openTurn: null,
+        openTurnFrom: null,
         lastStepCallId: null,
         ...Object.keys(state.pendingCalls).length === 0 ? {} : { pendingCalls: {} },
       }
@@ -862,6 +870,7 @@ export function initialState(header?: SessionHeader, inheritedEventCount?: Sessi
     pendingTidy: null,
     openCompactions: [],
     openTurn: null,
+    openTurnFrom: null,
     lastRequestSeq: null,
     lastRequestTime: null,
     env: [],

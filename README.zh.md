@@ -122,12 +122,12 @@ pnpm dsh web --patch /abs/path/to/dsh-attention-context/cordis.patch.yml
 | `backgroundTidy` | `true` | 是否启用后台整理 |
 | `tidyEveryTokens` | `50000` | 一轮内上下文增长超过该值时触发整理（`0` 关闭） |
 | `idleTidyTokens` | `4000` | 一轮结束时新增内容超过该值则触发整理（`0` 关闭） |
-| `tidyMaxTokens` | `8000` | 单次整理调用的输出上限（含推理） |
+| `tidyMaxTokens` | `16000` | 单次整理调用的输出上限（含推理） |
 | `compactRatio` | `0.7` | 上下文达到窗口的该比例时触发全局压缩（`0` 关闭自动触发） |
 | `compactTargetRatio` | `0.55` | 全局压缩后的目标体积（占触发阈值的比例） |
 | `compactKeepRatio` | `0.1` | 全局压缩时原样保留的最近内容比例 |
 | `compactHeadroomTokens` | `32768` | 计算压缩阈值时预留的安全余量 |
-| `compactMaxTokens` | `12000` | 单次压缩调用的输出上限（含推理） |
+| `compactMaxTokens` | `32000` | 单次压缩调用的输出上限（含推理） |
 | `maxOverflowRetries` | `2` | 上下文超限报错时的最大自动重试次数 |
 | `recallMaxTokens` | `20000` | 单次取回原文的 token 预算 |
 | `recallCollapseSteps` | `10` | 仅用于查阅/整理的簿记步骤在 N 步后收起为一行（`0` 关闭） |

@@ -29,6 +29,8 @@ export class ScriptedAdapter extends LlmAdapter {
   readonly auxiliary: GenerateOptions[] = []
   tidyAnswer: string | ((options: GenerateOptions, count: number) => string) = '{"blocks":[]}'
   compactAnswer: string | ((options: GenerateOptions, count: number) => string) = 'CHECKPOINT SUMMARY of earlier work'
+  /** Compaction answers end as if cut off by the output cap. */
+  compactTruncated = false
   tidyFailures = 0
   tidyHangs = 0
   compactFailures = 0
@@ -76,7 +78,7 @@ export class ScriptedAdapter extends LlmAdapter {
       const text = typeof this.compactAnswer === 'function' ? this.compactAnswer(options, idx) : this.compactAnswer
       yield { type: 'block-start', index: 0, blockType: 'text' }
       yield { type: 'block-end', index: 0, block: { type: 'text', text } }
-      yield { type: 'finish', reason: { kind: 'stop' } }
+      yield { type: 'finish', reason: this.compactTruncated ? { kind: 'max-tokens' } : { kind: 'stop' } }
       return
     }
     const n = this.requests.length
@@ -129,6 +131,7 @@ export interface RunOptions {
   readonly tidyFailures?: number
   readonly tidyHangs?: number
   readonly compactFailures?: number
+  readonly compactTruncated?: boolean
   readonly overflowOnceAtRequest?: number
   readonly workingDirectory?: boolean
   readonly persist?: boolean
@@ -165,6 +168,7 @@ export async function run(script: readonly ScriptStep[], options: RunOptions = {
   adapter.tidyFailures = options.tidyFailures ?? 0
   adapter.tidyHangs = options.tidyHangs ?? 0
   adapter.compactFailures = options.compactFailures ?? 0
+  adapter.compactTruncated = options.compactTruncated ?? false
   adapter.overflowOnceAtRequest = options.overflowOnceAtRequest
   const plugin = await ctx.plugin(AttentionContext, { envProbes: [], backgroundTidy: false, ...options.config })
   if (options.now !== undefined) ctx.attentionContext.now = options.now

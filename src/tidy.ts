@@ -94,6 +94,8 @@ export function tidyInstruction(
     `- Every range must satisfy ${fromStep} <= from <= to <= ${throughStep} and must not overlap another block.`,
     '- State only what the conversation above established; draw no new conclusions. Only claim an action succeeded when tool output confirmed it; report failed or unverified attempts accurately.',
     '- Do not fold a tiny stretch whose summary would not meaningfully save space — mark it "unfolded" instead.',
+    '- Steps after your last "fold" range stay open and are offered to you again in a later pass, so leave work that is still in progress there.',
+    `- At most ${MAX_PROPOSALS} blocks; merge adjacent stretches with the same decision.`,
     ...sizeLine,
     activeBlocks.length === 0 ? 'Earlier organized blocks: none.' : `Earlier organized blocks (read-only, do not modify):\n${blockLines(state, activeBlocks).join('\n')}`,
     'Answer with JSON only, no prose and no code fence:',
@@ -137,6 +139,7 @@ export function compactInstruction(
     '- Use "decision": "unfolded" ONLY for critical blocks whose exact verbatim text is still actively needed right now (keep total unfolded volume small so context drops well below the target).',
     'Rules:',
     `- Every range must lie within ${from}–${through}, must not partially cut through an existing folded block, and must not overlap.`,
+    `- At most ${MAX_PROPOSALS} blocks in total; merge adjacent older stretches into one topic block rather than exceeding it. Steps you leave out are folded deterministically without your summary.`,
     '- Never mark a failed command as succeeded. Preserve exact names, numbers, paths, and standing decisions.',
     blockList.length === 0 ? 'Existing blocks in this range: none.' : `Existing active blocks in steps ${from}–${through}:\n${blockList.join('\n')}`,
     'Answer with JSON only, no prose and no code fence:',
@@ -229,6 +232,8 @@ export function parseCompactionAnswer(
   if (proposals.length > 0) return { kind: 'blocks', proposals }
   // If the model emitted `{"blocks":[]}` explicitly, treat as empty rather than raw JSON prose.
   if (jsonObjects(trimmed).length > 0) return null
+  // An unparseable JSON attempt (cut off, or malformed) is not a prose summary.
+  if (/^(```|\{)/u.test(trimmed) || /"blocks"\s*:/u.test(trimmed)) return null
   return { kind: 'single', summary: trimmed }
 }
 
@@ -237,14 +242,38 @@ export function parseCompactionAnswer(
  * combines every covered block's existing summary or title so compaction never deadlocks.
  */
 export function fallbackCompactSummary(state: AttentionContextState, through: number, from = 1): string {
-  const lines = state.order.flatMap((id) => {
+  const covered: { from: number; to: number; line: string }[] = []
+  for (const id of state.order) {
     const block = state.blocks[id]!
-    if (block.from < from || block.to > through || block.status === 'absorbed' || block.auto === 'recall') return []
-    const body = block.request?.summary ?? '(unfolded verbatim until compaction; recall this block to read originals)'
-    return [`- ${id} ${block.title}: ${body}${block.request?.keep === undefined ? '' : ` Keep: ${block.request.keep}`}`]
-  })
+    if (block.from < from || block.to > through || block.status === 'absorbed' || block.auto === 'recall') continue
+    const fields = block.request
+    const body = fields?.summary ?? '(was verbatim; recall this block to read the originals)'
+    covered.push({
+      from: block.from,
+      to: block.to,
+      line: `- ${id} steps ${block.from}–${block.to} ${block.title}: ${body}${fields?.keep === undefined ? '' : ` Keep: ${fields.keep}`}${fields?.open === undefined ? '' : ` Open: ${fields.open}`}`,
+    })
+  }
+  // Steps no block covers yet (never organized): what the user asked and what was called there.
+  covered.sort((a, b) => a.from - b.from)
+  const lines: string[] = []
+  let next = from
+  const gap = (lo: number, hi: number) => {
+    if (lo > hi) return
+    const asked = state.steps.slice(lo - 1, hi).map(s => s.userPreview).filter((p): p is string => p !== undefined)
+    const tools = new Map<string, number>()
+    for (const s of state.steps.slice(lo - 1, hi)) for (const c of s.calls) tools.set(c.name, (tools.get(c.name) ?? 0) + 1)
+    const toolText = [...tools].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([n, k]) => `${n}×${k}`).join(', ')
+    lines.push(`- steps ${lo}–${hi} (not organized into a block)${asked.length === 0 ? '' : `: user asked "${asked.join('" / "')}"`}${toolText === '' ? '' : `; tools ${toolText}`}`)
+  }
+  for (const c of covered) {
+    gap(next, c.from - 1)
+    lines.push(c.line)
+    next = Math.max(next, c.to + 1)
+  }
+  gap(next, through)
   return [
-    `Steps ${from}–${through} were compacted deterministically (fallback without model summary). Earlier blocks:`,
+    `Steps ${from}–${through} were compacted deterministically (fallback without model summary); recall a block id, or this block, to read originals. Earlier blocks:`,
     ...lines.length === 0 ? ['(no prior blocks formed; use context_recall to read the originals)'] : lines,
   ].join('\n')
 }

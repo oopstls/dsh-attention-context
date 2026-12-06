@@ -122,12 +122,12 @@ Every field has a default and rarely needs changing. Override them in your profi
 | `backgroundTidy` | `true` | Enable background tidying |
 | `tidyEveryTokens` | `50000` | Tidy when context grows by this much within a turn (`0` disables) |
 | `idleTidyTokens` | `4000` | Tidy at turn end when this much was added (`0` disables) |
-| `tidyMaxTokens` | `8000` | Output cap of one tidy call (reasoning included) |
+| `tidyMaxTokens` | `16000` | Output cap of one tidy call (reasoning included) |
 | `compactRatio` | `0.7` | Trigger global compaction at this fraction of the window (`0` disables automatic trigger) |
 | `compactTargetRatio` | `0.55` | Target size after compaction, as a fraction of the trigger threshold |
 | `compactKeepRatio` | `0.1` | Fraction of the newest content kept verbatim during compaction |
 | `compactHeadroomTokens` | `32768` | Safety headroom reserved when computing the compaction threshold |
-| `compactMaxTokens` | `12000` | Output cap of one compaction call (reasoning included) |
+| `compactMaxTokens` | `32000` | Output cap of one compaction call (reasoning included) |
 | `maxOverflowRetries` | `2` | Max automatic retries when the provider reports the context is too long |
 | `recallMaxTokens` | `20000` | Token budget of one recall page |
 | `recallCollapseSteps` | `10` | Collapse bookkeeping-only steps to one line after N steps (`0` disables) |
