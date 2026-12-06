@@ -1,0 +1,3 @@
+- id: context-blocks
+  config:
+    idleTidyTokens: 20000

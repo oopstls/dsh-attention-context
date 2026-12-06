@@ -1,0 +1,4 @@
+- id: context-blocks
+  config:
+    idleTidyTokens: 12000
+    cacheColdMs: 15000

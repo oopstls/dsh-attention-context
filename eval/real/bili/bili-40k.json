@@ -1,0 +1,7 @@
+{
+  "providers": {},
+  "compress": {
+    "maxContextLimit": "5%",
+    "emergencyThresholdPercent": "95%"
+  }
+}

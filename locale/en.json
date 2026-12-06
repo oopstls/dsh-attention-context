@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Attention Context",
+    "description": "Model-driven attention context manager and compaction engine (ctx.compaction) for deepseek-harness: partitions all history into contiguous unfolded and folded blocks; routine background tidy operates only on newly added steps to protect cached prefixes; global compaction forms multiple blocks while preserving critical verbatim context with 3-tier fallback and automatic overflow recovery; supports multi-level context_recall with model-controlled deep penetration. Open the Attention Context conversation tab or run /attention in chat (0 LLM tokens)."
+  }
+}

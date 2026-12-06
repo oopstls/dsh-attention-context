@@ -1,0 +1,63 @@
+{
+  "name": "dsh-attention-context",
+  "description": "Attention-driven context management and compaction engine for deepseek-harness: seamlessly partitions history into unfolded and folded blocks via background model tidying, owns ctx.compaction with multi-block global compaction and overflow recovery, supports multi-level recall with model-controlled deep penetration, and exposes /attention plus Web UI controls.",
+  "version": "0.8.0",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "link": "bash scripts/link-dsh.sh",
+    "test": "node --no-warnings --import ./eval/loader/register.mjs --test tests/*.spec.ts",
+    "typecheck": "node scripts/typecheck.mjs",
+    "check": "npm run typecheck && npm run build && npm test",
+    "inspect": "node --no-warnings --import ./eval/loader/register.mjs scripts/inspect-session.mjs",
+    "simulate": "node --no-warnings --import ./eval/loader/register.mjs eval/simulate.ts eval/results/simulation.json",
+    "eval:deepseek": "bash eval/run-deepseek.sh"
+  },
+  "license": "MIT",
+  "files": [
+    "lib",
+    "src",
+    "client.js",
+    "locale/*.json",
+    "icon.svg",
+    "cordis.patch.yml",
+    "cordis.source.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "docs/architecture.md",
+    "docs/architecture.zh.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "*",
+    "@deepseek-ai/dsh-compaction": "*",
+    "@deepseek-ai/dsh-llm": "*",
+    "@deepseek-ai/dsh-session": "*",
+    "@deepseek-ai/dsh-tools": "*",
+    "@deepseek-ai/schemastery": "*",
+    "zod": "*"
+  }
+}

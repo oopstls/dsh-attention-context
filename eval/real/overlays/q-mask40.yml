@@ -1,0 +1,11 @@
+# Observation masking (model-free): at the same 40K trigger, every tool result over 1500 characters is cut
+# to its first 400 and last 300 characters before any summary is considered.
+- id: compaction-basic
+  config:
+    thresholdRatio: 0.04
+    retainRatio: 0.008
+- id: tool-result-pruner
+  config:
+    thresholdChars: 1500
+    headChars: 400
+    tailChars: 300

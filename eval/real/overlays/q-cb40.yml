@@ -1,0 +1,5 @@
+# DSH full-prefix compaction at 40K (4% of the 1M window), keeping 8K: the same 20%-of-trigger share as the default.
+- id: compaction-basic
+  config:
+    thresholdRatio: 0.04
+    retainRatio: 0.008

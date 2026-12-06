@@ -1,0 +1,11 @@
+# dsh-live-compact matched to the 40K budget: its official (full-prefix) compaction fires at 40K (4% of
+# the 1M window) and keeps 8K, the same as q-cb40; its model-free post-turn cuts keep their defaults.
+# The overlay replaces the row's whole config block, so takeoverPresets from its own patch is restated.
+- id: compaction-spine
+  config:
+    takeoverPresets: true
+    auto: true
+    thresholdRatio: 0.04
+    headroomTokens: 65536
+    retainTokens: 8192
+    compactionRetries: 0

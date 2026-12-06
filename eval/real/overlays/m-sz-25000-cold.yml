@@ -1,0 +1,6 @@
+- id: context-blocks
+  config:
+    tidyMaxTokens: 8000
+    compactMaxTokens: 12000
+    tidyEveryTokens: 25000
+    cacheColdMs: 15000

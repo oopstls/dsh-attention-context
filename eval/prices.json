@@ -1,0 +1,14 @@
+{
+  "note": "USD per 1M tokens, standard tier, read from each provider's own price list on the date given. 'cacheWrite' is what an input token costs when it misses the cache and is written to it (equal to 'input' where the provider charges no write premium). Edit freely: every cost in the evaluation is recomputed from token counts and this file.",
+  "models": [
+    { "id": "deepseek-v4-pro", "provider": "DeepSeek", "input": 0.66, "cacheRead": 0.022, "cacheWrite": 0.66, "output": 1.98, "cacheTtlMinutes": 60, "source": "api-docs.deepseek.com/quick_start/pricing", "read": "2026-11-16" },
+    { "id": "deepseek-v4.1-flash", "provider": "DeepSeek", "input": 0.15, "cacheRead": 0.003, "cacheWrite": 0.15, "output": 0.60, "cacheTtlMinutes": 60, "source": "api-docs.deepseek.com/quick_start/pricing", "read": "2026-11-16" },
+    { "id": "claude-fable-5.2", "provider": "Anthropic", "input": 8, "cacheRead": 0.20, "cacheWrite": 10, "output": 40, "cacheTtlMinutes": 5, "source": "platform.claude.com/docs/en/about-claude/pricing", "read": "2026-11-17" },
+    { "id": "claude-opus-5.5", "provider": "Anthropic", "input": 4, "cacheRead": 0.20, "cacheWrite": 5, "output": 20, "cacheTtlMinutes": 5, "source": "platform.claude.com/docs/en/about-claude/pricing", "read": "2026-11-17" },
+    { "id": "claude-sonnet-5.5", "provider": "Anthropic", "input": 2, "cacheRead": 0.10, "cacheWrite": 2.5, "output": 10, "cacheTtlMinutes": 5, "source": "platform.claude.com/docs/en/about-claude/pricing", "read": "2026-11-17" },
+    { "id": "gpt-6-astra", "provider": "OpenAI", "input": 10, "cacheRead": 1.0, "cacheWrite": 12.5, "output": 50, "cacheTtlMinutes": 30, "source": "developers.openai.com/api/docs/pricing", "read": "2026-11-17" },
+    { "id": "gpt-6.1-sol", "provider": "OpenAI", "input": 2, "cacheRead": 0.10, "cacheWrite": 2.5, "output": 10, "cacheTtlMinutes": 30, "source": "developers.openai.com/api/docs/pricing", "read": "2026-11-17" },
+    { "id": "gemini-3.1-pro-preview", "provider": "Google", "input": 2, "cacheRead": 0.20, "cacheWrite": 2, "output": 12, "cacheTtlMinutes": 5, "source": "ai.google.dev/gemini-api/docs/pricing (prompts up to 200k; implicit caching, lifetime not published)", "read": "2026-11-17" },
+    { "id": "gemini-3.5-flash", "provider": "Google", "input": 1.5, "cacheRead": 0.15, "cacheWrite": 1.5, "output": 9, "cacheTtlMinutes": 5, "source": "ai.google.dev/gemini-api/docs/pricing (implicit caching, lifetime not published)", "read": "2026-11-17" }
+  ]
+}

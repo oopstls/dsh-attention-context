@@ -1,0 +1,39 @@
+# The bundle patch of this package (package.json: dsh.bundle.patch).
+# Disables the stock compaction-basic backend so dsh-attention-context owns
+# ctx.compaction (automatic pressure compaction, model-switch pre-check,
+# context-overflow recovery, and /compact) with multi-block compaction and
+# 3-tier deterministic fallback.
+#
+# Two ways to use it:
+#   1. Install the directory as a plugin bundle from the Plugins page (or
+#      `dsh plugin --profile <profile> add /abs/path/to/dsh-attention-context`).
+#   2. Without installing, from a DSH source checkout only:
+#        pnpm dsh web --patch /path/to/dsh-attention-context/cordis.patch.yml
+#
+# After editing src/, run `npm run build` to refresh ./lib (or use
+# cordis.source.patch.yml, which loads ./src directly under a TypeScript loader).
+# Every config field is optional; the values below are the defaults.
+
+- id: compaction-basic
+  name: '@deepseek-ai/dsh-compaction-basic'
+  disabled: true
+- insert:
+    - id: attention-context
+      name: './lib/index.js'
+      config:
+        stepFooter: true
+        backgroundTidy: true
+        tidyEveryTokens: 50000
+        idleTidyTokens: 4000
+        tidyMaxTokens: 8000
+        compactRatio: 0.7
+        compactTargetRatio: 0.55
+        compactKeepRatio: 0.1
+        compactHeadroomTokens: 32768
+        compactMaxTokens: 12000
+        maxOverflowRetries: 2
+        recallMaxTokens: 20000
+        recallCollapseSteps: 10
+        preserveSourceKinds: [user, user-question-reply, compact-checkpoint]
+        envProbes: [git]
+        debug: false

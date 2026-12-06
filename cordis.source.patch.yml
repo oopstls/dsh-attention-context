@@ -1,0 +1,13 @@
+# Development overlay: loads the TypeScript source directly, for a DSH checkout
+# run from source (its launcher uses a TypeScript loader):
+#
+#   pnpm dsh web --patch /path/to/dsh-attention-context/cordis.source.patch.yml
+#
+# Run `bash scripts/link-dsh.sh` once first so ./src resolves the harness packages.
+
+- id: compaction-basic
+  name: '@deepseek-ai/dsh-compaction-basic'
+  disabled: true
+- insert:
+    - id: attention-context
+      name: './src/index.ts'

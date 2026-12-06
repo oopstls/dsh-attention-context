@@ -1,0 +1,761 @@
+{
+ "note": "Model-in-the-loop session (4 human turns), plugin revision before the mark-triggered tidy and the tool-description trim. Model turns produced by Claude Sonnet subagents through the file bridge.",
+ "runs": {
+  "warm-baseline": {
+   "outcome": {
+    "success": true,
+    "passed": 22,
+    "total": 22,
+    "checks": {
+     "t1_visible_tests_pass": true,
+     "t1_hidden_tests_pass": true,
+     "t1_report_version": true,
+     "t1_report_seed": true,
+     "t1_report_legacy_count": true,
+     "t2_replay_passes": true,
+     "t2_report_exists": true,
+     "t2_report_service": true,
+     "t2_report_keys": true,
+     "t2_report_old_values": true,
+     "t2_report_first_error": true,
+     "t2_report_failed_count": true,
+     "t3_batch_matches_reference": true,
+     "t3_nl_rate": true,
+     "t3_reported_de_total": true,
+     "t4_version": true,
+     "t4_seed": true,
+     "t4_legacy_count": true,
+     "t4_lock": true,
+     "t4_first_timeout": true,
+     "t4_failed_count": true,
+     "t4_config_values": true
+    }
+   },
+   "usage": {
+    "requests": 13,
+    "conversationRequests": 13,
+    "auxiliaryRequests": 0,
+    "inputTokens": 69987,
+    "cachedTokens": 61463,
+    "uncachedTokens": 8524,
+    "outputTokens": 2362,
+    "peakContextTokens": 8524,
+    "finalContextTokens": 8524,
+    "cost": {
+     "deepseek-v4-pro": 17659,
+     "deepseek-flash": 19201
+    },
+    "costColdTurns": {
+     "deepseek-v4-pro": 38213,
+     "deepseek-flash": 40039
+    }
+   },
+   "blocks": null,
+   "requests": [
+    {
+     "index": 0,
+     "purpose": "conversation",
+     "inputTokens": 391,
+     "cachedTokens": 0,
+     "outputTokens": 44,
+     "messages": 2,
+     "turnStart": true
+    },
+    {
+     "index": 1,
+     "purpose": "conversation",
+     "inputTokens": 1047,
+     "cachedTokens": 391,
+     "outputTokens": 82,
+     "messages": 4,
+     "turnStart": false
+    },
+    {
+     "index": 2,
+     "purpose": "conversation",
+     "inputTokens": 3212,
+     "cachedTokens": 1047,
+     "outputTokens": 93,
+     "messages": 6,
+     "turnStart": false
+    },
+    {
+     "index": 3,
+     "purpose": "conversation",
+     "inputTokens": 4031,
+     "cachedTokens": 3212,
+     "outputTokens": 82,
+     "messages": 8,
+     "turnStart": false
+    },
+    {
+     "index": 4,
+     "purpose": "conversation",
+     "inputTokens": 4360,
+     "cachedTokens": 4031,
+     "outputTokens": 665,
+     "messages": 10,
+     "turnStart": false
+    },
+    {
+     "index": 5,
+     "purpose": "conversation",
+     "inputTokens": 5412,
+     "cachedTokens": 4360,
+     "outputTokens": 195,
+     "messages": 13,
+     "turnStart": false
+    },
+    {
+     "index": 6,
+     "purpose": "conversation",
+     "inputTokens": 5804,
+     "cachedTokens": 5412,
+     "outputTokens": 65,
+     "messages": 15,
+     "turnStart": true
+    },
+    {
+     "index": 7,
+     "purpose": "conversation",
+     "inputTokens": 6523,
+     "cachedTokens": 5804,
+     "outputTokens": 155,
+     "messages": 17,
+     "turnStart": false
+    },
+    {
+     "index": 8,
+     "purpose": "conversation",
+     "inputTokens": 6988,
+     "cachedTokens": 6523,
+     "outputTokens": 337,
+     "messages": 19,
+     "turnStart": false
+    },
+    {
+     "index": 9,
+     "purpose": "conversation",
+     "inputTokens": 7593,
+     "cachedTokens": 6988,
+     "outputTokens": 109,
+     "messages": 22,
+     "turnStart": false
+    },
+    {
+     "index": 10,
+     "purpose": "conversation",
+     "inputTokens": 7844,
+     "cachedTokens": 7593,
+     "outputTokens": 254,
+     "messages": 24,
+     "turnStart": true
+    },
+    {
+     "index": 11,
+     "purpose": "conversation",
+     "inputTokens": 8258,
+     "cachedTokens": 7844,
+     "outputTokens": 91,
+     "messages": 27,
+     "turnStart": false
+    },
+    {
+     "index": 12,
+     "purpose": "conversation",
+     "inputTokens": 8524,
+     "cachedTokens": 8258,
+     "outputTokens": 190,
+     "messages": 29,
+     "turnStart": true
+    }
+   ]
+  },
+  "warm-blocks": {
+   "outcome": {
+    "success": true,
+    "passed": 22,
+    "total": 22,
+    "checks": {
+     "t1_visible_tests_pass": true,
+     "t1_hidden_tests_pass": true,
+     "t1_report_version": true,
+     "t1_report_seed": true,
+     "t1_report_legacy_count": true,
+     "t2_replay_passes": true,
+     "t2_report_exists": true,
+     "t2_report_service": true,
+     "t2_report_keys": true,
+     "t2_report_old_values": true,
+     "t2_report_first_error": true,
+     "t2_report_failed_count": true,
+     "t3_batch_matches_reference": true,
+     "t3_nl_rate": true,
+     "t3_reported_de_total": true,
+     "t4_version": true,
+     "t4_seed": true,
+     "t4_legacy_count": true,
+     "t4_lock": true,
+     "t4_first_timeout": true,
+     "t4_failed_count": true,
+     "t4_config_values": true
+    }
+   },
+   "usage": {
+    "requests": 15,
+    "conversationRequests": 14,
+    "auxiliaryRequests": 1,
+    "inputTokens": 101109,
+    "cachedTokens": 90194,
+    "uncachedTokens": 10915,
+    "outputTokens": 2493,
+    "peakContextTokens": 10582,
+    "finalContextTokens": 10582,
+    "cost": {
+     "deepseek-v4-pro": 21400,
+     "deepseek-flash": 22691
+    },
+    "costColdTurns": {
+     "deepseek-v4-pro": 47027,
+     "deepseek-flash": 48671
+    }
+   },
+   "blocks": {
+    "steps": 14,
+    "blocks": [
+     {
+      "id": "B1",
+      "from": 4,
+      "to": 5,
+      "by": "tidy",
+      "status": "queued",
+      "locked": false,
+      "savedTokens": 0,
+      "recalls": 0
+     }
+    ],
+    "envSnapshots": 5
+   },
+   "requests": [
+    {
+     "index": 0,
+     "purpose": "conversation",
+     "inputTokens": 1518,
+     "cachedTokens": 0,
+     "outputTokens": 35,
+     "messages": 2,
+     "turnStart": true
+    },
+    {
+     "index": 1,
+     "purpose": "conversation",
+     "inputTokens": 2173,
+     "cachedTokens": 1518,
+     "outputTokens": 65,
+     "messages": 4,
+     "turnStart": false
+    },
+    {
+     "index": 2,
+     "purpose": "conversation",
+     "inputTokens": 4324,
+     "cachedTokens": 2173,
+     "outputTokens": 76,
+     "messages": 6,
+     "turnStart": false
+    },
+    {
+     "index": 3,
+     "purpose": "conversation",
+     "inputTokens": 4927,
+     "cachedTokens": 4324,
+     "outputTokens": 66,
+     "messages": 8,
+     "turnStart": false
+    },
+    {
+     "index": 4,
+     "purpose": "conversation",
+     "inputTokens": 5232,
+     "cachedTokens": 4927,
+     "outputTokens": 105,
+     "messages": 10,
+     "turnStart": false
+    },
+    {
+     "index": 5,
+     "purpose": "conversation",
+     "inputTokens": 5429,
+     "cachedTokens": 5232,
+     "outputTokens": 609,
+     "messages": 12,
+     "turnStart": false
+    },
+    {
+     "index": 6,
+     "purpose": "conversation",
+     "inputTokens": 6455,
+     "cachedTokens": 5429,
+     "outputTokens": 130,
+     "messages": 16,
+     "turnStart": false
+    },
+    {
+     "index": 7,
+     "purpose": "context-blocks-tidy",
+     "inputTokens": 6929,
+     "cachedTokens": 6455,
+     "outputTokens": 185,
+     "messages": 18,
+     "turnStart": false
+    },
+    {
+     "index": 8,
+     "purpose": "conversation",
+     "inputTokens": 6988,
+     "cachedTokens": 6596,
+     "outputTokens": 67,
+     "messages": 19,
+     "turnStart": true
+    },
+    {
+     "index": 9,
+     "purpose": "conversation",
+     "inputTokens": 7854,
+     "cachedTokens": 6988,
+     "outputTokens": 130,
+     "messages": 21,
+     "turnStart": false
+    },
+    {
+     "index": 10,
+     "purpose": "conversation",
+     "inputTokens": 8955,
+     "cachedTokens": 7854,
+     "outputTokens": 351,
+     "messages": 23,
+     "turnStart": false
+    },
+    {
+     "index": 11,
+     "purpose": "conversation",
+     "inputTokens": 9605,
+     "cachedTokens": 8955,
+     "outputTokens": 82,
+     "messages": 25,
+     "turnStart": false
+    },
+    {
+     "index": 12,
+     "purpose": "conversation",
+     "inputTokens": 9829,
+     "cachedTokens": 9605,
+     "outputTokens": 276,
+     "messages": 27,
+     "turnStart": true
+    },
+    {
+     "index": 13,
+     "purpose": "conversation",
+     "inputTokens": 10309,
+     "cachedTokens": 9829,
+     "outputTokens": 102,
+     "messages": 31,
+     "turnStart": false
+    },
+    {
+     "index": 14,
+     "purpose": "conversation",
+     "inputTokens": 10582,
+     "cachedTokens": 10309,
+     "outputTokens": 214,
+     "messages": 33,
+     "turnStart": true
+    }
+   ]
+  },
+  "cold-baseline": {
+   "outcome": {
+    "success": true,
+    "passed": 22,
+    "total": 22,
+    "checks": {
+     "t1_visible_tests_pass": true,
+     "t1_hidden_tests_pass": true,
+     "t1_report_version": true,
+     "t1_report_seed": true,
+     "t1_report_legacy_count": true,
+     "t2_replay_passes": true,
+     "t2_report_exists": true,
+     "t2_report_service": true,
+     "t2_report_keys": true,
+     "t2_report_old_values": true,
+     "t2_report_first_error": true,
+     "t2_report_failed_count": true,
+     "t3_batch_matches_reference": true,
+     "t3_nl_rate": true,
+     "t3_reported_de_total": true,
+     "t4_version": true,
+     "t4_seed": true,
+     "t4_legacy_count": true,
+     "t4_lock": true,
+     "t4_first_timeout": true,
+     "t4_failed_count": true,
+     "t4_config_values": true
+    }
+   },
+   "usage": {
+    "requests": 13,
+    "conversationRequests": 13,
+    "auxiliaryRequests": 0,
+    "inputTokens": 69987,
+    "cachedTokens": 40200,
+    "uncachedTokens": 29787,
+    "outputTokens": 2362,
+    "peakContextTokens": 8524,
+    "finalContextTokens": 8524,
+    "cost": {
+     "deepseek-v4-pro": 38213,
+     "deepseek-flash": 40039
+    },
+    "costColdTurns": {
+     "deepseek-v4-pro": 38213,
+     "deepseek-flash": 40039
+    }
+   },
+   "blocks": null,
+   "requests": [
+    {
+     "index": 0,
+     "purpose": "conversation",
+     "inputTokens": 391,
+     "cachedTokens": 0,
+     "outputTokens": 44,
+     "messages": 2,
+     "turnStart": true
+    },
+    {
+     "index": 1,
+     "purpose": "conversation",
+     "inputTokens": 1047,
+     "cachedTokens": 391,
+     "outputTokens": 82,
+     "messages": 4,
+     "turnStart": false
+    },
+    {
+     "index": 2,
+     "purpose": "conversation",
+     "inputTokens": 3212,
+     "cachedTokens": 1047,
+     "outputTokens": 93,
+     "messages": 6,
+     "turnStart": false
+    },
+    {
+     "index": 3,
+     "purpose": "conversation",
+     "inputTokens": 4031,
+     "cachedTokens": 3212,
+     "outputTokens": 82,
+     "messages": 8,
+     "turnStart": false
+    },
+    {
+     "index": 4,
+     "purpose": "conversation",
+     "inputTokens": 4360,
+     "cachedTokens": 4031,
+     "outputTokens": 665,
+     "messages": 10,
+     "turnStart": false
+    },
+    {
+     "index": 5,
+     "purpose": "conversation",
+     "inputTokens": 5412,
+     "cachedTokens": 4360,
+     "outputTokens": 195,
+     "messages": 13,
+     "turnStart": false
+    },
+    {
+     "index": 6,
+     "purpose": "conversation",
+     "inputTokens": 5804,
+     "cachedTokens": 0,
+     "outputTokens": 65,
+     "messages": 15,
+     "turnStart": true
+    },
+    {
+     "index": 7,
+     "purpose": "conversation",
+     "inputTokens": 6523,
+     "cachedTokens": 5804,
+     "outputTokens": 155,
+     "messages": 17,
+     "turnStart": false
+    },
+    {
+     "index": 8,
+     "purpose": "conversation",
+     "inputTokens": 6988,
+     "cachedTokens": 6523,
+     "outputTokens": 337,
+     "messages": 19,
+     "turnStart": false
+    },
+    {
+     "index": 9,
+     "purpose": "conversation",
+     "inputTokens": 7593,
+     "cachedTokens": 6988,
+     "outputTokens": 109,
+     "messages": 22,
+     "turnStart": false
+    },
+    {
+     "index": 10,
+     "purpose": "conversation",
+     "inputTokens": 7844,
+     "cachedTokens": 0,
+     "outputTokens": 254,
+     "messages": 24,
+     "turnStart": true
+    },
+    {
+     "index": 11,
+     "purpose": "conversation",
+     "inputTokens": 8258,
+     "cachedTokens": 7844,
+     "outputTokens": 91,
+     "messages": 27,
+     "turnStart": false
+    },
+    {
+     "index": 12,
+     "purpose": "conversation",
+     "inputTokens": 8524,
+     "cachedTokens": 0,
+     "outputTokens": 190,
+     "messages": 29,
+     "turnStart": true
+    }
+   ]
+  },
+  "cold-blocks": {
+   "outcome": {
+    "success": true,
+    "passed": 22,
+    "total": 22,
+    "checks": {
+     "t1_visible_tests_pass": true,
+     "t1_hidden_tests_pass": true,
+     "t1_report_version": true,
+     "t1_report_seed": true,
+     "t1_report_legacy_count": true,
+     "t2_replay_passes": true,
+     "t2_report_exists": true,
+     "t2_report_service": true,
+     "t2_report_keys": true,
+     "t2_report_old_values": true,
+     "t2_report_first_error": true,
+     "t2_report_failed_count": true,
+     "t3_batch_matches_reference": true,
+     "t3_nl_rate": true,
+     "t3_reported_de_total": true,
+     "t4_version": true,
+     "t4_seed": true,
+     "t4_legacy_count": true,
+     "t4_lock": true,
+     "t4_first_timeout": true,
+     "t4_failed_count": true,
+     "t4_config_values": true
+    }
+   },
+   "usage": {
+    "requests": 16,
+    "conversationRequests": 15,
+    "auxiliaryRequests": 1,
+    "inputTokens": 105956,
+    "cachedTokens": 71062,
+    "uncachedTokens": 34894,
+    "outputTokens": 2487,
+    "peakContextTokens": 9575,
+    "finalContextTokens": 9575,
+    "cost": {
+     "deepseek-v4-pro": 44724,
+     "deepseek-flash": 46263
+    },
+    "costColdTurns": {
+     "deepseek-v4-pro": 44724,
+     "deepseek-flash": 46263
+    }
+   },
+   "blocks": {
+    "steps": 15,
+    "blocks": [
+     {
+      "id": "B1",
+      "from": 4,
+      "to": 5,
+      "by": "tidy",
+      "status": "folded",
+      "locked": false,
+      "trigger": "cold-cache",
+      "savedTokens": 1184,
+      "recalls": 0
+     }
+    ],
+    "envSnapshots": 6
+   },
+   "requests": [
+    {
+     "index": 0,
+     "purpose": "conversation",
+     "inputTokens": 1518,
+     "cachedTokens": 0,
+     "outputTokens": 35,
+     "messages": 2,
+     "turnStart": true
+    },
+    {
+     "index": 1,
+     "purpose": "conversation",
+     "inputTokens": 2173,
+     "cachedTokens": 1518,
+     "outputTokens": 78,
+     "messages": 4,
+     "turnStart": false
+    },
+    {
+     "index": 2,
+     "purpose": "conversation",
+     "inputTokens": 4341,
+     "cachedTokens": 2173,
+     "outputTokens": 81,
+     "messages": 6,
+     "turnStart": false
+    },
+    {
+     "index": 3,
+     "purpose": "conversation",
+     "inputTokens": 5064,
+     "cachedTokens": 4341,
+     "outputTokens": 577,
+     "messages": 8,
+     "turnStart": false
+    },
+    {
+     "index": 4,
+     "purpose": "conversation",
+     "inputTokens": 6404,
+     "cachedTokens": 5064,
+     "outputTokens": 70,
+     "messages": 11,
+     "turnStart": false
+    },
+    {
+     "index": 5,
+     "purpose": "conversation",
+     "inputTokens": 6633,
+     "cachedTokens": 6404,
+     "outputTokens": 117,
+     "messages": 13,
+     "turnStart": false
+    },
+    {
+     "index": 6,
+     "purpose": "conversation",
+     "inputTokens": 6883,
+     "cachedTokens": 6633,
+     "outputTokens": 156,
+     "messages": 15,
+     "turnStart": false
+    },
+    {
+     "index": 7,
+     "purpose": "context-blocks-tidy",
+     "inputTokens": 7380,
+     "cachedTokens": 6883,
+     "outputTokens": 146,
+     "messages": 17,
+     "turnStart": false
+    },
+    {
+     "index": 8,
+     "purpose": "conversation",
+     "inputTokens": 6007,
+     "cachedTokens": 0,
+     "outputTokens": 54,
+     "messages": 14,
+     "turnStart": true
+    },
+    {
+     "index": 9,
+     "purpose": "conversation",
+     "inputTokens": 6945,
+     "cachedTokens": 6007,
+     "outputTokens": 128,
+     "messages": 16,
+     "turnStart": false
+    },
+    {
+     "index": 10,
+     "purpose": "conversation",
+     "inputTokens": 7952,
+     "cachedTokens": 6945,
+     "outputTokens": 124,
+     "messages": 18,
+     "turnStart": false
+    },
+    {
+     "index": 11,
+     "purpose": "conversation",
+     "inputTokens": 8261,
+     "cachedTokens": 7952,
+     "outputTokens": 278,
+     "messages": 20,
+     "turnStart": false
+    },
+    {
+     "index": 12,
+     "purpose": "conversation",
+     "inputTokens": 8631,
+     "cachedTokens": 8261,
+     "outputTokens": 108,
+     "messages": 23,
+     "turnStart": false
+    },
+    {
+     "index": 13,
+     "purpose": "conversation",
+     "inputTokens": 8881,
+     "cachedTokens": 0,
+     "outputTokens": 249,
+     "messages": 25,
+     "turnStart": true
+    },
+    {
+     "index": 14,
+     "purpose": "conversation",
+     "inputTokens": 9308,
+     "cachedTokens": 8881,
+     "outputTokens": 92,
+     "messages": 28,
+     "turnStart": false
+    },
+    {
+     "index": 15,
+     "purpose": "conversation",
+     "inputTokens": 9575,
+     "cachedTokens": 0,
+     "outputTokens": 194,
+     "messages": 30,
+     "turnStart": true
+    }
+   ]
+  }
+ }
+}
