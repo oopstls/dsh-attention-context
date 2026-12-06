@@ -82,7 +82,7 @@ for (const f of files) {
   if (k === 'main') pt.main += 1; else pt.aux += 1
   pt.input += (u.input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0); pt.cacheRead += u.cache_read_input_tokens ?? 0; pt.output += u.output_tokens ?? 0
   if (k !== 'main') { pt.auxInput += (u.input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0); pt.auxCacheRead += u.cache_read_input_tokens ?? 0; pt.auxOutput += u.output_tokens ?? 0 }
-  if (k === 'main') { const ctx = (u.input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0); pt.peakContext = Math.max(pt.peakContext, ctx); pt.endContext = ctx }
+  if (k === 'main') { const ctx = (u.input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0); pt.peakContext = Math.max(pt.peakContext, ctx); if (ctx > 0) pt.endContext = ctx }
   priced.push({ input: (u.input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0), cacheRead: u.cache_read_input_tokens ?? 0, output: u.output_tokens ?? 0, turnStart })
   if (k === 'main') {
     peakContext = Math.max(peakContext, (u.input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0))
