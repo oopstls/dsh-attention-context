@@ -4,77 +4,147 @@
 
 [English](README.md) | 中文 · [研发架构与调试指南](docs/architecture.zh.md)
 
-[deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）的**注意力上下文管理插件**（同时接管 `ctx.compaction` 压缩引擎）。它以独立插件目录形态存在，不修改 DSH 源码：将“如何分块、哪些展开保留原文、哪些折叠成摘要”的判断交给模型按注意力自主决定，原文永久留在只追加会话日志中，可多层精确召回、可观测、可验证。
+一个 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）插件：**由模型自己决定上下文怎么分块、哪些保留原文、哪些折叠成摘要**，让长任务里的上下文始终保持“干净且有用”。
 
-## 核心设计（v0.8.0）
+## 为什么需要它
 
-1. **统一的全部分块模型（仅 `unfolded` / `folded` + 历史 `absorbed`）**
-   - 取消早期复杂的 `candidate`、`queued`、`high/medium/low` 重要度分级、缓存回本猜测公式与 `tidyDelaySteps` 缓冲。
-   - 会话历史无缝划分为连续的注意力块：
-     - **展开原文（`unfolded`）**：原样留在上下文中，保护模型持续关注的精确细节；日常后台整理**绝不回头重折旧的 `unfolded` 块**（保护前缀缓存）。
-     - **已折叠（`folded`）**：替换为带防误执行声明的结构化摘要占位（`Summary` / `Keep` / `Open` + Harness 推导的 `Activity` / `Changed` + 逐字保留的用户原话 `qs`），原文留在日志中随时可查。
-     - **已并入（`absorbed`）**：被外层全局压缩归并的子块，仍可通过原编号精确召回。
-2. **双轨步号锚定（零并行重复、零跳号、零提示词膨胀）**
-   - 有工具调用的步骤：只在**该步最后一个根工具结果**末尾以独立内容块追加一次 `[step N]`；
-   - 无工具调用的步骤（仅出现在每轮收尾的纯文本回复）：正文不插任何标签，后台整理/压缩时由 Harness 仅对新增区间内的极少数纯文本收尾步自动附加自然语言锚点（无需 `tool_call_id`）。
-   - 主模型无需填写步号，只需在完成阶段性工作时按需调用无参触发工具 `context_tidy`。
-3. **日常增量后台整理（保护历史前缀缓存）**
-   - 仅针对**上次整理之后的新增步骤**（`organizedThroughStep + 1 .. snapshotStep`）复用同前缀发起后台整理，结果在下一步 `pre-step` 直接落地，剩余未折叠间隙自动物化为连续的 `unfolded` 块。
-4. **直接接管 `ctx.compaction`（禁用 `compaction-basic`）+ 7 道高可用防线**
-   - 支持**多块全局压缩**：触发阈值时，压缩模型可将历史重组为**多个语义压缩块**，同时允许**保留关键块为 `unfolded` 原文**。
-   - 配齐 7 道防爆窗兜底：物理窗口安全上限（扣除 `maxTokens + headroom`）、`CONTEXT_WINDOW_EXCEEDED` 自动溢出重试恢复、切小窗口模型预检压缩、联动 `toolResultPruner` 裁剪单条超长输出、三级降级链（L1 多块 LLM → L2 目标水位确定性收敛 → L3 零模型回退）、后台常驻任务不死锁压缩（改为占位标注）、完整实现 `CompactionEngine` 兼容原生 `/compact`。
-5. **多层精确召回（`context_recall`）**
-   - 支持单块 `block` 或批量 `blocks: ["B1", "B3"]`；
-   - 新增模型可控参数 `deep?: boolean`：默认 `deep: false` 查压缩父块时返回**子块摘要目录**供逐层下钻；`deep: true` 穿透子块直接搜索/读取底层原始消息。
-6. **Fork 子会话自然继承**
-   - 移除了存在注入与跨进程失效隐患的 `spawn` `[[]]` 模板委派交接；保留 `fork` 子会话的自然块继承展示与独立开销账本。
+Agent 跑长任务时，上下文会不断堆积：读过就不再需要的大文件、失败后已经修好的报错、反复试探的命令输出……这些内容并不会自己消失，却一直占着模型的注意力。
 
-## 用户查看与控制（零 LLM 开销）
+常见的做法是“满了就整段压缩”——等到窗口快满时，把前面所有内容一次性压成一份摘要。问题在于：
 
-- **Web 界面「注意力上下文」视图**：展示活跃块数、Token 账本（上下文净减少 vs 整理/压缩额外消耗）、按步数等比例呈现的注意力分块分布图、Fork 继承分界线、嵌套子块列表、一键「手动折叠」与「立即整理」，以及支持 `--deep` 穿透勾选的原文检索。
-- **`/attention` 斜杠命令**（Web UI 与 CLI 均可用）：
-  - `/attention` 或 `/attention status` — 会话总览、块清单与额外开销统计
-  - `/attention strategy` — 查看当前分块、整理与 `ctx.compaction` 策略
-  - `/attention show <B#>` — 查看单个块的摘要、保留事实与工具变更（简写 `/attention B2`）
-  - `/attention recall <B#> [--deep] [关键词]` — 零成本查看或检索历史原文
-  - `/attention fold <B#> [摘要]` — 立即手动折叠一个展开中的 `unfolded` 块
-  - `/attention tidy` — 立即对新增步骤发起一次后台整理
-- 原生 `/compact` 命令自动路由至本插件的 `CompactionEngine.compactNow()`。
+- **压缩来得太晚**：在触发之前，模型已经在大量无关内容里工作了很久；
+- **压缩不分轻重**：关键的规格说明和无用的日志被一起压掉，事后很难找回；
+- **压缩是一锤子买卖**：压完之后原文不再可查，细节丢了就是丢了。
 
-## 安装与使用
+dsh-attention-context 换了一个思路：**不再按固定阈值机械地压缩，而是把“什么值得关注”这个判断交还给模型本身。**
 
-1. **直接从 GitHub 安装（推荐，含预构建 `lib/`，无需构建授权）**：
-   ```sh
-   dsh plugin --profile <profile> add github:oopstls/dsh-attention-context
-   ```
-   或在 Web UI 打开 **插件 → 添加插件**，输入 `github:oopstls/dsh-attention-context` 或本地目录绝对路径。
-2. **源码模式直接加载（DSH 源码检出）**：
-   ```sh
-   pnpm dsh web --patch /abs/path/to/dsh-attention-context/cordis.patch.yml
-   ```
-3. **开发校验**：
-   ```sh
-   npm run check                                       # 严格类型检查 + 构建 + 全部测试
-   npm run inspect -- /path/to/session.v4.jsonl.zstd   # 回放并检查任意会话日志
-   ```
+## 设计思路
 
-## 配置项
+### 1. 让模型自己决定分块
+
+在合适的时机（例如一段工作完成、上下文增长到一定量、一轮对话结束），插件会在后台发起一次“整理”调用。这次调用**复用当前会话完全相同的前缀**，只在末尾追加一段整理指令，因此绝大部分输入都能**命中推理服务的提示词缓存**，额外成本很低。
+
+模型会阅读自己刚刚完成的工作，把新增的步骤划分成若干语义块，并为每一块做出判断：
+
+| 决策 | 含义 | 适用场景 |
+|---|---|---|
+| **保留原文**（`unfolded`） | 原样留在上下文里 | 仍在进行中的工作、正在参照的规格、需要逐字比对的代码 |
+| **折叠**（`folded`） | 替换为结构化摘要占位 | 已经得出结论的探索、已修复的环境问题、只需记住结果的调研 |
+
+折叠后的占位包含：结论摘要（Summary）、必须精确保留的事实（Keep，如文件路径、版本号、关键数值）、未完成事项（Open），以及由插件自动统计的工具调用与文件变更。用户在这段过程中说过的话会被**逐字引用**，不交给模型改写。
+
+### 2. 原文永远可以找回
+
+折叠只改变“模型看到什么”，不改变“发生过什么”。所有原始记录都保留在 DSH 只追加的会话日志里。模型随时可以调用 `context_recall` 取回任意块的原文，支持按关键词检索、按步骤范围读取、分页读取；对于多层压缩的块，可以先看子块目录再逐层下钻，也可以一次性穿透到最底层原文。
+
+### 3. 不破坏已有缓存
+
+日常整理**只处理上次整理之后新增的步骤**，已经形成的块不会被反复改动。这样会话前缀保持稳定，后续请求依然能命中缓存。
+
+### 4. 兜底的全局压缩
+
+当上下文仍然接近窗口上限时，插件接管 DSH 的压缩引擎（`ctx.compaction`）进行全局压缩。与传统做法不同，它允许把历史拆成**多个**压缩块，并让模型**保留关键块的原文**。此外还配备了多重保护：按物理窗口计算安全阈值、API 报告上下文超限时自动压缩重试、切换到小窗口模型前预先压缩、模型压缩失败时降级到确定性兜底等，确保会话不会因为上下文问题卡死。原生 `/compact` 命令同样由本插件处理。
+
+## 效果
+
+**主要收益：上下文质量。** 上下文里留下的都是对当前任务仍然有用的内容，已经完成、不再需要细节的部分只留下结论。模型不必在越来越长的历史里大海捞针，注意力更集中，长任务后期也更不容易遗忘约束、重复犯错或偏离目标。
+
+**次要收益：可能节省 token，但不保证。** 每次整理本身需要一次额外的模型调用；虽然输入大多命中缓存，但输出和未命中的部分仍是真实开销。折叠带来的节省会在之后的每一次请求中累积，因此：
+
+- **短任务**：整理的开销可能超过节省，总消耗持平甚至略增；
+- **长任务**：每一步都少发送大量已折叠的内容，节省会随步数持续放大，通常能明显降低总消耗。
+
+为了让这笔账透明可查，Web 界面会分别展示“折叠净节省的上下文”和“为整理/压缩额外花费的 token”（并区分命中缓存的部分与真实消耗的部分）。
+
+## 安装
+
+**从 GitHub 安装**（仓库已包含预构建的 `lib/`，无需额外授权构建脚本）：
+
+```sh
+dsh plugin --profile <profile> add github:oopstls/dsh-attention-context
+```
+
+也可以在 Web UI 中打开 **插件 → 添加插件**，输入 `github:oopstls/dsh-attention-context`。
+
+**从 DSH 源码检出直接加载**（不安装）：
+
+```sh
+pnpm dsh web --patch /abs/path/to/dsh-attention-context/cordis.patch.yml
+```
+
+> [!NOTE]
+> 本插件会接管 `ctx.compaction`，安装 patch 会自动禁用 DSH 自带的 `compaction-basic`。
+
+## 使用
+
+安装后无需任何操作，插件会在后台自动工作。如果想观察或干预：
+
+### Web 界面
+
+在会话中打开 **注意力上下文** 标签页，可以看到：
+
+- 当前上下文占用，以及距离全局压缩触发线还有多远；
+- 整个会话的分块分布（可按 token 占比或步骤顺序查看）；
+- 折叠节省的 token、额外花费的 token、缓存命中情况；
+- 每个块的摘要、保留事实、工具活动，并可直接查看原文、检索原文、手动折叠；
+- 顶部的「立即整理」「全局压缩」快捷按钮。
+
+页面宽度会跟随 DSH 对话区的宽度调整自动变化。
+
+### `/attention` 命令
+
+在聊天框中使用，不消耗任何模型 token：
+
+| 命令 | 作用 |
+|---|---|
+| `/attention` | 会话总览：块列表、节省与开销统计 |
+| `/attention strategy` | 查看当前生效的整理与压缩策略 |
+| `/attention B2` | 查看某个块的详情 |
+| `/attention recall B2 [--deep] [关键词]` | 查看或检索某个块的原文 |
+| `/attention fold B2` | 立即折叠一个保留原文的块 |
+| `/attention tidy` | 立即对新增步骤发起一次整理 |
+| `/compact` | 立即执行全局压缩 |
+
+### 模型可用的工具
+
+| 工具 | 作用 |
+|---|---|
+| `context_tidy` | 模型完成一个阶段的工作后，可主动触发整理（无需指定步骤范围） |
+| `context_recall` | 取回已折叠或已压缩块的原文 |
+| `context_blocks` | 列出当前所有块 |
+
+## 配置
+
+所有配置项均有默认值，通常无需修改。可在 profile 的 `cordis.patch.yml` 中按 `id: attention-context` 覆盖。
 
 | 字段 | 默认值 | 说明 |
 |---|---|---|
-| `stepFooter` | `true` | 在每步最后一个根工具结果末尾以独立文本块追加 `[step N]`。 |
-| `backgroundTidy` | `true` | 对上次整理后的新增步骤发起同前缀后台整理。 |
-| `tidyEveryTokens` | `50000` | 单轮内上下文增长达到该值时启动后台整理（`0` 关闭）。 |
-| `idleTidyTokens` | `4000` | 回合结束时新增超过该值则启动整理（`0` 关闭）。 |
-| `tidyMaxTokens` | `8000` | 整理调用输出上限（含推理 token）。 |
-| `compactRatio` | `0.7` | 触发多块全局压缩的窗口比例（`0` 关闭自动压力触发，保留溢出恢复与 `/compact`）。 |
-| `compactTargetRatio` | `0.55` | 全局压缩后的目标表面体积（占阈值的比例，超出时触发 L2 确定性收敛）。 |
-| `compactKeepRatio` | `0.1` | 全局压缩时原样保留的最近尾部占阈值的比例。 |
-| `compactHeadroomTokens` | `32768` | 物理窗口安全余量（与 `maxTokens` 一同从 `contextWindow` 扣除）。 |
-| `compactMaxTokens` | `12000` | 全局压缩模型调用输出上限（含推理 token）。 |
-| `maxOverflowRetries` | `2` | API 报 `CONTEXT_WINDOW_EXCEEDED` 时的最大自动紧急压缩重试次数。 |
-| `recallMaxTokens` | `20000` | 单页 `context_recall` token 预算。 |
-| `recallCollapseSteps` | `10` | 纯簿记步骤在 N 步后自动收成一行（`0` 关闭）。 |
-| `preserveSourceKinds` | `['user', 'user-question-reply', 'compact-checkpoint']` | 永不交给模型改写、逐字引用并跨多层传递的用户消息来源。 |
-| `envProbes` | `['git']` | 每步前运行的环境探针。 |
-| `debug` | `false` | 输出 `[attention-context]` 调试日志（也可设 `DSH_ATTENTION_CONTEXT_DEBUG=1`）。 |
+| `backgroundTidy` | `true` | 是否启用后台整理 |
+| `tidyEveryTokens` | `50000` | 一轮内上下文增长超过该值时触发整理（`0` 关闭） |
+| `idleTidyTokens` | `4000` | 一轮结束时新增内容超过该值则触发整理（`0` 关闭） |
+| `tidyMaxTokens` | `8000` | 单次整理调用的输出上限（含推理） |
+| `compactRatio` | `0.7` | 上下文达到窗口的该比例时触发全局压缩（`0` 关闭自动触发） |
+| `compactTargetRatio` | `0.55` | 全局压缩后的目标体积（占触发阈值的比例） |
+| `compactKeepRatio` | `0.1` | 全局压缩时原样保留的最近内容比例 |
+| `compactHeadroomTokens` | `32768` | 计算压缩阈值时预留的安全余量 |
+| `compactMaxTokens` | `12000` | 单次压缩调用的输出上限（含推理） |
+| `maxOverflowRetries` | `2` | 上下文超限报错时的最大自动重试次数 |
+| `recallMaxTokens` | `20000` | 单次取回原文的 token 预算 |
+| `recallCollapseSteps` | `10` | 仅用于查阅/整理的簿记步骤在 N 步后收起为一行（`0` 关闭） |
+| `stepFooter` | `true` | 在工具结果末尾标注步骤号，帮助整理调用准确定位边界 |
+| `preserveSourceKinds` | `['user', 'user-question-reply', 'compact-checkpoint']` | 始终逐字保留、不交给模型改写的消息来源 |
+| `envProbes` | `['git']` | 每步前运行的环境探针，用于在摘要中记录环境变化 |
+| `debug` | `false` | 输出调试日志（也可设置环境变量 `DSH_ATTENTION_CONTEXT_DEBUG=1`） |
+
+## 开发
+
+```sh
+npm run check                                  # 类型检查 + 构建 + 全部测试
+npm run inspect -- /path/to/session.jsonl      # 离线回放并查看任意会话日志的分块情况
+```
+
+模块结构、状态机与内部不变量见 [研发架构与调试指南](docs/architecture.zh.md)。
+
+## 许可证
+
+MIT
