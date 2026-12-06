@@ -15,7 +15,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 if [ -f "$HERE/../.env" ]; then set -a; . "$HERE/../.env"; set +a; fi
 MODEL="${1:-${DEEPSEEK_MODEL:-deepseek-chat}}"
 TASK="${2:-session}"
-OUT="${3:-/tmp/context-blocks-eval-$(date +%H%M%S)}"
+OUT="${3:-/tmp/attention-context-eval-$(date +%H%M%S)}"
 : "${DEEPSEEK_API_KEY:?set DEEPSEEK_API_KEY or put it in .env}"
 export DEEPSEEK_API_KEY
 mkdir -p "$OUT"

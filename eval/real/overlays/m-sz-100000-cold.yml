@@ -1,4 +1,4 @@
-- id: context-blocks
+- id: attention-context
   config:
     tidyMaxTokens: 8000
     compactMaxTokens: 12000

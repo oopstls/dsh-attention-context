@@ -1,4 +1,4 @@
 # Payback ratio 10, provider-table cache lifetime: a 20 s pause leaves the cache warm, as it really is.
-- id: context-blocks
+- id: attention-context
   config:
     cacheMissRatio: 10

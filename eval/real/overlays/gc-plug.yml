@@ -1,0 +1,8 @@
+# The plugin with background tidy off and without DSH's tool-result pruner, so the context grows
+# until the plugin's global (multi-block) compaction runs (voxel gc arm).
+- id: tool-result-pruner
+  disabled: true
+- id: attention-context
+  config:
+    backgroundTidy: false
+    tidyEveryTokens: 0

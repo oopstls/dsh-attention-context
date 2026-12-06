@@ -1,5 +1,5 @@
 # Payback ratio 10; the cache counts as cold after 15 s, so a pause between turns behaves like a user coming back later.
-- id: context-blocks
+- id: attention-context
   config:
     cacheMissRatio: 10
     cacheColdMs: 15000

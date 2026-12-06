@@ -18,7 +18,7 @@ for (const dir of fs.readdirSync(out).filter(d => fs.existsSync(path.join(out, d
   const reqs = r.reported.perRequest.map((q, i) => ({ ...q, turnStart: r.requests[i]?.turnStart === true }))
   const tokens = {}
   for (const q of reqs) {
-    const k = q.purpose === 'conversation' ? 'main' : q.purpose.replace('context-blocks-', '')
+    const k = q.purpose === 'conversation' ? 'main' : q.purpose.replace(/^(?:attention-context|context-blocks)-/u, '')
     const t = (tokens[k] ??= { requests: 0, input: 0, cacheRead: 0, output: 0 })
     t.requests += 1; t.input += q.input - q.cacheHit; t.cacheRead += q.cacheHit; t.output += q.output
   }

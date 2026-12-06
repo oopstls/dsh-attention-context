@@ -1,6 +1,6 @@
 # 20K compaction budget (context-blocks triggers at ~17K, 85% of 20K) with cold-turn pause (15s).
 # Used by `midrule` to exercise BOTH per-turn idle folds AND global compaction absorbing folded blocks.
-- id: context-blocks
+- id: attention-context
   config:
     cacheMissRatio: 10
     cacheColdMs: 15000

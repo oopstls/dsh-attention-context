@@ -1,5 +1,5 @@
 # Ratio 10, cold after 15 s, and compaction-basic's trigger lowered so a global compaction happens within ten reports.
-- id: context-blocks
+- id: attention-context
   config:
     cacheMissRatio: 10
     cacheColdMs: 15000

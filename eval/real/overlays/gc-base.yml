@@ -1,0 +1,4 @@
+# Without the plugin, and without DSH's tool-result pruner, so compaction-basic has to write its
+# checkpoint summary when the context reaches its threshold (voxel gc arm).
+- id: tool-result-pruner
+  disabled: true
