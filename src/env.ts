@@ -54,20 +54,49 @@ function clipText(text: string): string {
   return flat.length <= EFFECT_CHARS ? flat : `${flat.slice(0, EFFECT_CHARS - 1)}…`
 }
 
+/** Blank every character but newlines, keeping offsets. */
+const blank = (text: string): string => text.replace(/[^\n]/gu, '_')
+
+/**
+ * The command with heredoc bodies and the insides of quoted strings blanked, same length, so
+ * that `>`, `;` or `|` in inline code (`node -e "…a > b…"`, `python - <<'EOF'`) is not read as
+ * shell syntax. Offsets line up with the original.
+ */
+function maskShell(command: string): string {
+  const heredocs = command.replace(/<<-?[ \t]*(['"]?)([A-Za-z_]\w*)\1[^\n]*\n([\s\S]*?)(?:^[ \t]*\2[ \t]*$|(?![\s\S]))/gmu, (whole: string, _quote: string, _tag: string, body: string) => {
+    const start = whole.indexOf('\n') + 1
+    return `${whole.slice(0, start)}${blank(body)}${whole.slice(start + body.length)}`
+  })
+  return heredocs.replace(/'[^']*'|"(?:[^"\\]|\\[\s\S])*"/gu, quoted => `${quoted[0]}${quoted.slice(1, -1).replace(/[\s\S]/gu, '_')}${quoted.at(-1)}`)
+}
+
 /**
  * State-changing effects a command line names, one per `;`/`&&`/`||`/`|`/newline segment.
+ * Separators and redirects inside quoted strings or heredoc bodies do not count.
  * @param command - a shell command line.
  * @returns the effects, in order, capped.
  */
 export function commandEffects(command: string): ToolEffect[] {
   const effects: ToolEffect[] = []
-  for (const raw of command.split(/&&|\|\||[;\n|]/u)) {
-    const segment = raw.trim().replace(/^(?:\w+=\S*\s+)+/u, '')
-    if (segment.length === 0) continue
-    const match = COMMAND_EFFECTS.find(([, pattern]) => pattern.test(segment))
-    if (match !== undefined) effects.push({ kind: match[0], what: clipText(segment) })
-    else if (/(?:^|[^>&\d])>{1,2}\s*[^\s&>]/u.test(segment) && !/>{1,2}\s*\/dev\/null/u.test(segment)) {
-      effects.push({ kind: 'file', what: clipText(segment) })
+  const masked = maskShell(command)
+  const bounds: [number, number][] = []
+  let start = 0
+  for (const separator of masked.matchAll(/&&|\|\||[;\n|]/gu)) {
+    bounds.push([start, separator.index])
+    start = separator.index + separator[0].length
+  }
+  bounds.push([start, masked.length])
+  for (const [from, to] of bounds) {
+    const raw = masked.slice(from, to)
+    const lead = /^\s*(?:\w+=\S*\s+)*/u.exec(raw)![0].length
+    const end = raw.trimEnd().length
+    if (end <= lead) continue
+    const shape = raw.slice(lead, end)
+    const text = command.slice(from + lead, from + end)
+    const match = COMMAND_EFFECTS.find(([, pattern]) => pattern.test(shape))
+    if (match !== undefined) effects.push({ kind: match[0], what: clipText(text) })
+    else if (/(?:^|[^>&\d])>{1,2}\s*[^\s&>]/u.test(shape) && !/>{1,2}\s*\/dev\/null/u.test(shape)) {
+      effects.push({ kind: 'file', what: clipText(text) })
     }
     if (effects.length >= MAX_EFFECTS_PER_CALL) break
   }

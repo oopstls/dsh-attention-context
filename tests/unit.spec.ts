@@ -251,6 +251,15 @@ describe('environment effects & path validation', () => {
     expect(commandEffects('export A=1')).toEqual([{ kind: 'env', what: 'export A=1' }])
     expect(commandEffects('rm -rf build')).toEqual([{ kind: 'file', what: 'rm -rf build' }])
     expect(commandEffects('cat a')).toEqual([])
+    // `>` and separators inside quoted code or a heredoc body are not shell syntax.
+    expect(commandEffects('node -e "const a = [1]; if (a.length > 0) console.log(a)"')).toEqual([])
+    expect(commandEffects("node --input-type=module - <<'EOF'\nif (x > 1) console.log(x)\nfor (const k of o) { y >> 2 }\nEOF")).toEqual([])
+    expect(commandEffects("cat > src/a.js <<'EOF'\nif (x > 1) rm(x)\nEOF\nnode src/a.js")).toEqual([{ kind: 'file', what: "cat > src/a.js <<'EOF'" }])
+    expect(commandEffects('echo "a; b > c" > out.txt')).toEqual([{ kind: 'file', what: 'echo "a; b > c" > out.txt' }])
+    expect(commandEffects("sed -i 's/a > b/c/' f.ts && A=1 npm install x")).toEqual([
+      { kind: 'file', what: "sed -i 's/a > b/c/' f.ts" },
+      { kind: 'packages', what: 'npm install x' },
+    ])
     expect(toolEffects('write', JSON.stringify({ file_path: '/a/b.txt', content: 'x' }))).toEqual([{ kind: 'file', what: 'write /a/b.txt' }])
     expect(toolEffects('read', JSON.stringify({ file_path: '/a' }))).toEqual([])
     expect(toolEffects('todo_write', JSON.stringify({ todos: [{ content: 'x', status: 'pending' }] }))).toEqual([])
