@@ -253,6 +253,8 @@ describe('environment effects & path validation', () => {
     expect(commandEffects('cat a')).toEqual([])
     expect(toolEffects('write', JSON.stringify({ file_path: '/a/b.txt', content: 'x' }))).toEqual([{ kind: 'file', what: 'write /a/b.txt' }])
     expect(toolEffects('read', JSON.stringify({ file_path: '/a' }))).toEqual([])
+    expect(toolEffects('todo_write', JSON.stringify({ todos: [{ content: 'x', status: 'pending' }] }))).toEqual([])
+    expect(toolEffects('apply_patch', JSON.stringify({ input: '*** Update File: a.ts' }))).toEqual([{ kind: 'file', what: 'apply_patch' }])
     expect(callKind({ name: 'bash', brief: 'cd /repo && npm test' })).toBe('bash npm test')
   })
 

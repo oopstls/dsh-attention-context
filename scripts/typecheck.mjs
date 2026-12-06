@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url'
 const here = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const dshRoot = resolve(process.env.DSH_ROOT ?? join(here, '../deepseek-harness'))
 const tscBin = join(dshRoot, 'node_modules/typescript/bin/tsc')
-const tmpDir = mkdtempSync(join(tmpdir(), 'context-blocks-tc-'))
+const tmpDir = mkdtempSync(join(tmpdir(), 'attention-context-tc-'))
 const configPath = join(tmpDir, 'tsconfig.json')
 
 try {
@@ -37,6 +37,8 @@ try {
       join(here, 'tests/**/*.ts'),
       join(here, 'eval/**/*.ts'),
     ],
+    // Run directories hold frozen plugin builds (copies of src/) that would redeclare the module augmentations.
+    exclude: [join(here, 'eval/results/**')],
   }, null, 2))
 
   const run = spawnSync(process.execPath, [tscBin, '-p', configPath, '--pretty', 'false'], {

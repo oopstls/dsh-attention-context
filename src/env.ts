@@ -6,12 +6,12 @@
  *   the projection from logged `tool/call` arguments, so it is always present
  *   and replayable, but it only sees what the call's arguments say.
  * - probes: named snapshot functions run before every step. A changed
- *   snapshot is logged as a `plugin:context-blocks/env` record; a block's
+ *   snapshot is logged as a `plugin:attention-context/env` record; a block's
  *   environment diff is the difference between the snapshot before its first
  *   step and the snapshot after its last one. The built-in `git` probe
  *   snapshots `git status --porcelain` and `HEAD` of the session directory.
  *
- * @module dsh-context-blocks/env
+ * @module dsh-attention-context/env
  */
 
 import { execFile } from 'node:child_process'
@@ -90,7 +90,9 @@ export function toolEffects(name: string, rawArguments: string): ToolEffect[] {
       const value = record[key]
       if (typeof value === 'string' && value.length > 0) return [{ kind: 'file', what: clipText(`${name} ${value}`) }]
     }
-    return [{ kind: 'file', what: name }]
+    // A patch names its files in its body; any other `*_write`-style tool without a path argument
+    // (todo_write, memory_write) changes no workspace file.
+    return /patch/iu.test(name) ? [{ kind: 'file', what: name }] : []
   }
   const command = record['command'] ?? record['cmd']
   return typeof command === 'string' ? commandEffects(command) : []
