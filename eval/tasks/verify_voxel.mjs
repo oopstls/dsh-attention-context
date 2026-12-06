@@ -561,7 +561,8 @@ check('mesher', 'faces', 17, async () => {
   w = mk(); w.setBlock(4, 10, 4, 9); w.setBlock(5, 10, 4, 9)
   assert(buildChunkMesh(w, 0, 0).faces === 10, 'glass-glass faces must be hidden')
   w = mk(); w.setBlock(4, 10, 4, 9); w.setBlock(5, 10, 4, 3)
-  assert(buildChunkMesh(w, 0, 0).faces === 11, 'glass next to stone')
+  // The chapter's rule hides the glass face against stone (11); its parenthetical says that face shows (12).
+  assert([11, 12].includes(buildChunkMesh(w, 0, 0).faces), 'glass next to stone')
   w = mk(); w.setBlock(15, 10, 4, 3); w.setBlock(16, 10, 4, 3)
   assert(buildChunkMesh(w, 0, 0).faces === 5, 'chunk border')
 })

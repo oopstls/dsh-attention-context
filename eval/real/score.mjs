@@ -127,11 +127,22 @@ for (const c of calls) {
   for (const fact of facts) if (s.includes(`${fact.city.toLowerCase()}.md`) && ['read', 'bash', 'grep'].includes(c.name)) reportReads[fact.city] = (reportReads[fact.city] ?? 0) + 1
 }
 const rereads = Object.values(reportReads).reduce((s, v) => s + Math.max(0, v - 1), 0)
+// Workspace file reads (the read tool, or cat/sed/head/tail in bash) and how many of them read a file
+// that had been read before in the session: what folding costs when the model needs an original again.
+const readPaths = (c) => {
+  if (c.name === 'read' && typeof c.input?.file_path === 'string') return [c.input.file_path.replace(/^.*\/r\/ws\//u, '')]
+  if (c.name !== 'bash' || typeof c.input?.command !== 'string') return []
+  return [...c.input.command.matchAll(/\b(?:cat|head|tail|sed\s+-n\s+'[^']*'|less|nl)\s+((?:[\w./-]+\.(?:js|mjs|md|json|log|html)\s*)+)/gu)]
+    .flatMap(m => m[1].trim().split(/\s+/u))
+}
+const seenFiles = new Set()
+let fileReads = 0, fileRereads = 0
+for (const c of calls) for (const p of readPaths(c)) { fileReads += 1; if (seenFiles.has(p)) fileRereads += 1; seenFiles.add(p) }
 const blockItems = calls.filter(c => c.name === 'context_block').flatMap(c => c.input.items ?? [])
 
 // Plugin records.
 const logFile = execFileSync('bash', ['-c', `ls ${JSON.stringify(run)}/home/sessions/*/*/session.v4.jsonl.zstd | head -1`]).toString().trim()
-const records = execFileSync('zstd', ['-dc', logFile], { maxBuffer: 1 << 28 }).toString().split('\n').filter(Boolean).map(l => JSON.parse(l))
+const records = execFileSync('zstd', ['-dc', logFile], { maxBuffer: 1 << 30 }).toString().split('\n').filter(Boolean).map(l => JSON.parse(l))
   .filter(e => /^plugin:(attention-context|context-blocks)\//.test(String(e.type)))
 const rec = type => records.filter(e => e.type === `plugin:attention-context/${type}` || e.type === `plugin:context-blocks/${type}`).map(e => e.data)
 const blocks = rec('block').filter(b => b.auto !== 'recall')
@@ -295,7 +306,7 @@ const result = {
   meanContext: Math.round(mainInputs.reduce((a, b) => a + b, 0) / Math.max(1, mainInputs.length)),
   usdWarm: usd(false),
   usdCold: usd(true),
-  tools: byName, rereads,
+  tools: byName, rereads, fileReads, fileRereads,
   recallStats,
   tidyStats,
   blockStats,
