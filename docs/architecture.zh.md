@@ -11,7 +11,7 @@
 | `src/index.ts` | `AttentionContext extends CompactionEngine`：同时提供 `ctx.attentionContext` 与 `ctx.compaction`；实现双轨步号锚定、`agent/pre-step` 增量整理落地、多块全局压缩（含 7 道高可用防线与 L1/L2/L3 三级降级）、`compactIfNeeded` / `compactNow` / `compactRegion` 与用户控制方法。 |
 | `src/types.ts` | 配置接口、持久化记录 `plugin:attention-context/*`、`AttentionContextWireView` 及 DSH 类型扩展声明。 |
 | `src/projection.ts` | 纯事件回放投影（`applyEvent`、`PROJECTION_KEY = 'attentionContext'`）：追踪 `lastStepCallId`（单步单标）、无工具步骤预览、`organizedThroughStep` 水位、统一 `unfolded`/`folded`/`absorbed` 块模型、跨多层 `qs` 用户原话传递与 Fork 继承识别。 |
-| `src/surface.ts` | `SurfaceMap`、平衡分段（`resolveSegments`）、`planFold` 与 `landFold`（相邻写入 `compaction/prune` + `surfaceOp: replace`）。 |
+| `src/surface.ts` | `SurfaceMap`、平衡分段（`resolveSegments`）、`planFold` 与 `landFold`（每段先写计价事件，紧接着写 `surfaceOp: replace`：一般是 `compaction/prune`；一次全局压缩的第一个替换改用该次压缩唯一的 `compaction/summary`，因为 DSH 读取会话日志时要求每个成功的 `compaction/start`…`compaction/end` 里恰好有一个）。 |
 | `src/render.ts` | 占位消息模板（防误执行声明 + `qs` 用户原话 + 后台任务标注 + `Activity`/`Changed`）、精简系统提示词、取回消息渲染。 |
 | `src/tidy.ts` | 双轨无工具步锚点（`unmarkedStepAnchors`）、增量整理提示词（仅限 `fromStep..throughStep`）、多块全局压缩提示词与容错 JSON 解析器。 |
 | `src/env.ts` | 工具调用副作用抽取（`toolEffects`、`commandEffects`）及步前 `git` 环境探针。 |

@@ -1196,14 +1196,18 @@ export class AttentionContext extends CompactionEngine {
 
     const allShadowedSeqs: SessionSeq[] = []
     let totalShadowedHeuristic = 0
-    let lastPlaceholderSeq: SessionSeq | undefined
+    // The first fold this compaction lands is metered by its one `compaction/summary`; a successful
+    // `compaction/start`…`compaction/end` without one is a corrupt stored log for DSH's reader.
+    let summarySeq: SessionSeq | undefined
     const summaryParts: string[] = []
+    const deterministic = { provider: 'attention-context', model: 'fallback' }
 
     const landRange = (
       rangeFrom: number,
       rangeTo: number,
       title: string,
       fields: SummaryFields,
+      writer: { provider: string; model: string },
     ): boolean => {
       const curState = this.state(session)
       const curMeas = meter.measure(session)
@@ -1256,16 +1260,17 @@ export class AttentionContext extends CompactionEngine {
         ],
         activeJobs,
         trigger,
+        ...summarySeq === undefined
+          ? { summaryEvent: { compactionId, sourceCommandId, provider: writer.provider, model: writer.model } }
+          : {},
       })
+      if (landed.summarySeq !== undefined) summarySeq = landed.summarySeq
       for (const b of straddling) {
         if (b.from < rangeFrom) this.formBlock(session, { from: b.from, to: rangeFrom - 1, title: b.title, by: b.by, decision: 'unfolded', evidence: `rest of ${b.id} after ${block.id}` })
         if (b.to > rangeTo) this.formBlock(session, { from: rangeTo + 1, to: b.to, title: b.title, by: b.by, decision: 'unfolded', evidence: `rest of ${b.id} after ${block.id}` })
       }
       allShadowedSeqs.push(...plan.segments.flat())
       totalShadowedHeuristic += plan.shadowedHeuristic.reduce((a, b) => a + b, 0)
-      if (landed.placeholderSeqs.length > 0) {
-        lastPlaceholderSeq = landed.placeholderSeqs.at(-1)! as SessionSeq
-      }
       summaryParts.push(`[${block.id} ${stepSpan(block)} · ${title}] ${fields.summary}`)
       this.trace('compact.land', {
         session: session.id,
@@ -1337,7 +1342,7 @@ export class AttentionContext extends CompactionEngine {
                 if (p.from <= prevEnd) continue
                 prevEnd = p.to
                 if (p.decision === 'fold' && p.summary !== undefined) {
-                  const ok = landRange(p.from, p.to, p.title, { summary: p.summary, keep: p.keep, open: p.open })
+                  const ok = landRange(p.from, p.to, p.title, { summary: p.summary, keep: p.keep, open: p.open }, route.config)
                   if (!ok) unfoldedHints.push({ from: p.from, to: p.to, title: p.title })
                 } else {
                   unfoldedHints.push({ from: p.from, to: p.to, title: p.title })
@@ -1346,7 +1351,7 @@ export class AttentionContext extends CompactionEngine {
               this.materializeUnfoldedGaps(session, from, through, unfoldedHints, 'harness')
             } else if (parsed?.kind === 'single') {
               const title = from === 1 ? `everything through step ${through}` : stepSpan({ from, to: through })
-              landRange(from, through, title, { summary: parsed.summary })
+              landRange(from, through, title, { summary: parsed.summary }, route.config)
             }
           }
         } catch (error: unknown) {
@@ -1367,21 +1372,24 @@ export class AttentionContext extends CompactionEngine {
         const cur = this.state(session)
         const summary = fallbackCompactSummary(cur, through, from)
         const title = from === 1 ? `compacted steps 1–${through}` : `compacted ${stepSpan({ from, to: through })}`
-        const ok = landRange(from, through, title, { summary })
+        const ok = landRange(from, through, title, { summary }, deterministic)
         // On overflow, if `[from, through]` still didn't shrink and `through < completed`, widen to `completed`.
         if (!ok && mode === 'overflow' && through < completed) {
           const wideSummary = fallbackCompactSummary(this.state(session), completed, from)
-          landRange(from, completed, `compacted steps ${from}–${completed}`, { summary: wideSummary })
+          landRange(from, completed, `compacted steps ${from}–${completed}`, { summary: wideSummary }, deterministic)
         }
       }
 
+      if (summarySeq === undefined) {
+        session.append('compaction/end', { ...lifecycle, error: `no stretch of steps ${from}–${through} could be folded` })
+        return null
+      }
       const endEvent = session.append('compaction/end', lifecycle)
-      if (allShadowedSeqs.length === 0 || lastPlaceholderSeq === undefined) return null
       return {
         compactionId,
         ...sourceCommandId === undefined ? {} : { sourceCommandId },
         startSeq: startEvent.seq,
-        summarySeq: lastPlaceholderSeq,
+        summarySeq,
         endSeq: endEvent.seq,
         summary: [{ type: 'text', text: summaryParts.join('\n') }],
         shadowedRange: { start: allShadowedSeqs[0]!, end: allShadowedSeqs.at(-1)! },

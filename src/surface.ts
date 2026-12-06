@@ -13,7 +13,8 @@
  */
 
 import { toolPairingBalancedAfter, toolPairingBalancedBefore } from '@deepseek-ai/dsh-compaction'
-import type {} from '@deepseek-ai/dsh-compaction'
+import type { CompactionId } from '@deepseek-ai/dsh-compaction'
+import type { CommandId } from '@deepseek-ai/dsh-commands/brand'
 import { createUserMessage, boundContextSummary } from '@deepseek-ai/dsh-llm'
 import { appendPluginRecord } from '@deepseek-ai/dsh-session'
 import type { Session, SessionSeq } from '@deepseek-ai/dsh-session'
@@ -187,6 +188,21 @@ export interface LandFoldInput {
   /** Active background jobs started inside this block (annotated during forced/global compaction). */
   readonly activeJobs?: readonly string[] | undefined
   readonly trigger: FoldTrigger
+  /**
+   * Set on the first fold a global compaction lands: its first replacement is metered by the
+   * compaction's one `compaction/summary` (which a successful `compaction/start`…`end` must hold)
+   * instead of a `compaction/prune`.
+   */
+  readonly summaryEvent?: FoldSummaryEvent | undefined
+}
+
+/** The compaction a fold's `compaction/summary` belongs to, and who wrote the summary. */
+export interface FoldSummaryEvent {
+  readonly compactionId: CompactionId
+  readonly sourceCommandId?: CommandId | undefined
+  /** Provider route that wrote the summary; `attention-context` for the deterministic fallback. */
+  readonly provider: string
+  readonly model: string
 }
 
 /** Build the placeholder messages of a plan. */
@@ -205,22 +221,39 @@ export function placeholderMessages(input: Omit<LandFoldInput, 'session' | 'mete
   }))
 }
 
-/** Land a fold: adjacent `compaction/prune` + `user/message` surface replace per segment, then `folded` record. */
-export function landFold(input: LandFoldInput): { placeholderSeqs: number[]; placeholderTokens: number } {
-  const { session, meter, block, plan, trigger } = input
+/**
+ * Land a fold: per segment, a metering event (`compaction/prune`, or for the first segment the
+ * compaction's `compaction/summary` when `summaryEvent` is set) immediately followed by its
+ * `user/message` surface replace; then the `folded` record.
+ */
+export function landFold(input: LandFoldInput): { placeholderSeqs: number[]; placeholderTokens: number; summarySeq?: SessionSeq } {
+  const { session, meter, block, plan, trigger, summaryEvent } = input
   const messages = placeholderMessages(input)
   const placeholderSeqs: number[] = []
   let placeholderTokens = 0
+  let summarySeq: SessionSeq | undefined
   plan.segments.forEach((segment, index) => {
     const message = messages[index]!
     placeholderTokens += meter.estimateMessage(message)
     const start = segment[0]!
     const end = segment.at(-1)!
-    session.append('compaction/prune', {
+    const price = {
       shadowedRange: { start, end },
       shadowedSeqs: segment,
       shadowedTokenCount: plan.shadowedHeuristic[index]!,
-    })
+    }
+    if (index === 0 && summaryEvent !== undefined) {
+      summarySeq = session.append('compaction/summary', {
+        compactionId: summaryEvent.compactionId,
+        ...summaryEvent.sourceCommandId === undefined ? {} : { sourceCommandId: summaryEvent.sourceCommandId },
+        summary: message.content,
+        ...price,
+        provider: summaryEvent.provider,
+        model: summaryEvent.model,
+      }).seq
+    } else {
+      session.append('compaction/prune', price)
+    }
     const replacement = session.append('user/message', message, {
       surfaceOp: { op: 'replace', startSeq: start, endSeq: end },
       sourceEventSeqs: segment,
@@ -236,5 +269,5 @@ export function landFold(input: LandFoldInput): { placeholderSeqs: number[]; pla
     trigger,
     ...input.absorbed === undefined || input.absorbed.length === 0 ? {} : { absorbed: input.absorbed },
   })
-  return { placeholderSeqs, placeholderTokens }
+  return { placeholderSeqs, placeholderTokens, ...summarySeq === undefined ? {} : { summarySeq } }
 }

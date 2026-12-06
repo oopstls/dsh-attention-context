@@ -167,3 +167,56 @@ describe('partial covers of unfolded blocks', () => {
     } finally { await ctx.fiber.dispose() }
   })
 })
+
+describe('recall after a global compaction, with the session persisted', () => {
+  it('reads a compacted block back from the persisted log', async () => {
+    const { ctx, events } = await run([
+      bash('cat report NEEDLE_REPORTER_marlow'), bash('cat noise-1'), bash('cat noise-2'),
+      bash('cat noise-3'), bash('cat noise-4'), bash('cat noise-5'),
+      { tool: 'context_recall', args: { block: 'B1', query: 'NEEDLE' } },
+      { text: 'done' },
+    ], {
+      persist: true,
+      contextWindow: 7000,
+      outputChars: 2400,
+      config: { backgroundTidy: false, tidyEveryTokens: 0, idleTidyTokens: 0, compactRatio: 0.6, compactKeepRatio: 0.1, compactHeadroomTokens: 0 },
+      compactAnswer: JSON.stringify({ blocks: [{ from: 1, to: 3, title: 'reports', decision: 'fold', summary: 'Read the report and two noise files.' }] }),
+    })
+    try {
+      const results = events.filter(e => e.type === 'tool/result').map(e => JSON.stringify(e.data))
+      const recall = results.find(r => r.includes('Historical snapshot of B1') || r.includes('cannot be read'))
+      expect(recall).toBeDefined()
+      expect(recall).toContain('NEEDLE_REPORTER_marlow')
+      // The successful compaction holds exactly one summary, which meters the replacement right after it.
+      const types = events.map(e => e.type)
+      const start = types.indexOf('compaction/start')
+      const end = types.indexOf('compaction/end')
+      expect(types.slice(start, end).filter(t => t === 'compaction/summary').length).toBe(1)
+      const summaryAt = types.indexOf('compaction/summary')
+      expect(types[summaryAt + 1]).toBe('user/message')
+    } finally { await ctx.fiber.dispose() }
+  })
+
+  it('keeps the log readable when a global compaction absorbs a tidy-folded block', async () => {
+    const { ctx, events } = await run([
+      bash('cat report-alpha NEEDLE_ALPHA_777'), bash('cat report-beta'),
+      { tool: 'context_tidy', args: {} },
+      bash('cat e1'), bash('cat e2'), bash('cat e3'), bash('cat e4'), bash('cat e5'), bash('cat e6'),
+      { tool: 'context_recall', args: { block: 'B2', deep: true, query: 'NEEDLE' } },
+      { text: 'done' },
+    ], {
+      persist: true,
+      contextWindow: 7000,
+      outputChars: 2400,
+      config: { backgroundTidy: true, tidyEveryTokens: 0, idleTidyTokens: 0, compactRatio: 0.6, compactKeepRatio: 0.1, compactHeadroomTokens: 0 },
+      tidyAnswer: JSON.stringify({ blocks: [{ from: 1, to: 2, title: 'alpha and beta', decision: 'fold', summary: 'Reviewed alpha and beta.' }] }),
+      compactAnswer: JSON.stringify({ blocks: [{ from: 1, to: 6, title: 'rollup', decision: 'fold', summary: 'Rolled up the reports and e1–e3.' }] }),
+    })
+    try {
+      const results = events.filter(e => e.type === 'tool/result').map(e => JSON.stringify(e.data))
+      const recall = results.find(r => r.includes('Historical snapshot of B2') || r.includes('cannot be read') || r.includes('B2 is'))
+      expect(recall).toBeDefined()
+      expect(recall).toContain('NEEDLE_ALPHA_777')
+    } finally { await ctx.fiber.dispose() }
+  })
+})
