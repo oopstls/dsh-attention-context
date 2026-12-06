@@ -2,7 +2,26 @@
   "name": "dsh-attention-context",
   "description": "Attention-driven context management and compaction engine for deepseek-harness: seamlessly partitions history into unfolded and folded blocks via background model tidying, owns ctx.compaction with multi-block global compaction and overflow recovery, supports multi-level recall with model-controlled deep penetration, and exposes /attention plus Web UI controls.",
   "version": "0.8.0",
-  "private": true,
+  "icon": "./icon.svg",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "context-management",
+    "compaction",
+    "ai-agent"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oopstls/dsh-attention-context.git"
+  },
+  "homepage": "https://github.com/oopstls/dsh-attention-context#readme",
+  "bugs": {
+    "url": "https://github.com/oopstls/dsh-attention-context/issues"
+  },
+  "engines": {
+    "dsh": ">=0.2.0 <0.3.0"
+  },
   "type": "module",
   "main": "lib/index.js",
   "exports": {

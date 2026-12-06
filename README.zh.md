@@ -1,5 +1,7 @@
 # dsh-attention-context
 
+[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
+
 [English](README.md) | 中文 · [研发架构与调试指南](docs/architecture.zh.md)
 
 [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）的**注意力上下文管理插件**（同时接管 `ctx.compaction` 压缩引擎）。它以独立插件目录形态存在，不修改 DSH 源码：将“如何分块、哪些展开保留原文、哪些折叠成摘要”的判断交给模型按注意力自主决定，原文永久留在只追加会话日志中，可多层精确召回、可观测、可验证。
@@ -41,9 +43,11 @@
 
 ## 安装与使用
 
-1. **按 DSH 插件包安装**：
-   - 在 Web UI 打开 **插件 → 添加插件**，输入 `dsh-attention-context` 目录绝对路径；或
-   - 命令行执行：`dsh plugin --profile <profile> add /abs/path/to/dsh-attention-context`
+1. **直接从 GitHub 安装（推荐，含预构建 `lib/`，无需构建授权）**：
+   ```sh
+   dsh plugin --profile <profile> add github:oopstls/dsh-attention-context
+   ```
+   或在 Web UI 打开 **插件 → 添加插件**，输入 `github:oopstls/dsh-attention-context` 或本地目录绝对路径。
 2. **源码模式直接加载（DSH 源码检出）**：
    ```sh
    pnpm dsh web --patch /abs/path/to/dsh-attention-context/cordis.patch.yml
