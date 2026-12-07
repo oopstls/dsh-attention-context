@@ -51,7 +51,6 @@ function parseSse(sse) {
 const prices = JSON.parse(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), '../prices.json'), 'utf8')).models
 const turnPrompts = fs.readdirSync(path.join(run, 'turns')).filter(f => f.endsWith('.json')).sort((a, b) => parseInt(a) - parseInt(b))
   .map(f => JSON.parse(fs.readFileSync(path.join(run, 'turns', f), 'utf8')).turn)
-const usage = new Map(fs.readFileSync(path.join(wire, 'index.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l)).map(r => [r.n, r]))
 const files = fs.readdirSync(wire).filter(f => f.endsWith('.request.json')).sort()
 const tokens = {}
 const calls = []
@@ -68,16 +67,28 @@ const priced = []
 // Per human turn: requests and tokens of every kind (auxiliary calls between turns count to the turn
 // before them), and the main context size at the turn's last request.
 const perTurn = []
-for (const f of files) {
-  const n = f.slice(0, 4)
-  const { body } = JSON.parse(fs.readFileSync(path.join(wire, f), 'utf8'))
-  const k = kind(body)
-  const u = usage.get(n)?.usage ?? {}
+// Requests in the order they were made: index.jsonl is append-only. Before the wire-proxy fix, a proxy
+// restarted on an existing log (a resumed run) could reuse request numbers, so a request file may hold a
+// later request than the first index line with its number; such earlier requests keep their usage from
+// the index but have no body (kind from their tool list; no turn start, text or tool calls).
+const order = fs.readFileSync(path.join(wire, 'index.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l)).filter(r => r.n !== undefined && !r.error)
+const lastAt = new Map(order.map((r, i) => [r.n, i]))
+const fileSet = new Set(files.map(f => f.slice(0, -'.request.json'.length)))
+const lostBodies = order.filter((r, i) => lastAt.get(r.n) !== i).length
+for (const [i, entry] of order.entries()) {
+  const n = entry.n
+  const own = lastAt.get(n) === i && fileSet.has(n)
+  const body = own ? JSON.parse(fs.readFileSync(path.join(wire, `${n}.request.json`), 'utf8')).body : { messages: [], tools: (entry.tools ?? []).map(name => ({ name })) }
+  // (a lost tidy call carries the main tool list and counts as main; DSH's compaction call has its header)
+  const k = !own && entry.compact ? 'compact-host' : kind(body)
+  const u = entry.usage ?? {}
   const t = (tokens[k] ??= { requests: 0, input: 0, cacheRead: 0, output: 0 })
   t.requests += 1; t.input += u.input_tokens ?? 0; t.cacheRead += u.cache_read_input_tokens ?? 0; t.output += u.output_tokens ?? 0
   const lastText = body.messages?.at(-1)?.role === 'user' ? blocksOf(body.messages.at(-1)).map(textOf).join('') : ''
-  const turnStart = k === 'main' && turn < turnPrompts.length && lastText.includes(turnPrompts[turn])
-  if (turnStart) turn += 1
+  // (any later turn's prompt counts: a turn's first request may be one of the lost bodies above)
+  const next = k === 'main' && lastText ? turnPrompts.findIndex((p, j) => j >= turn && lastText.includes(p)) : -1
+  const turnStart = next >= 0
+  if (turnStart) turn = next + 1
   const pt = (perTurn[Math.max(0, turn - 1)] ??= { turn: Math.max(1, turn), main: 0, aux: 0, input: 0, cacheRead: 0, output: 0, auxInput: 0, auxCacheRead: 0, auxOutput: 0, peakContext: 0, endContext: 0 })
   if (k === 'main') pt.main += 1; else pt.aux += 1
   pt.input += (u.input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0); pt.cacheRead += u.cache_read_input_tokens ?? 0; pt.output += u.output_tokens ?? 0
@@ -88,9 +99,9 @@ for (const f of files) {
     peakContext = Math.max(peakContext, (u.input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0))
     mainInputs.push((u.input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0))
     firstMainInput ??= u.input_tokens ?? 0
-    lastMain = body
+    if (own) lastMain = body
     const sse = path.join(wire, `${n}.response.sse`)
-    if (fs.existsSync(sse)) {
+    if (own && fs.existsSync(sse)) {
       const parsed = parseSse(fs.readFileSync(sse, 'utf8'))
       calls.push(...parsed.calls.map(c => ({ ...c, n, turn })))
       const parts = []
@@ -110,6 +121,9 @@ for (const f of files) {
     }
   }
 }
+
+// A turn whose first request was a lost body has its requests counted under the turn before it.
+for (let i = 0; i < turn; i += 1) perTurn[i] ??= { turn: i + 1, main: 0, aux: 0, input: 0, cacheRead: 0, output: 0, auxInput: 0, auxCacheRead: 0, auxOutput: 0, peakContext: 0, endContext: 0, countedInTurnBefore: true }
 
 // USD under every model in prices.json. "cold" also charges each turn's first request in full, as when
 // the user was away longer than the cache lives (DeepSeek's own cache stayed warm in these runs).
@@ -227,14 +241,17 @@ if (scenario.startsWith('X:')) {
   // Long tasks with per-turn workspace snapshots (SNAPSHOT=1): score every turn's state against what
   // should hold at that turn (cached in turn-checks.json, as it takes a while).
   const snaps = path.join(run, 'snapshots')
-  const perTurnVerifier = { 'X:voxel': ['verify_voxel.mjs'], 'X:fps': ['verify_fps.mjs', '--browser'] }[scenario]
+  const perTurnVerifier = { 'X:voxel': ['verify_voxel.mjs'], 'X:fps': ['verify_fps.mjs', '--browser'], 'X:voxel3d': ['verify_voxel3d.mjs'] }[scenario]
+  // the 3D voxel verifier takes minutes per snapshot: score every third turn and the last (TURN_STRIDE)
+  const stride = Number(process.env.TURN_STRIDE ?? (scenario === 'X:voxel3d' ? 3 : 1))
   if (perTurnVerifier !== undefined && fs.existsSync(snaps)) {
     const cache = path.join(run, 'turn-checks.json')
     const byTurn = fs.existsSync(cache) ? JSON.parse(fs.readFileSync(cache, 'utf8')) : {}
-    for (const k of fs.readdirSync(snaps).map(Number).filter(Number.isFinite).sort((a, b) => a - b)) {
-      if (byTurn[k] !== undefined) continue
+    const turns = fs.readdirSync(snaps).map(Number).filter(Number.isFinite).sort((a, b) => a - b)
+    for (const k of turns.filter(k => k % stride === 0 || k === turns.at(-1))) {
+      if (byTurn[k] !== undefined) continue  // (voxel3d: perf: false marks a turn cached without the perf group; add it with voxel3d_turnchecks.mjs --perf)
       const [script, ...extra] = perTurnVerifier
-      const out = JSON.parse(execFileSync('node', [path.join(path.dirname(new URL(import.meta.url).pathname), '../tasks', script), path.join(snaps, String(k)), '--turn', String(k), '--json', ...extra], { maxBuffer: 1 << 26 }).toString().trim().split('\n').at(-1))
+      const out = JSON.parse(execFileSync('node', [path.join(path.dirname(new URL(import.meta.url).pathname), '../tasks', script), path.join(snaps, String(k)), '--turn', String(k), '--json', ...extra], { maxBuffer: 1 << 26, timeout: 1_800_000 }).toString().trim().split('\n').at(-1))
       byTurn[k] = { passed: out.passed, total: out.total, ids: Object.keys(out.checks), failed: Object.keys(out.checks).filter(c => !out.checks[c]) }
       fs.writeFileSync(cache, JSON.stringify(byTurn, null, 1))
     }
@@ -251,9 +268,29 @@ if (scenario.startsWith('X:')) {
     answers.regressions = [...regressions]
   }
   fs.writeFileSync(path.join(run, 'final.txt'), finals.at(-1) ?? '')
-  const out = JSON.parse(execFileSync('python3', [path.join(path.dirname(new URL(import.meta.url).pathname), '../tasks/verify.py'), scenario.slice(2), path.join(run, 'ws'), path.join(run, 'final.txt')]).toString())
-  answers.checks = `${out.passed}/${out.total}`
-  answers.failed = Object.entries(out.checks).filter(([, v]) => v === false).map(([key]) => key)
+  // REUSE_CHECKS=1 keeps the final checks of the existing score.json (when only the token accounting changed;
+  // write the new score.json elsewhere first, as a shell redirect empties it before this runs).
+  const prev = process.env.REUSE_CHECKS && fs.existsSync(path.join(run, 'score.json')) ? JSON.parse(fs.readFileSync(path.join(run, 'score.json'), 'utf8')).answers : undefined
+  if (prev?.checks !== undefined) {
+    answers.checks = prev.checks
+    answers.failed = prev.failed
+  } else {
+    const out = JSON.parse(execFileSync('python3', [path.join(path.dirname(new URL(import.meta.url).pathname), '../tasks/verify.py'), scenario.slice(2), path.join(run, 'ws'), path.join(run, 'final.txt')]).toString())
+    answers.checks = `${out.passed}/${out.total}`
+    answers.failed = Object.entries(out.checks).filter(([, v]) => v === false).map(([key]) => key)
+  }
+  if (scenario === 'X:voxel3d') {
+    // Fixed views, a recorded play session and an exploration bot on the final build (eval/real/showcase_voxel3d.mjs).
+    const dir = path.join(run, 'showcase')
+    if (!fs.existsSync(path.join(dir, 'showcase.json'))) {
+      try { execFileSync('node', [path.join(path.dirname(new URL(import.meta.url).pathname), 'showcase_voxel3d.mjs'), path.join(run, 'ws'), dir], { stdio: 'ignore', timeout: 900_000 }) } catch { /* recorded below as missing */ }
+    }
+    const sc = fs.existsSync(path.join(dir, 'showcase.json')) ? JSON.parse(fs.readFileSync(path.join(dir, 'showcase.json'), 'utf8')) : null
+    answers.showcase = sc === null ? 'missing' : {
+      viewErrors: Object.entries(sc.views).filter(([k, v]) => !k.startsWith('_') && v.error).map(([k]) => k),
+      play: sc.play?.error ?? `${sc.play?.fps} fps`, explore: sc.explore?.error ?? sc.explore,
+    }
+  }
   if (scenario === 'X:fps') {
     // Fixed views and a recorded play session of the final build (eval/real/showcase.mjs).
     const dir = path.join(run, 'showcase')
@@ -317,6 +354,8 @@ const result = {
   totalOutput: Object.values(tokens).reduce((s, t) => s + t.output, 0),
   peakContext,
   hostCompactions,
+  // requests whose body was overwritten by a restarted wire proxy (usage kept from index.jsonl)
+  lostBodies,
   perTurn,
   meanContext: Math.round(mainInputs.reduce((a, b) => a + b, 0) / Math.max(1, mainInputs.length)),
   usdWarm: usd(false),

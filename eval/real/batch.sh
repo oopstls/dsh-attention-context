@@ -19,7 +19,7 @@ printf '%s\n' "${jobs[@]}" | xargs -P "$PAR" -L 1 bash -c '
   scen="$0"; arm="$1"; dir="$2"
   [ -f "$dir/score.json" ] && exit 0
   if [ "$arm" = base ]; then export PATCH=none; else unset PATCH; fi
-  PAUSE="${PAUSE:-20}" bash "'"$HERE"'/quality.sh" "'"$PLUGIN"'" "$scen" "$dir" > "$dir.log" 2>&1 || { echo "FAILED $dir"; exit 0; }
+  PAUSE="${PAUSE:-20}" bash "'"$HERE"'/quality.sh" "'"$PLUGIN"'" "$scen" "$dir" >> "$dir.log" 2>&1 || { echo "FAILED $dir"; exit 0; }
   node "'"$HERE"'/score.mjs" "$dir" --json > "$dir/score.json" 2>> "$dir.log" || echo "SCORE FAILED $dir"
   echo "done $dir"
 '

@@ -67,6 +67,14 @@ if [ "${PATCH:-}" = none ] && [ "${KEEP_OVERLAY:-0}" != 1 ]; then unset EXTRA_PA
 # An overlay argument of "none" runs the plugin with its own defaults.
 if [ "${EXTRA_PATCH:-}" = none ] || [ "${EXTRA_PATCH:-}" = "$HERE/overlays/none" ]; then unset EXTRA_PATCH; fi
 echo "$SCEN" > "$(mkdir -p "$RUN" && cd "$RUN" && pwd)/scenario"
+# A run that was stopped between turns resumes: its session continues (sdk-session.mjs reads session-id)
+# with the first turn that has no turns/<n>.json yet.
+DONE=$(find "$RUN/turns" -name '*.json' 2>/dev/null | wc -l | tr -d ' ')
+if [ "$DONE" -gt 0 ]; then
+  [ "$DONE" -ge "${#T[@]}" ] && { echo "all ${#T[@]} turns done"; exit 0; }
+  echo "== resuming after turn $DONE ($(date))" >&2
+  T=("${T[@]:$DONE}")
+fi
 # PAUSE (seconds between turns, default 20) longer than the overlay's cacheColdMs lets idle work finish.
 ARGS=("${T[0]}")
 # RESTART=1 resumes the session in a new process between turns (as `dsh -c` would), after the pause.

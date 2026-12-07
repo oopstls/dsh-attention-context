@@ -90,7 +90,7 @@ for (const task of tasks) {
     return vals.length === 0 ? '–' : `${(mean(vals) * 100).toFixed(0)}%`
   }
   for (let t = 1; t <= turns; t += 1) {
-    const ctx = rs => mean(rs.map(r => r.perTurn?.[t - 1]?.endContext).filter(Number.isFinite))
+    const ctx = rs => mean(rs.map(r => r.perTurn?.[t - 1]?.endContext).filter(v => Number.isFinite(v) && v > 0))  // (0: a turn counted in the turn before it)
     const c = (rs, m) => mean(rs.map(r => cum(r, t, m)))
     const bf = c(base, 'deepseek-v4.1-flash'), bs = c(base, 'claude-sonnet-5.5'), pf = c(plug, 'deepseek-v4.1-flash'), ps = c(plug, 'claude-sonnet-5.5')
     const aux = mean(plug.map(r => r.perTurn?.[t - 1]?.aux ?? 0))

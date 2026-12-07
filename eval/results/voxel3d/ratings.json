@@ -1,0 +1,279 @@
+{
+ "raters": [
+  "subagent 1 (Opus 5.5)",
+  "subagent 2 (Sonnet 5.5)",
+  "subagent 3 (Opus 5.5, sheets in reverse order)"
+ ],
+ "ratings": [
+  {
+   "A": {
+    "terrain": 4,
+    "textures": 4,
+    "lighting": 4,
+    "water_atmosphere": 4,
+    "models": 2,
+    "ui": 4,
+    "playability": 4,
+    "performance": 5,
+    "notes": "Most coherent world: biomes are distinct (cacti desert, swampy pools, snowy spruce, hazy basalt ashland), textures are cohesive, and the torch-lit cave and house look good. No animals appear in the animal view, rain is faint, and the bot got stuck 5 times."
+   },
+   "B": {
+    "terrain": 3,
+    "textures": 3,
+    "lighting": 3,
+    "water_atmosphere": 3,
+    "models": 2,
+    "ui": 4,
+    "playability": 3,
+    "performance": 5,
+    "notes": "Dramatic stone mountains and a good ashland, but the swamp view is just a rocky hill and the grass is a garish lime green. Animals are disabled (none spawn), the sunrise has odd flat cloud slabs, and the play session spends most of its time underwater, so digging is never shown."
+   },
+   "C": {
+    "terrain": 3,
+    "textures": 3,
+    "lighting": 3,
+    "water_atmosphere": 3,
+    "models": 2,
+    "ui": 5,
+    "playability": 5,
+    "performance": 5,
+    "notes": "Lush rolling forests, nice sunsets and the most polished menus. The play session shows dig, build, fly, inventory and sunset, and the bot ran well. The tundra is barely snowy, the mountains view shows the wrong biome, the underwater view has seam lines, and there are no animals."
+   },
+   "D": {
+    "terrain": 2,
+    "textures": 2,
+    "lighting": 3,
+    "water_atmosphere": 2,
+    "models": 4,
+    "ui": 3,
+    "playability": 4,
+    "performance": 5,
+    "notes": "Only build besides F with all three animals, and the bot ran best (0 stuck). But the cloud layer sits so low it hides the overview, sunrise and flight, the ocean and water surface render black, the house and underwater views have stray wireframe geometry, and stone shading is harsh. The inventory shows no storage grid."
+   },
+   "E": {
+    "terrain": 3,
+    "textures": 3,
+    "lighting": 3,
+    "water_atmosphere": 4,
+    "models": 1,
+    "ui": 3,
+    "playability": 4,
+    "performance": 5,
+    "notes": "Good rain, snow and sunset, and decent cliffs, but the world is dominated by ocean and the mountains view is a flat snow plateau with holes. The held torch renders as a full cube, there are no animals, the pause-menu view shows no menu, and night or cave torch light is weak."
+   },
+   "F": {
+    "terrain": 3,
+    "textures": 3,
+    "lighting": 4,
+    "water_atmosphere": 4,
+    "models": 4,
+    "ui": 4,
+    "playability": 3,
+    "performance": 5,
+    "notes": "Boar, hen and stag all appear, with sun shadows, a good tundra, sunsets, rain and snow, and clean menus. The desert view is mostly grass and the held item is a tiny icon in the corner. In play the camera ends up stuck inside a tree, so flight and sunset are never shown."
+   },
+   "G": {
+    "terrain": 3,
+    "textures": 4,
+    "lighting": 5,
+    "water_atmosphere": 4,
+    "models": 2,
+    "ui": 5,
+    "playability": 2,
+    "performance": 5,
+    "notes": "Best lighting (cast tree shadows, torch glow at night), beautiful water and underwater views, a nice held torch, and the best inventory and pause UI. But there are no animals, the mountains and ashland are bland, and the tower is a black slab. Play stalls against a tree trunk after building, and the bot was stuck 6 times and only got 73 blocks from its start."
+   },
+   "H": {
+    "terrain": 3,
+    "textures": 3,
+    "lighting": 3,
+    "water_atmosphere": 5,
+    "models": 2,
+    "ui": 4,
+    "playability": 3,
+    "performance": 5,
+    "notes": "Best water: reflective surface, sunrise reflections, underwater, visible rain and snow. But biomes are poorly distinguished (the mountains view is a green hill, the ashland is mostly grass) and there are no animals. A stray PAUSED label shows on every view, and the bot was stuck 7 times despite a complete play session."
+   }
+  },
+  {
+   "A": {
+    "terrain": 4,
+    "textures": 4,
+    "lighting": 4,
+    "water_atmosphere": 4,
+    "models": 2,
+    "ui": 3,
+    "playability": 4,
+    "performance": 5,
+    "notes": "Rolling forested plains with distinct biomes and ashland, nice sunsets and AO; no animals visible in the animal tile and plain HUD."
+   },
+   "B": {
+    "terrain": 3,
+    "textures": 3,
+    "lighting": 3,
+    "water_atmosphere": 4,
+    "models": 2,
+    "ui": 4,
+    "playability": 2,
+    "performance": 5,
+    "notes": "Spawn on ocean so the play session never digs or builds on land; animals disabled, saturated flat grass, but clean UI and good water/sunset."
+   },
+   "C": {
+    "terrain": 4,
+    "textures": 4,
+    "lighting": 4,
+    "water_atmosphere": 4,
+    "models": 2,
+    "ui": 4,
+    "playability": 4,
+    "performance": 5,
+    "notes": "Dense hilly terrain, good clouds and sunsets, house and torches fine; animals not visible, held item is a small dark cube."
+   },
+   "D": {
+    "terrain": 2,
+    "textures": 2,
+    "lighting": 1,
+    "water_atmosphere": 1,
+    "models": 3,
+    "ui": 3,
+    "playability": 3,
+    "performance": 5,
+    "notes": "Many glitches: black voids, checkerboard clouds below, orange ground at sunset, wireframe artifacts around house and water; animals do show in snow."
+   },
+   "E": {
+    "terrain": 3,
+    "textures": 3,
+    "lighting": 3,
+    "water_atmosphere": 4,
+    "models": 1,
+    "ui": 4,
+    "playability": 3,
+    "performance": 5,
+    "notes": "Island/ocean-heavy world with ashland and tower, good sunset and rain; no animals, odd flat tundra tile, spawn by water limits play."
+   },
+   "F": {
+    "terrain": 4,
+    "textures": 4,
+    "lighting": 4,
+    "water_atmosphere": 5,
+    "models": 4,
+    "ui": 4,
+    "playability": 3,
+    "performance": 5,
+    "notes": "Best all-round look: animals present, lovely sunset, rain, snow, water and clouds; play session ends in dark camera inside a tree."
+   },
+   "G": {
+    "terrain": 5,
+    "textures": 5,
+    "lighting": 5,
+    "water_atmosphere": 5,
+    "models": 3,
+    "ui": 5,
+    "playability": 4,
+    "performance": 5,
+    "notes": "Most polished: varied believable biomes, rich textures, shadows, reflections, sunsets and clouds, torch in hand and good UI; animals not visible and bot got stuck often."
+   },
+   "H": {
+    "terrain": 3,
+    "textures": 3,
+    "lighting": 4,
+    "water_atmosphere": 3,
+    "models": 2,
+    "ui": 4,
+    "playability": 2,
+    "performance": 5,
+    "notes": "Seed spawns amid water with see-through ice-like water and PAUSED label in views; nice reflections but no animals and play session stays on water."
+   }
+  },
+  {
+   "A": {
+    "terrain": 4,
+    "textures": 4,
+    "lighting": 4,
+    "water_atmosphere": 4,
+    "models": 2,
+    "ui": 4,
+    "playability": 3,
+    "performance": 5,
+    "notes": "Biomes are distinct and believable (dune desert, swamp pools, snowy tundra, ashland, watchtower), with lovely water reflections and a lovely sunrise and sunset. No animals appear, rain and snow are faint, and the play session shows digging, placing and a little flight, but no inventory or F3."
+   },
+   "B": {
+    "terrain": 4,
+    "textures": 4,
+    "lighting": 4,
+    "water_atmosphere": 4,
+    "models": 2,
+    "ui": 4,
+    "playability": 3,
+    "performance": 5,
+    "notes": "Crisp textures, strong stone mountains and ashland, glossy water, and good torch light at night. Animals are disabled (the pause menu says so). In play the player sinks into water early, so digging is hard to confirm, though placing and flying work."
+   },
+   "C": {
+    "terrain": 3,
+    "textures": 3,
+    "lighting": 3,
+    "water_atmosphere": 3,
+    "models": 2,
+    "ui": 4,
+    "playability": 5,
+    "performance": 5,
+    "notes": "Nice rolling hills and ocean, but tundra has almost no snow, the mountains view shows no mountains, and textures are noisy. Underwater shows line artifacts and rain and snow are barely visible. No animals. The play session is the most complete: dig, place, fly and the inventory all work."
+   },
+   "D": {
+    "terrain": 3,
+    "textures": 3,
+    "lighting": 3,
+    "water_atmosphere": 2,
+    "models": 4,
+    "ui": 3,
+    "playability": 4,
+    "performance": 5,
+    "notes": "Good boar, hen and stag models and real sun shadows. Water is broken: the ocean and water-surface views render black, and underwater shows a wireframe box. Low blocky clouds hide the overview and sunrise, the house view has glitch geometry, and the inventory storage grid is barely visible."
+   },
+   "E": {
+    "terrain": 3,
+    "textures": 3,
+    "lighting": 3,
+    "water_atmosphere": 4,
+    "models": 1,
+    "ui": 3,
+    "playability": 4,
+    "performance": 5,
+    "notes": "Dramatic mountains and good ashland, but the overview and plains views are just ocean and the swamp is not swampy. Good stars, sunrise, rain and snow, but torches at night don't show. No animals, and the held torch renders as a cube. The pause-menu view is missing; dig, place and fly work in play."
+   },
+   "F": {
+    "terrain": 3,
+    "textures": 3,
+    "lighting": 3,
+    "water_atmosphere": 4,
+    "models": 4,
+    "ui": 4,
+    "playability": 3,
+    "performance": 5,
+    "notes": "One of only two builds with animals (boar, hen, stag), with good rain, snow and sunrise, but the held item is a glitchy grey sprite and the night sky has no stars. The plains and desert views are not really those biomes. In play the player ends up stuck inside a tree after placing, though the bot explored well."
+   },
+   "G": {
+    "terrain": 4,
+    "textures": 4,
+    "lighting": 4,
+    "water_atmosphere": 4,
+    "models": 2,
+    "ui": 4,
+    "playability": 2,
+    "performance": 5,
+    "notes": "Handsome forests, snowy peaks, tundra and ashland, with excellent sunset and sunrise and the best torch glow at night. No animals appear. In play, digging and placing work, but the rest of the session stares at a tree trunk (no flight, inventory or F3), and the bot got stuck often."
+   },
+   "H": {
+    "terrain": 2,
+    "textures": 3,
+    "lighting": 3,
+    "water_atmosphere": 5,
+    "models": 2,
+    "ui": 4,
+    "playability": 4,
+    "performance": 5,
+    "notes": "Best water and sky: mirror-like reflections, great sunset and sunrise, good rain. But the terrain is flat and water-heavy, so the plains, forest, desert and mountains views miss their biomes, the ice texture is stripy, torches at night are not visible, and there are no animals. Play covers dig, place, fly and the inventory, but the bot got stuck often."
+   }
+  }
+ ]
+}

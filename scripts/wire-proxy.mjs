@@ -21,7 +21,12 @@ const port = Number(portArg ?? 8787)
 const upstream = (upstreamArg ?? 'https://api.deepseek.com').replace(/\/+$/, '')
 fs.mkdirSync(dir, { recursive: true })
 const SECRET = /^(authorization|x-api-key|cookie|proxy-authorization)$/i
-let seq = fs.readdirSync(dir).filter(f => f.endsWith('.request.json')).length
+// Continue after the highest number already used: counting the request files instead (as before) reused
+// numbers after a restart, because requests that are not /messages calls take a number but write no file.
+const indexFile = path.join(dir, 'index.jsonl')
+let seq = Math.max(0,
+  ...fs.readdirSync(dir).map(f => /^(\d+)\./.exec(f)?.[1]).filter(Boolean).map(Number),
+  ...(fs.existsSync(indexFile) ? fs.readFileSync(indexFile, 'utf8').split('\n').map(l => /"n":"(\d+)"/.exec(l)?.[1]).filter(Boolean).map(Number) : []))
 
 function usageOf(sse) {
   const usage = {}

@@ -114,13 +114,13 @@ print(json.dumps(totals))
 if __name__ == '__main__':
     task, root, answer_file = sys.argv[1:4]
     answer = open(answer_file).read() if os.path.exists(answer_file) else ''
-    if task in ('voxel', 'fps'):
+    if task in ('voxel', 'fps', 'voxel3d'):
         # Hidden tests run under Node (eval/tasks/verify_<task>.mjs, the fps one also in a browser); the
         # handover answers come from answers.json.
         answers_file = os.path.join(os.path.dirname(answer_file), 'answers.json')
         out = subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), f'verify_{task}.mjs'), root, '--json']
                              + (['--browser'] if task == 'fps' else [])
-                             + (['--answers', answers_file] if os.path.exists(answers_file) else []), capture_output=True, text=True, timeout=1500)
+                             + (['--answers', answers_file] if os.path.exists(answers_file) else []), capture_output=True, text=True, timeout=2400)
         result = json.loads(out.stdout.strip().splitlines()[-1])
         checks = dict(result['checks'])
         checks['_details'] = result['details']
