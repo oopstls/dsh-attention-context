@@ -701,7 +701,16 @@ for (const g of groups) {
 if (turn >= LAST_TURN && answersFile !== undefined && fs.existsSync(answersFile)) {
   const answers = JSON.parse(fs.readFileSync(answersFile, 'utf8'))
   const last = String(answers.at(-1) ?? '')
-  for (const [id, fn] of Object.entries(HANDOVER)) checks[id] = fn(last)
+  // each question on its own numbered part of the answer (the whole text when it is not numbered)
+  const parts = {}
+  let cur = 0
+  for (const line of last.split('\n')) {
+    const m = /^\s*(?:[#>*_|]\s*)*(?:Q(?:uestion)?\s*)?(\d{1,2})(?:\*\*)?\s*[.):|]/iu.exec(line)
+    if (m && Number(m[1]) === cur + 1) { cur = Number(m[1]); parts[cur] = '' }
+    if (cur > 0) parts[cur] += `${line}\n`
+  }
+  const split = Object.keys(parts).length >= 6
+  for (const [id, fn] of Object.entries(HANDOVER)) checks[id] = fn(split ? parts[Number(/^q(\d+)_/.exec(id)[1])] ?? '' : last)
 }
 const ids = Object.keys(checks)
 const passed = ids.filter(k => checks[k]).length

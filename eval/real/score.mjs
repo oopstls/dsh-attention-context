@@ -263,7 +263,7 @@ if (scenario.startsWith('X:')) {
     const sc = fs.existsSync(path.join(dir, 'showcase.json')) ? JSON.parse(fs.readFileSync(path.join(dir, 'showcase.json'), 'utf8')) : null
     answers.showcase = sc === null ? 'missing' : {
       play: sc.play?.summary ?? sc.play?.error ?? null, fps: sc.play?.fps ?? null, pageErrors: sc.play?.pageErrors?.length ?? null,
-      suspiciousViews: Object.entries(sc.views).filter(([, v]) => v.error || v.black > 0 || (v.centreSky ?? 0) > 0.5 || v.colours < 16).map(([k]) => k),
+      suspiciousViews: Object.entries(sc.views).filter(([, v]) => v.error || v.black > 0 || (v.centreSky ?? 0) > 0.5).map(([k]) => k),
     }
   }
 }

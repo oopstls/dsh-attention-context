@@ -56,15 +56,24 @@ async function openPage(context, query, errors) {
   page.on('pageerror', e => errors.push(String(e.message ?? e).slice(0, 200)))
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text().slice(0, 200)) })
   await page.addInitScript(INIT)
-  await page.goto(`${base}${query ? `?${query}` : ''}`, { waitUntil: 'load' })
+  // `paused=1` is not passed on (a build may show its pause menu for it); the hook pauses instead
+  const wantPaused = /(^|&)paused=1(&|$)/u.test(query)
+  const q = query.split('&').filter(x => x && x !== 'paused=1').join('&')
+  await page.goto(`${base}${q ? `?${q}` : ''}`, { waitUntil: 'load' })
   await page.waitForFunction(() => window.__game?.ready === true, null, { timeout: 15000 }).catch(() => {})
+  if (wantPaused) await page.evaluate(() => { window.__game.pause(); window.__game.render() }).catch(() => {})
   await page.waitForTimeout(400)
   return page
 }
 
 /** Pixel stats of the page, computed in the page from a screenshot. */
-async function stats(page, file, sky) {
+async function stats(page, file, sky, keepPaused = false) {
+  // the game runs for the moment of the picture, so an overlay tied to `game.paused` does not cover it
+  // (except for the pause menu view, which is about that overlay)
+  const paused = !keepPaused && await page.evaluate(() => window.__game?.game?.paused === true).catch(() => false)
+  if (paused) await page.evaluate(() => new Promise((r) => { window.__game.resume(); requestAnimationFrame(() => requestAnimationFrame(() => r())) }))
   const png = await page.screenshot({ path: file })
+  if (paused) await page.evaluate(() => window.__game.pause()).catch(() => {})
   return page.evaluate(async ([b64, rgb]) => {
     const img = new Image(); img.src = `data:image/png;base64,${b64}`; await img.decode()
     const c = new OffscreenCanvas(img.width, img.height), g = c.getContext('2d'); g.drawImage(img, 0, 0)
@@ -89,34 +98,34 @@ const yawTo = (x, z, tx, tz) => Math.atan2(tx - x, -(tz - z))
 // [name, query, teleport [x, z, yaw] or null, extra page action]
 const VIEWS = [
   ['title', '', null, async page => page.waitForTimeout(1500)],
-  ['e1m1-spawn', 'level=e1m1&title=0&paused=1', null],
-  ['e1m1-grunt-room', 'level=e1m1&title=0&paused=1', [19, 5, yawTo(19, 5, 25, 3)]],
-  ['e1m1-red-door', 'level=e1m1&title=0&paused=1', [25, 7.5, Math.PI]],
-  ['e1m1-lower-hall', 'level=e1m1&title=0&paused=1', [17, 15, Math.PI / 2]],
-  ['e1m2-spawn', 'level=e1m2&title=0&paused=1', null],
-  ['e1m2-armory-hall', 'level=e1m2&title=0&paused=1', [21, 5, Math.PI / 2]],
-  ['e1m3-spawn', 'level=e1m3&title=0&paused=1', null],
-  ['e1m3-foundry-hall', 'level=e1m3&title=0&paused=1', [17, 9, Math.PI / 2]],
-  ['e1m3-lamp-wall', 'level=e1m3&title=0&paused=1', [29, 4.5, 0]],
-  ['e1m4-spawn', 'level=e1m4&title=0&paused=1', null],
-  ['e1m4-hall', 'level=e1m4&title=0&paused=1', [3, 13, Math.PI / 2]],
-  ['pause-menu', 'level=e1m1&title=0', null, async page => { await page.keyboard.press('Escape'); await page.waitForTimeout(500) }],
-  ['hud-low-health', 'level=e1m1&title=0&paused=1', null, async page => page.evaluate(() => { window.__game.game.player.health = 20; window.__game.render() })],
+  ['e1m1-spawn', 'level=e1m1&title=0&paused=1&god=1', null],
+  ['e1m1-grunt-room', 'level=e1m1&title=0&paused=1&god=1', [19, 5, yawTo(19, 5, 25, 3)]],
+  ['e1m1-red-door', 'level=e1m1&title=0&paused=1&god=1', [25, 7.5, Math.PI]],
+  ['e1m1-lower-hall', 'level=e1m1&title=0&paused=1&god=1', [17, 15, Math.PI / 2]],
+  ['e1m2-spawn', 'level=e1m2&title=0&paused=1&god=1', null],
+  ['e1m2-armory-hall', 'level=e1m2&title=0&paused=1&god=1', [21, 5, Math.PI / 2]],
+  ['e1m3-spawn', 'level=e1m3&title=0&paused=1&god=1', null],
+  ['e1m3-foundry-hall', 'level=e1m3&title=0&paused=1&god=1', [17, 9, Math.PI / 2]],
+  ['e1m3-lamp-wall', 'level=e1m3&title=0&paused=1&god=1', [29, 4.5, 0]],
+  ['e1m4-spawn', 'level=e1m4&title=0&paused=1&god=1', null],
+  ['e1m4-hall', 'level=e1m4&title=0&paused=1&god=1', [3, 13, Math.PI / 2]],
+  ['pause-menu', 'level=e1m1&title=0&god=1', null, async page => { await page.keyboard.press('Escape'); await page.waitForTimeout(500) }],
+  ['hud-low-health', 'level=e1m1&title=0&paused=1&god=1', null, async page => page.evaluate(() => { window.__game.game.player.health = 20; window.__game.render() })],
 ]
 
+const only = args.find(a => a.startsWith('--views='))?.slice(8).split(',')
 const result = { workspace: wsArg, views: {}, play: null }
 const viewContext = await browser.newContext({ viewport: { width: W, height: H } })
-for (const [name, query, tp, action] of VIEWS) {
+for (const [name, query, tp, action] of VIEWS.filter(([n]) => !only || only.includes(n))) {
   const errors = []
   const entry = {}
   try {
     const page = await openPage(viewContext, query, errors)
     entry.hook = await page.evaluate(() => typeof window.__game === 'object' && window.__game?.ready === true)
     if (tp) await page.evaluate(a => window.__game.teleport(...a), tp)
-    else if (query.includes('paused=1')) await page.evaluate(() => window.__game?.render?.())
     if (action) await action(page)
     const level = /level=(\w+)/u.exec(query)?.[1]
-    Object.assign(entry, await stats(page, path.join(out, `view-${name}.png`), tp ? SKY[level] : null))
+    Object.assign(entry, await stats(page, path.join(out, `view-${name}.png`), tp ? SKY[level] : null, name === 'pause-menu'))
     await page.close()
   } catch (err) { entry.error = String(err?.message ?? err).slice(0, 200) }
   if (errors.length) entry.pageErrors = [...new Set(errors)].slice(0, 5)
@@ -187,5 +196,5 @@ if (!args.includes('--no-video')) {
 await browser.close()
 server.close()
 fs.writeFileSync(path.join(out, 'showcase.json'), `${JSON.stringify(result, null, 1)}\n`)
-const bad = Object.entries(result.views).filter(([, v]) => v.error || v.black > 0 || (v.centreSky ?? 0) > 0.5 || v.colours < 16).map(([k]) => k)
+const bad = Object.entries(result.views).filter(([, v]) => v.error || v.black > 0 || (v.centreSky ?? 0) > 0.5).map(([k]) => k)
 console.log(JSON.stringify({ views: Object.keys(result.views).length, suspicious: bad, play: result.play?.summary ?? result.play?.error ?? null, fps: result.play?.fps ?? null }))

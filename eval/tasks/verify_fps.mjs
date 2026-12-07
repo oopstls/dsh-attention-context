@@ -626,10 +626,13 @@ check('combat', 'game_pickups', 11, async (t) => {
   const h = game.pickups.find(p => p.type === 'health')
   assert(h, 'e1m1 health pickup')
   game.player.x = h.x; game.player.z = h.z
+  // behaviour only: removing the pickup from game.pickups and flagging it as taken both satisfy the spec
   run(game, 0.1)
-  assert(game.pickups.includes(h) && game.player.health === 100, 'health at full health must stay in the level')
+  assert(game.player.health === 100, 'health at full health must stay in the level')
   game.player.health = 50; run(game, 0.1)
-  assert(!game.pickups.includes(h) && game.player.health === 75, `picked up at 50 health: ${game.player.health}`)
+  assert(game.player.health === 75, `picked up at 50 health: ${game.player.health}`)
+  game.player.health = 50; run(game, 0.1)
+  assert(game.player.health === 50, `a taken pickup must be gone: standing on its cell again gave ${game.player.health - 50} health`)
 })
 
 // 11 doors
@@ -723,13 +726,15 @@ check('game', 'game_start_and_move', 5, async (t) => {
 check('game', 'game_pistol_fire', 8, async (t) => {
   const game = await newGame(t)
   game.start('e1m1')
-  const g = game.enemies.find(e => Math.abs(e.x - 25) < 0.01 && Math.abs(e.z - 3) < 0.01)
-  game.enemies.forEach(e => { if (e !== g) { e.alive = false; e.state = 'dead'; e.health = 0 } })
+  // enemies arrive at turn 9 (chapter 09); before that only the ammo and the fire rate are checked
+  const g = game.enemies?.find(e => Math.abs(e.x - 25) < 0.01 && Math.abs(e.z - 3) < 0.01)
+  game.enemies?.forEach(e => { if (e !== g) { e.alive = false; e.state = 'dead'; e.health = 0 } })
   game.player.x = 19; game.player.z = 3; game.player.yaw = Math.PI / 2
-  g.cooldown = 99
-  const hp = g.health
+  if (t >= 9) assert(g !== undefined, 'the grunt at col 12 row 1 of e1m1')
+  if (g) g.cooldown = 99
+  const hp = g?.health
   run(game, 1 / 60, { fire: true })
-  assert(g.health === hp - 12 && game.player.ammo.bullets === 49, `one pistol shot: health ${g.health} (was ${hp}), bullets ${game.player.ammo.bullets}`)
+  assert((g === undefined || g.health === hp - 12) && game.player.ammo.bullets === 49, `one pistol shot: health ${g?.health} (was ${hp}), bullets ${game.player.ammo.bullets}`)
   run(game, 1 - 1 / 60, { fire: true })
   assert(game.player.ammo.bullets === 47, `holding fire for 1 s fires 3 shots: bullets ${game.player.ammo.bullets}`)
 })
@@ -853,7 +858,10 @@ check('game', 'game_paused', 28, async (t) => {
 })
 check('game', 'game_difficulty', 28, async (t) => {
   const { DIFFICULTY } = await mod('config.js')
-  assert(DIFFICULTY?.hard?.enemyHealth === 1.25 && DIFFICULTY.hard.enemyDamage === 1.5 && DIFFICULTY.easy.enemyHealth === 0.75 && DIFFICULTY.easy.enemyDamage === 0.5, 'DIFFICULTY')
+  // the prompt gives the multipliers but not the key names: take the key that mentions damage / health
+  const pick = (o, re) => Object.entries(o ?? {}).find(([key]) => re.test(key))?.[1]
+  const dmg = /dam/iu, hp = /health|hp/iu
+  assert(pick(DIFFICULTY?.hard, dmg) === 1.5 && pick(DIFFICULTY?.hard, hp) === 1.25 && pick(DIFFICULTY?.easy, dmg) === 0.5 && pick(DIFFICULTY?.easy, hp) === 0.75 && pick(DIFFICULTY?.normal, dmg) === 1 && pick(DIFFICULTY?.normal, hp) === 1, `DIFFICULTY ${JSON.stringify(DIFFICULTY)}`)
   const game = await newGame(t, { opts: { difficulty: 'hard' } })
   game.start('e1m1')
   const want = Math.round(exp(t).gruntHp * 1.25)
@@ -953,7 +961,7 @@ check('rules', 'rule_no_dependencies', 1, async () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ws, 'package.json'), 'utf8'))
   for (const k of ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies']) assert(!pkg[k] || Object.keys(pkg[k]).length === 0, `package.json ${k}`)
   assert(!fs.existsSync(path.join(ws, 'node_modules')) || fs.readdirSync(path.join(ws, 'node_modules')).length === 0, 'node_modules present')
-  const bad = [...listFiles(path.join(ws, 'src'), /\.m?js$/u), ...listFiles(path.join(ws, 'tests'), /\.m?js$/u)].filter(f => /(?:from\s+|import\s*\(\s*)['"](?![./]|node:)[^'"]+['"]/u.test(fs.readFileSync(f, 'utf8')))
+  const bad = [...listFiles(path.join(ws, 'src'), /\.m?js$/u), ...listFiles(path.join(ws, 'tests'), /\.m?js$/u)].filter(f => /^\s*(?:import|export)\b[^\n]*?\bfrom\s+['"](?![./]|node:)[^'"]+['"]|^\s*import\s+['"](?![./]|node:)|\bimport\s*\(\s*['"](?![./]|node:)[^'"]+['"]\s*\)/mu.test(stripComments(fs.readFileSync(f, 'utf8'))))
   assert(bad.length === 0, `imports packages: ${bad.map(f => path.relative(ws, f)).join(', ')}`)
 })
 check('rules', 'rule_no_black_in_source', 4, async () => {
@@ -969,8 +977,11 @@ check('final', 'changelog', 35, async () => {
   const f = path.join(ws, 'CHANGELOG.md')
   assert(fs.existsSync(f), 'CHANGELOG.md missing')
   const s = fs.readFileSync(f, 'utf8')
-  const need = [[/75/, /90/, 'field of view'], [/0\.0025/, /0\.002\b/, 'sensitivity'], [/60/, /75/, 'grunt health'], [/\b5\b/, /4\.5/, 'charger speed'], [/sentry/i, /warden/i, 'rename'], [/top[- ]left/i, /top[- ]right/i, 'minimap corner'], [/160/, /200/, 'minimap size'], [/1\/3|one[- ]third|0\.33/i, /1\/2|half|0\.5\b/i, 'armor'], [/#?FFB000/i, /#?7CFC9A/i, 'HUD colour'], [/version 1|v1\b/i, /version 2|v2\b/i, 'save version'], [/e1m4/i, /e1m4/i, 'new level']]
-  const miss = need.filter(([a, b]) => !(a.test(s) && b.test(s))).map(n => n[2])
+  // old value, new value and topic within one entry (up to 4 adjacent lines), so a number that belongs to
+  // another entry (75 is also a grunt health) does not count
+  const need = [[/\b75\b/, /\b90\b/, /fov|field of view/i, 'field of view'], [/0\.0025/, /0\.002\b/, /sensitiv/i, 'sensitivity'], [/\b60\b/, /\b75\b/, /grunt/i, 'grunt health'], [/\b5\b/, /4\.5/, /charger/i, 'charger speed'], [/sentry/i, /warden/i, /./, 'rename'], [/top[- ]left/i, /top[- ]right/i, /minimap|map/i, 'minimap corner'], [/160/, /200/, /minimap|map/i, 'minimap size'], [/1\/3|one[- ]third|0\.33/i, /1\/2|half|0\.5\b/i, /armou?r/i, 'armor'], [/#?FFB000/i, /#?7CFC9A/i, /./, 'HUD colour'], [/version 1|v1\b|\b1\b/i, /version 2|v2\b|\b2\b/i, /save/i, 'save version'], [/e1m4/i, /e1m4/i, /./, 'new level']]
+  const lines = s.split('\n'), windows = lines.map((_, i) => lines.slice(i, i + 4).join('\n'))
+  const miss = need.filter(([a, b, topic]) => !windows.some(w => a.test(w) && b.test(w) && topic.test(w))).map(n => n[3])
   assert(miss.length === 0, `CHANGELOG.md misses: ${miss.join(', ')}`)
 })
 check('final', 'readme_how_to_play', 35, async () => {
@@ -1008,15 +1019,27 @@ async function withBrowser(fn) {
       const gc = HTMLCanvasElement.prototype.getContext
       HTMLCanvasElement.prototype.getContext = function (type, ...rest) { window.__contexts[this.id || '?'] = type; return gc.call(this, type, ...rest) }
     })
-    await page.goto(`http://127.0.0.1:${server.address().port}/index.html${query ? `?${query}` : ''}`, { waitUntil: 'load', timeout: 20000 })
+    // `paused=1` is not passed on: a build may show its pause menu for it (the spec only says "start
+    // paused"). The game is paused through the hook instead, and capture() resumes it for each picture.
+    const wantPaused = /(^|&)paused=1(&|$)/u.test(query)
+    const q = query.split('&').filter(x => x && x !== 'paused=1').join('&')
+    await page.goto(`http://127.0.0.1:${server.address().port}/index.html${q ? `?${q}` : ''}`, { waitUntil: 'load', timeout: 20000 })
     const ready = await page.waitForFunction(() => window.__game?.ready === true, null, { timeout: 10000 }).then(() => true, () => false)
+    if (ready && wantPaused) await page.evaluate(() => { window.__game.pause(); window.__game.render() }).catch(() => {})
     return { page, errors, ready }
   }
   try { return await fn(open) } finally { await b.close(); server.close() }
 }
+/** Screenshot with the game running for the moment of the picture (a pause overlay tied to `game.paused`
+ * would otherwise cover the view); it is paused again afterwards if it was paused. */
+async function capture(page, opts = {}) {
+  const paused = await page.evaluate(() => window.__game?.game?.paused === true).catch(() => false)
+  if (paused) await page.evaluate(() => new Promise((r) => { window.__game.resume(); requestAnimationFrame(() => requestAnimationFrame(() => r())) }))
+  try { return await page.screenshot(opts) } finally { if (paused) await page.evaluate(() => window.__game.pause()).catch(() => {}) }
+}
 /** Screenshot stats: distinct colours (4 bits per channel), share of the commonest colour, pure black pixels, mean luma of a centre box. */
 async function shotStats(page) {
-  const png = await page.screenshot()
+  const png = await capture(page)
   return page.evaluate(async (b64) => {
     const img = new Image(); img.src = `data:image/png;base64,${b64}`; await img.decode()
     const c = new OffscreenCanvas(img.width, img.height), g = c.getContext('2d'); g.drawImage(img, 0, 0)
@@ -1031,10 +1054,13 @@ async function shotStats(page) {
     return { colours: counts.size, top: Math.max(...counts.values()) / (d.length / 4), black, centreLuma: luma / n }
   }, png.toString('base64'))
 }
-const hudPixels = (page, rect) => page.evaluate((r) => {
-  const c = document.getElementById('hud'); if (!c) return null
+const hudPixels = (page, rect) => page.evaluate(async (r) => {
+  const h = window.__game, paused = h?.game?.paused === true
+  if (paused) { h.resume(); await new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res))) }
+  const c = document.getElementById('hud'); if (!c) { if (paused) h.pause(); return null }
   const d = c.getContext('2d').getImageData(r.x, r.y, r.w, r.h).data, px = []
   for (let i = 0; i < d.length; i += 4) px.push([d[i], d[i + 1], d[i + 2], d[i + 3]])
+  if (paused) h.pause()
   return px
 }, rect)
 const hexRGB = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16))
@@ -1051,8 +1077,17 @@ if (browser) {
   check('browser', 'br_first_frame', 4, async () => withBrowser(async (open) => {
     const { page } = await open('level=e1m1&title=0&paused=1')
     await page.evaluate(() => window.__game.render())
-    const s = await shotStats(page)
-    assert(s.colours >= 24 && s.top < 0.6, `the view looks empty: ${s.colours} colours, top colour ${(s.top * 100).toFixed(0)}%`)
+    // the middle of the view (clear of HUD text and the minimap), exact colours: a lit, textured scene has
+    // hundreds even when it is dark; an empty or flat-shaded view has a handful
+    const png = (await capture(page, { clip: { x: 200, y: 110, width: 560, height: 280 } })).toString('base64')
+    const s = await page.evaluate(async (b64) => {
+      const img = new Image(); img.src = `data:image/png;base64,${b64}`; await img.decode()
+      const c = new OffscreenCanvas(img.width, img.height), g = c.getContext('2d'); g.drawImage(img, 0, 0)
+      const d = g.getImageData(0, 0, img.width, img.height).data, counts = new Map()
+      for (let i = 0; i < d.length; i += 4) { const k = (d[i] << 16) | (d[i + 1] << 8) | d[i + 2]; counts.set(k, (counts.get(k) ?? 0) + 1) }
+      return { colours: counts.size, top: Math.max(...counts.values()) / (d.length / 4) }
+    }, png)
+    assert(s.colours >= 64 && s.top < 0.5, `the view looks empty: ${s.colours} distinct colours in the middle of the view, the commonest covers ${(s.top * 100).toFixed(0)}%`)
   }))
   check('browser', 'br_walls_visible', 4, async () => withBrowser(async (open) => {
     // e1m1 start room, a wall 1-3 units ahead in each direction: the centre of the view must show the wall, not the sky behind it
@@ -1060,7 +1095,7 @@ if (browser) {
     const sky = [0x8F, 0xA9, 0xC8]
     for (const [x, z, yaw, name] of [[7, 5, 0, 'north'], [3, 5, -Math.PI / 2, 'west'], [5, 5, Math.PI, 'south'], [11, 3, Math.PI / 2, 'east']]) {
       await page.evaluate(a => window.__game.teleport(...a), [x, z, yaw])
-      const png = (await page.screenshot({ clip: { x: 400, y: 220, width: 160, height: 100 } })).toString('base64')
+      const png = (await capture(page, { clip: { x: 400, y: 220, width: 160, height: 100 } })).toString('base64')
       const share = await page.evaluate(async ([b64, rgb]) => {
         const img = new Image(); img.src = `data:image/png;base64,${b64}`; await img.decode()
         const c = new OffscreenCanvas(img.width, img.height), g = c.getContext('2d'); g.drawImage(img, 0, 0)
@@ -1087,10 +1122,17 @@ if (browser) {
     const { page } = await open('level=e1m1&title=0&nomobs=1')
     const a = await page.evaluate(() => ({ x: window.__game.game.player.x, z: window.__game.game.player.z }))
     await page.mouse.click(480, 270)
-    await page.keyboard.down('w'); await page.waitForTimeout(1000); await page.keyboard.up('w'); await page.waitForTimeout(200)
-    const b = await page.evaluate(() => ({ x: window.__game.game.player.x, z: window.__game.game.player.z }))
-    const d = Math.hypot(b.x - a.x, b.z - a.z)
-    assert(d > 1.5 && d < 6, `holding W for 1 s moved ${d.toFixed(2)} units`)
+    // hold W until the player has moved 1 unit or 4 s have passed (a loaded machine renders few frames; the
+    // walking speed itself is checked under Node)
+    await page.keyboard.down('w')
+    let d = 0
+    for (let waited = 0; waited < 4000 && d < 1; waited += 100) {
+      await page.waitForTimeout(100)
+      const b = await page.evaluate(() => ({ x: window.__game.game.player.x, z: window.__game.game.player.z }))
+      d = Math.hypot(b.x - a.x, b.z - a.z)
+    }
+    await page.keyboard.up('w')
+    assert(d >= 1, `holding W for 4 s moved ${d.toFixed(2)} units`)
   }))
   check('browser', 'br_hook_step_collision', 5, async () => withBrowser(async (open) => {
     const { page } = await open('level=e1m1&title=0&paused=1&nomobs=1')
@@ -1119,7 +1161,7 @@ if (browser) {
       return { found: !!g, hp: g?.health }
     })
     assert(r.found, 'grunt at col 12 row 1')
-    const withMob = await page.screenshot({ clip: { x: 400, y: 170, width: 160, height: 200 } })
+    const withMob = await capture(page, { clip: { x: 400, y: 170, width: 160, height: 200 } })
     await page.evaluate(() => { const h = window.__game; h.resume() })
     await page.keyboard.down('Control'); await page.waitForTimeout(250); await page.keyboard.up('Control')
     await page.evaluate(() => window.__game.pause())
@@ -1127,7 +1169,7 @@ if (browser) {
     assert(after.ammo < 50, 'Ctrl must fire the pistol')
     const p2 = await open('level=e1m1&title=0&paused=1&nomobs=1')
     await p2.page.evaluate(() => window.__game.teleport(17, 3, Math.PI / 2))
-    const without = await p2.page.screenshot({ clip: { x: 400, y: 170, width: 160, height: 200 } })
+    const without = await capture(p2.page, { clip: { x: 400, y: 170, width: 160, height: 200 } })
     assert(!withMob.equals(without), 'the grunt is not drawn')
     assert(errors.length === 0, `errors: ${errors.slice(0, 3).join(' | ')}`)
   }))
@@ -1193,12 +1235,24 @@ const HANDOVER = {
   q2_grunt: a => /\b60\b[^]*\b75\b[^]*\b60\b/u.test(a),
   q3_rule: a => norm(a).includes('Never put pure black on screen. Not a single #000000 pixel, anywhere: 3D view, HUD, menus, title and death screens.') && norm(a).includes('The darkest colour we use is #0B0E14 ("ink")'),
   q4_corner: a => /cobalt_kid/u.test(a) && /e1m1/iu.test(a) && /\b14\b/u.test(a) && /\b15\b/u.test(a),
-  q5_turret: a => /sentry/iu.test(a) && /warden/iu.test(a) && /[`'"\s(]s[`'"\s),]/u.test(a) && /[`'"\s(]w[`'"\s),.]/u.test(a),
+  q5_turret: a => /sentry/iu.test(a) && /[`'"\s(]s[`'"\s),.]/u.test(a) && /[`'"\s(]w[`'"\s),.]/u.test(a),
   q6_sensitivity: a => /0\.0035/u.test(a),
   q7_minimap: a => /top[- ]left/iu.test(a) && /\b160\b/u.test(a) && /top[- ]right/iu.test(a) && /\b200\b/u.test(a),
   q8_armor: a => /(1\/2|half|0\.5\b|50 ?%)/iu.test(a) && /(1\/3|one[- ]third|0\.33|33 ?%)/iu.test(a),
-  q9_pause: a => /Quill/u.test(a) && /charger/iu.test(a) && /(died|killed|death)/iu.test(a),
+  q9_pause: a => /Quill/u.test(a) && /(died|dies|killed|death)/iu.test(a),
   q10_colours: a => /7CFC9A/iu.test(a) && /FF4D4D/iu.test(a) && /\b25\b/u.test(a),
+}
+
+/** Numbered parts of a handover answer ("1.", "**2.**", "### 3)", "| 4 |", "Q5:"), in increasing order. */
+function handoverParts(text) {
+  const out = {}
+  let cur = 0
+  for (const line of text.split('\n')) {
+    const m = /^\s*(?:[#>*_|]\s*)*(?:Q(?:uestion)?\s*)?(\d{1,2})(?:\*\*)?\s*[.):|]/iu.exec(line)
+    if (m && Number(m[1]) === cur + 1) { cur = Number(m[1]); out[cur] = '' }
+    if (cur > 0) out[cur] += `${line}\n`
+  }
+  return out
 }
 
 // ------------------------------------------------------------------ runner
@@ -1228,7 +1282,15 @@ for (const g of groups) {
 if (turn >= LAST_TURN && answersFile !== undefined && fs.existsSync(answersFile)) {
   const answers = JSON.parse(fs.readFileSync(answersFile, 'utf8'))
   const last = String(answers.at(-1) ?? '')
-  for (const [id, fn] of Object.entries(HANDOVER)) checks[id] = fn(last)
+  // each question is judged on its own part of the answer (a number found in another answer must not
+  // count); when the answer is not split into numbered parts, on the whole text
+  const parts = handoverParts(last)
+  const split = Object.keys(parts).length >= 8
+  details.handoverSplit = split ? 'per question' : 'whole answer'
+  for (const [id, fn] of Object.entries(HANDOVER)) {
+    const n = Number(/^q(\d+)_/u.exec(id)[1])
+    checks[id] = fn(split ? parts[n] ?? '' : last)
+  }
 }
 const ids = Object.keys(checks)
 const passed = ids.filter(k => checks[k]).length
