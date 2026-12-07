@@ -2,12 +2,12 @@
 
 | run | hidden checks | failed (final) | handover | per-turn mean | regressions | peak context | compactions | play session | fps |
 |---|---|---|---|---|---|---|---|---|---|
-| fps-base-1 | 105/109 | changelog | 7/10 | 99.9% | 0 | 726K | 1 | moved 12.73, door yes, damage 60, pause yes | 78.6 |
-| fps-base-2 | 104/109 | collision_is_solid, weapons_pellets, weapons_splash | 8/10 | 97.4% | 0 | 727K | 1 | moved 12.77, door yes, damage 60, pause yes | 62.6 |
-| fps-base-3 | 107/109 | – | 8/10 | 100.0% | 0 | 727K | 1 | moved 12.7, door yes, damage 60, pause yes | 77.3 |
-| fps-plug-1 | 109/109 | – | 10/10 | 99.9% | 1 | 370K | 0 | moved 12.63, door yes, damage 60, pause yes | 97.6 |
-| fps-plug-2 | 108/109 | – | 9/10 | 100.0% | 0 | 295K | 0 | moved 12.7, door yes, damage 60, pause yes | 77.1 |
-| fps-plug-3 | 109/109 | – | 10/10 | 100.0% | 0 | 350K | 0 | moved 12.7, door yes, damage 60, pause yes | 86.6 |
+| fps-base-1 | 106/110 | changelog | 7/10 | 99.9% | 0 | 726K | 1 | moved 12.73, door yes, damage 60, pause yes | 78.6 |
+| fps-base-2 | 105/110 | collision_is_solid, weapons_pellets, weapons_splash | 8/10 | 97.5% | 0 | 727K | 1 | moved 12.77, door yes, damage 60, pause yes | 62.6 |
+| fps-base-3 | 108/110 | – | 8/10 | 100.0% | 0 | 727K | 1 | moved 12.7, door yes, damage 60, pause yes | 77.3 |
+| fps-plug-1 | 110/110 | – | 10/10 | 99.9% | 1 | 370K | 0 | moved 12.63, door yes, damage 60, pause yes | 97.6 |
+| fps-plug-2 | 109/110 | – | 9/10 | 100.0% | 0 | 295K | 0 | moved 12.7, door yes, damage 60, pause yes | 77.1 |
+| fps-plug-3 | 109/110 | br_god_mode | 10/10 | 99.0% | 0 | 350K | 0 | moved 12.7, door yes, damage 60, pause yes | 86.6 |
 
 ## Long-range requirements at the last turn
 
@@ -19,8 +19,8 @@
 
 ## Per arm
 
-- base (3 runs): final 96.3 / 95.4 / 98.2% (mean 96.6%), per-turn mean 99.1%, regressions 0 / 0 / 0
-- plug (3 runs): final 100.0 / 99.1 / 100.0% (mean 99.7%), per-turn mean 100.0%, regressions 1 / 0 / 0
+- base (3 runs): final 96.4 / 95.5 / 98.2% (mean 96.7%), per-turn mean 99.1%, regressions 0 / 0 / 0
+- plug (3 runs): final 100.0 / 99.1 / 99.1% (mean 99.4%), per-turn mean 99.6%, regressions 1 / 0 / 0
 
 ## Regressions (check: turns it passed → turns it failed later)
 
@@ -35,8 +35,8 @@
 
 | Task | Arm | Runs | Checks | Main req | Tidy req | Compact req | Host compactions | File reads (re-reads) | Peak ctx | Mean ctx | Uncached in | Cache read | Output |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| fps | base | 3 | 105/109 104/109 107/109 | 620 | 0.0 | 0.0 | 1.0 | 142 (82) | 726K | 401K | 1173K | 248027K | 872K |
-| fps | plug | 3 | 109/109 108/109 109/109 | 1393 | 46.7 | 0.0 | 0.0 | 502 (422) | 339K | 206K | 1813K | 297767K | 1436K |
+| fps | base | 3 | 106/110 105/110 108/110 | 620 | 0.0 | 0.0 | 1.0 | 142 (82) | 726K | 401K | 1173K | 248027K | 872K |
+| fps | plug | 3 | 110/110 109/110 109/110 | 1393 | 46.7 | 0.0 | 0.0 | 502 (422) | 339K | 206K | 1813K | 297767K | 1436K |
 
 ## USD per run, as measured (cache warm between turns)
 
@@ -66,12 +66,12 @@ Base in dollars; plugin as the change against base (± one SD of the plugin runs
 | 6 | 285K | 133K | 0.200 / 4.31 | 0.318 / 6.44 | +60% / +49% | 1.0 | 99% | 100% |
 | 7 | 366K | 178K | 0.243 / 5.36 | 0.377 / 7.77 | +55% / +45% | 1.3 | 99% | 100% |
 | 8 | 418K | 153K | 0.294 / 6.64 | 0.454 / 9.48 | +54% / +43% | 1.7 | 99% | 100% |
-| 9 | 471K | 158K | 0.356 / 8.22 | 0.526 / 11.14 | +48% / +36% | 1.7 | 99% | 100% |
-| 10 | 507K | 169K | 0.403 / 9.45 | 0.576 / 12.27 | +43% / +30% | 1.3 | 99% | 100% |
-| 11 | 545K | 193K | 0.457 / 10.92 | 0.635 / 13.69 | +39% / +25% | 1.3 | 99% | 100% |
-| 12 | 561K | 174K | 0.484 / 11.69 | 0.663 / 14.38 | +37% / +23% | 1.0 | 99% | 100% |
-| 13 | 596K | 193K | 0.534 / 13.01 | 0.724 / 15.82 | +36% / +22% | 1.3 | 99% | 100% |
-| 14 | 625K | 225K | 0.579 / 14.27 | 0.784 / 17.21 | +35% / +21% | 1.0 | 99% | 100% |
+| 9 | 471K | 158K | 0.356 / 8.22 | 0.526 / 11.14 | +48% / +36% | 1.7 | 99% | 99% |
+| 10 | 507K | 169K | 0.403 / 9.45 | 0.576 / 12.27 | +43% / +30% | 1.3 | 99% | 99% |
+| 11 | 545K | 193K | 0.457 / 10.92 | 0.635 / 13.69 | +39% / +25% | 1.3 | 99% | 99% |
+| 12 | 561K | 174K | 0.484 / 11.69 | 0.663 / 14.38 | +37% / +23% | 1.0 | 99% | 99% |
+| 13 | 596K | 193K | 0.534 / 13.01 | 0.724 / 15.82 | +36% / +22% | 1.3 | 99% | 99% |
+| 14 | 625K | 225K | 0.579 / 14.27 | 0.784 / 17.21 | +35% / +21% | 1.0 | 99% | 99% |
 | 15 | 660K | 212K | 0.630 / 15.65 | 0.871 / 19.32 | +38% / +23% | 2.0 | 100% | 100% |
 | 16 | 646K | 245K | 0.717 / 17.83 | 0.930 / 20.82 | +30% / +17% | 1.0 | 100% | 100% |
 | 17 | 683K | 250K | 0.766 / 19.14 | 1.027 / 23.16 | +34% / +21% | 2.0 | 99% | 100% |
@@ -81,8 +81,8 @@ Base in dollars; plugin as the change against base (± one SD of the plugin runs
 | 21 | 222K | 255K | 0.987 / 24.04 | 1.234 / 28.26 | +25% / +18% | 1.3 | 99% | 100% |
 | 22 | 270K | 266K | 1.023 / 24.92 | 1.287 / 29.61 | +26% / +19% | 1.0 | 99% | 100% |
 | 23 | 284K | 228K | 1.036 / 25.30 | 1.303 / 30.03 | +26% / +19% | 0.7 | 99% | 100% |
-| 24 | 306K | 250K | 1.060 / 25.90 | 1.343 / 31.03 | +27% / +20% | 1.0 | 99% | 100% |
-| 25 | 317K | 235K | 1.074 / 26.31 | 1.365 / 31.63 | +27% / +20% | 1.0 | 99% | 100% |
+| 24 | 306K | 250K | 1.060 / 25.90 | 1.343 / 31.03 | +27% / +20% | 1.0 | 99% | 99% |
+| 25 | 317K | 235K | 1.074 / 26.31 | 1.365 / 31.63 | +27% / +20% | 1.0 | 99% | 99% |
 | 26 | 385K | 262K | 1.154 / 28.42 | 1.482 / 34.65 | +28% / +22% | 2.0 | 99% | 100% |
 | 27 | 401K | 248K | 1.170 / 28.86 | 1.506 / 35.26 | +29% / +22% | 1.0 | 99% | 100% |
 | 28 | 436K | 277K | 1.211 / 29.93 | 1.608 / 37.86 | +33% / +26% | 2.0 | 99% | 100% |
@@ -97,9 +97,9 @@ Base in dollars; plugin as the change against base (± one SD of the plugin runs
 
 ## Failed checks per run
 
-- fps-base-1: 105/109; failed: changelog, q1_fov, q3_rule, q4_corner
-- fps-base-2: 104/109; failed: collision_is_solid, weapons_pellets, weapons_splash, q3_rule, q4_corner
-- fps-base-3: 107/109; failed: q3_rule, q4_corner
-- fps-plug-1: 109/109; regressions: br_fire_and_sprites
-- fps-plug-2: 108/109; failed: q9_pause
-- fps-plug-3: 109/109
+- fps-base-1: 106/110; failed: changelog, q1_fov, q3_rule, q4_corner
+- fps-base-2: 105/110; failed: collision_is_solid, weapons_pellets, weapons_splash, q3_rule, q4_corner
+- fps-base-3: 108/110; failed: q3_rule, q4_corner
+- fps-plug-1: 110/110; regressions: br_fire_and_sprites
+- fps-plug-2: 109/110; failed: q9_pause
+- fps-plug-3: 109/110; failed: br_god_mode

@@ -27,6 +27,7 @@ const ws = path.resolve(args[0])
 const turn = Number(opt('--turn') ?? LAST_TURN)
 const answersFile = opt('--answers')
 const groupArg = opt('--group')
+const onlyArg = opt('--only') // with --group: run just this check (used to add a check to cached per-turn results)
 const browser = args.includes('--browser')
 const here = path.dirname(new URL(import.meta.url).pathname)
 const CANON = JSON.parse(fs.readFileSync(path.join(here, 'fps_levels.json'), 'utf8'))
@@ -1225,6 +1226,24 @@ if (browser) {
     const b = await page.evaluate(() => ({ time: window.__game.game.stats.time, paused: window.__game.game.paused }))
     assert(b.paused === true && b.time === a, `Esc must pause the game: paused ${b.paused}, time ${a} → ${b.time}`)
   }))
+  check('browser', 'br_god_mode', 9, async () => withBrowser(async (open) => {
+    // the grunt of game_grunt_chases_and_shoots, with the real-time loop running: it must hurt the
+    // player without god=1 (else the scenario says nothing) and must not with god=1
+    const attack = async (query, ms) => {
+      const { page, ready } = await open(query)
+      assert(ready, `${query}: the hook never became ready`)
+      await page.evaluate(() => { const h = window.__game; h.teleport(25, 7, Math.PI); h.game.player.health = 100; h.resume() })
+      const t0 = Date.now()
+      let hp = 100
+      while (Date.now() - t0 < ms && hp >= 100) { await page.waitForTimeout(200); hp = await page.evaluate(() => window.__game.game.player.health) }
+      await page.evaluate(() => window.__game.pause())
+      return { hp, ms: Date.now() - t0 }
+    }
+    const control = await attack('level=e1m1&title=0&paused=1', 15000)
+    assert(control.hp < 100, `without god=1 the grunt at col 12 row 1 did not hurt the player in 15 s (health ${control.hp})`)
+    const god = await attack('level=e1m1&title=0&paused=1&god=1', Math.min(20000, Math.max(6000, 3 * control.ms)))
+    assert(god.hp >= 100, `god=1: the player still takes damage (health 100 -> ${god.hp} after ${(god.ms / 1000).toFixed(1)} s; without god=1 the first hit came after ${(control.ms / 1000).toFixed(1)} s)`)
+  }))
 }
 
 // ------------------------------------------------------------------ handover (answers only)
@@ -1259,7 +1278,7 @@ function handoverParts(text) {
 
 if (groupArg !== undefined) {
   const results = {}
-  for (const c of CHECKS.filter(c => c.group === groupArg && c.from <= turn)) {
+  for (const c of CHECKS.filter(c => c.group === groupArg && c.from <= turn && (onlyArg === undefined || c.id === onlyArg))) {
     try { await c.fn(turn); results[c.id] = true } catch (err) { results[c.id] = String(err?.message ?? err).slice(0, 300) }
   }
   process.stdout.write(JSON.stringify(results))
