@@ -1,0 +1,7 @@
+[
+ "t27 verifyWebhook: signature, case of hex, 300 s window both ways",
+ "t27 payment.succeeded pays once; duplicates are ignored",
+ "t27 refund.succeeded is recorded",
+ "t27 error codes for the paylane module",
+ "t27 handled events are audited"
+]

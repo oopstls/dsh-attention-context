@@ -1,0 +1,6 @@
+[
+ "t16 formats: quotes, yuan with ¥ and thousands, kg and grams, status",
+ "t16 invalid rows are skipped with the first reason, by line number",
+ "t16 repeated sku: last valid row wins; existing items count as updated",
+ "t16 the real legacy export"
+]

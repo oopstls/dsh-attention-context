@@ -146,7 +146,7 @@ export async function run(script: readonly ScriptStep[], options: RunOptions = {
   if (options.persist === true) {
     await ctx.plugin(JsonlSessionPersistence, { root: mkdtempSync(join(tmpdir(), 'attention-context-sessions-')) })
   }
-  await ctx.plugin(AgentLoop, { agents: [] })
+  await ctx.plugin(AgentLoop, {})
   if (options.persist === true) await ctx.plugin(SessionQuerySqlite, { path: ':memory:' })
   await ctx.plugin(TokenMeter)
   const adapter = new ScriptedAdapter(script, options.contextWindow ?? 1_000_000)

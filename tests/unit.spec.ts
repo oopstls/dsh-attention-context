@@ -279,7 +279,12 @@ describe('environment effects & path validation', () => {
       { seq: 3, calls: [{ name: 'bash', brief: 'python3 src/billing.ts' }] },
     ]
     const state: AttentionContextState = { ...initialState(), steps }
-    expect(incrementObjection(state, { from: 1, to: 2 })).toContain('billing.ts')
+    // Running or reading the file the block changed is not an objection; changing it again is.
+    expect(incrementObjection(state, { from: 1, to: 2 })).toBeUndefined()
+    const edited: StepFact[] = [...steps, { seq: 4, calls: [{ name: 'edit_file', brief: 'src/billing.ts', effects: [{ kind: 'file', what: 'edit_file src/billing.ts' }] }] }]
+    expect(incrementObjection({ ...state, steps: edited }, { from: 1, to: 2 })).toContain('billing.ts')
+    const failedAgain: StepFact[] = [...steps, { seq: 4, calls: [{ name: 'bash', brief: 'npm test', failed: 'y' }] }]
+    expect(incrementObjection({ ...state, steps: failedAgain }, { from: 1, to: 2 })).toContain('failed the same way')
   })
 })
 

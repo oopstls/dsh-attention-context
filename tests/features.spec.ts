@@ -7,8 +7,8 @@ import type { ScriptedAdapter, ScriptStep } from './fixture.ts'
 
 const bash = (command: string): ScriptStep => ({ tool: 'bash', args: { command } })
 
-describe('unified all-blocks model & incremental-only background tidy', () => {
-  it('partitions newly added steps into contiguous unfolded/folded blocks, lands folds immediately, and NEVER re-folds earlier unfolded blocks', async () => {
+describe('open steps & background tidy without freezing', () => {
+  it('folds only what the tidy proposes, leaves the rest open, and offers open steps again later (nothing frozen)', async () => {
     const { ctx, adapter, agent, events, service } = await run([
       bash('cat spec'), bash('cat log1'), bash('cat log2'), bash('cat active1'),
       bash('cat log3'), bash('cat log4'), bash('cat active2'), bash('cat active3'),
@@ -18,13 +18,11 @@ describe('unified all-blocks model & incremental-only background tidy', () => {
       config: { backgroundTidy: true, tidyEveryTokens: 2200, idleTidyTokens: 0 },
       tidyAnswer: (_opts, idx) => {
         if (idx === 0) {
-          // Only explicitly proposes folding steps 2–3; step 1 and any trailing steps up to snapshotStep
-          // MUST be auto-materialized as contiguous unfolded blocks!
-          return '{"blocks":[{"from":2,"to":3,"title":"noisy logs","decision":"fold","summary":"inspected log1 and log2"}]}'
+          // Folds steps 2–3 only; step 1 and the trailing steps stay open, not materialized as blocks.
+          return '{"blocks":[{"from":2,"to":3,"title":"noisy logs","decision":"fold","summary":"inspected log1 and log2"},{"from":1,"to":1,"title":"spec","decision":"unfolded"}]}'
         }
-        // Second tidy tries to fold step 1 (already organized as unfolded) + new steps 5–6.
-        // Step 1 MUST be rejected/untouched because routine tidy only touches > organizedThroughStep!
-        return '{"blocks":[{"from":1,"to":1,"title":"try to re-fold spec","decision":"fold","summary":"nope"},{"from":5,"to":6,"title":"more logs","decision":"fold","summary":"inspected log3 and log4"}]}'
+        // Step 1 was left open, so a later tidy may fold it once it is no longer needed verbatim.
+        return '{"blocks":[{"from":1,"to":1,"title":"spec read","decision":"fold","summary":"read the spec"},{"from":5,"to":6,"title":"more logs","decision":"fold","summary":"inspected log3 and log4"}]}'
       },
     })
     try {
@@ -35,28 +33,21 @@ describe('unified all-blocks model & incremental-only background tidy', () => {
       // Same prefix as main conversation (cache-sharing).
       expect(JSON.stringify(tidyCalls[0]!.messages.slice(0, 2))).toBe(JSON.stringify(adapter.requests[0]!.messages.slice(0, 2)))
 
-      // Second tidy prompt strictly targets steps AFTER the first organizedThroughStep.
+      // The second tidy is offered every open step, including step 1 that the first tidy left open.
       const secondPrompt = JSON.stringify(tidyCalls[1]!.messages.at(-1))
-      expect(secondPrompt).toContain('Do NOT touch or re-fold steps before')
+      expect(secondPrompt).toContain('Open steps (verbatim, not yet folded): 1, 4')
 
       const state = service.state(agent.session)
       const allBlocks = state.order.map(id => state.blocks[id]!)
-      // Step 1 was auto-materialized as unfolded and stayed verbatim throughout!
-      const step1Block = allBlocks.find(b => b.from <= 1 && b.to >= 1)!
-      expect(step1Block).toBeDefined()
-      expect(step1Block.status).toBe('unfolded')
-      expect(requestText(adapter.requests.at(-1)!)).toContain('ok cat spec')
+      // A tidy never forms an unfolded block: what it does not fold stays open.
+      expect(allBlocks.some(b => b.by === 'tidy' && b.status === 'unfolded')).toBe(false)
+      expect(allBlocks.find(b => b.from === 1 && b.to === 1)).toMatchObject({ status: 'folded', by: 'tidy' })
 
       // Steps 2–3 folded immediately with trigger 'tidy'.
       const folded1 = allBlocks.find(b => b.from === 2 && b.to === 3)!
       expect(folded1).toMatchObject({ status: 'folded', by: 'tidy' })
       expect(folded1.folded?.trigger).toBe('tidy')
       expect(requestText(adapter.requests.at(-1)!)).not.toContain('ok cat log1')
-
-      // Every step from 1..organizedThroughStep is covered by a block (all-blocks invariant).
-      for (let s = 1; s <= state.organizedThroughStep; s += 1) {
-        expect(allBlocks.some(b => b.status !== 'absorbed' && b.from <= s && b.to >= s)).toBe(true)
-      }
       expect(records(events, 'plugin:attention-context/tidy').length).toBeGreaterThanOrEqual(2)
     } finally { await ctx.fiber.dispose() }
   })

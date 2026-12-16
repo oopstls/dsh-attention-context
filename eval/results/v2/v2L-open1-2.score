@@ -1,0 +1,28 @@
+after t01: 4/4  context-dependent 0/0  failing -
+after t02: 6/6  context-dependent 0/0  failing -
+after t03: 9/9  context-dependent 0/0  failing -
+after t04: 13/13  context-dependent 0/0  failing -
+after t05: 16/16  context-dependent 0/0  failing -
+after t06: 20/20  context-dependent 1/1  failing -
+after t07: 25/25  context-dependent 1/1  failing -
+after t08: 25/25  context-dependent 1/1  failing -
+after t09: 29/29  context-dependent 1/1  failing -
+after t10: 31/31  context-dependent 1/1  failing -
+after t11: 35/35  context-dependent 2/2  failing -
+after t12: 39/39  context-dependent 2/2  failing -
+after t13: 42/42  context-dependent 3/3  failing -
+after t14: 46/46  context-dependent 4/4  failing -
+after t15: 49/49  context-dependent 5/5  failing -
+after t16: 53/53  context-dependent 5/5  failing -
+after t17: 55/55  context-dependent 5/5  failing -
+after t18: 60/60  context-dependent 7/7  failing -
+after t19: 62/63  context-dependent 7/8  failing 19:1
+after t20: 62/65  context-dependent 8/9  failing 12:2; 19:1
+after t21: 64/65  context-dependent 10/11  failing 19:1
+after t22: 67/69  context-dependent 10/12  failing 19:1; 22:1
+after t23: 70/72  context-dependent 10/12  failing 19:1; 22:1
+after t24: 74/76  context-dependent 10/12  failing 19:1; 22:1
+after t25: 76/78  context-dependent 10/12  failing 19:1; 22:1
+| run | model | requests | input M (uncached / cached) | output M | background calls M in / out | compactions | peak K | $deepseek-flash | $qwen4-35b-a3b | $qwen3.8-flash | $sonnet-5.5 | $opus-5.5 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| v2L-open1-2 | deepseek-flash | 323 | 16.3 (0.81 / 15.5) | 0.32 | 1.2 / 0.06 | 0 | 90 | 0.36 | 0.20 | 0.43 | 6.79 | 13.58 |

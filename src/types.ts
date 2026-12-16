@@ -49,6 +49,12 @@ export interface AttentionContextConfig {
   compactTargetRatio?: number
   /** Fraction of the compaction threshold kept verbatim as the most recent work. Defaults to `0.1`. */
   compactKeepRatio?: number
+  /** Absolute cap on the automatic compaction trigger, whatever the window (`0` = no cap). Defaults to `400000`. */
+  compactCapTokens?: number
+  /** Re-organize history early (a global compaction pass) when the agent shows signs of losing track. Defaults to `false`. */
+  rotRetidy?: boolean
+  /** Smallest surface (tokens) at which an early re-organization, by rot signal or by `context_compact`, runs. Defaults to `120000`. */
+  rotMinTokens?: number
   /** Physical safety headroom tokens reserved below `contextWindow - maxTokens` when computing the effective compaction trigger. Defaults to `32768`. */
   compactHeadroomTokens?: number
   /** Output cap of one global compaction model call (reasoning included). Defaults to `12000`. */
@@ -279,6 +285,15 @@ export interface AttentionContextWireView {
   readonly strategy: WireStrategyView
 }
 
+/** `plugin:attention-context/reorganized` — an early re-organization pass ran. */
+export interface ReorganizedRecord {
+  readonly step: number
+  readonly reason: string
+  readonly before: number
+  readonly after: number
+  readonly compacted: boolean
+}
+
 declare module '@deepseek-ai/dsh-session/types' {
   interface PluginRecordMap {
     /** A block was formed over a range of global steps (folded or unfolded). */
@@ -295,6 +310,8 @@ declare module '@deepseek-ai/dsh-session/types' {
     'plugin:attention-context/tidy-harvested': TidyHarvestedRecord
     /** Token usage of one auxiliary plugin LLM call (background tidy or global compaction). */
     'plugin:attention-context/aux-usage': AuxUsageRecord
+    /** An early re-organization ran (model request or rot signal), with surface size before and after. */
+    'plugin:attention-context/reorganized': ReorganizedRecord
     /** An environment probe reported a changed snapshot before a step. */
     'plugin:attention-context/env': EnvRecord
     /** A block's original messages were read back by the model. */

@@ -1,0 +1,5 @@
+[
+ "t19 expires placed orders older than the limit and releases stock",
+ "t19 exactly at the limit is not expired; custom minutes",
+ "t19 expiry is audited per order"
+]

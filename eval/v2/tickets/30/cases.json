@@ -1,0 +1,7 @@
+[
+ "t30 partial refunds up to the amount paid",
+ "t30 minimum refund and earlier refunds count",
+ "t30 day 180 is accepted, day 181 is not",
+ "t30 error codes continue the paylane numbering",
+ "t30 refunds are audited"
+]

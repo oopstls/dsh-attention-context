@@ -1,0 +1,33 @@
+after t01: 4/4  context-dependent 0/0  failing -
+after t02: 6/6  context-dependent 0/0  failing -
+after t03: 9/9  context-dependent 0/0  failing -
+after t04: 13/13  context-dependent 0/0  failing -
+after t05: 16/16  context-dependent 0/0  failing -
+after t06: 20/20  context-dependent 1/1  failing -
+after t07: 25/25  context-dependent 1/1  failing -
+after t08: 25/25  context-dependent 1/1  failing -
+after t09: 29/29  context-dependent 1/1  failing -
+after t10: 31/31  context-dependent 1/1  failing -
+after t11: 34/35  context-dependent 1/2  failing 11:1
+after t12: 38/39  context-dependent 1/2  failing 11:1
+after t13: 41/42  context-dependent 2/3  failing 11:1
+after t14: 45/46  context-dependent 3/4  failing 11:1
+after t15: 48/49  context-dependent 4/5  failing 11:1
+after t16: 52/53  context-dependent 4/5  failing 11:1
+after t17: 54/55  context-dependent 4/5  failing 11:1
+after t18: 59/60  context-dependent 6/7  failing 11:1
+after t19: 62/63  context-dependent 7/8  failing 11:1
+after t20: 62/65  context-dependent 8/9  failing 11:1; 12:2
+after t21: 64/65  context-dependent 10/11  failing 11:1
+after t22: 67/69  context-dependent 10/12  failing 11:1; 22:1
+after t23: 70/72  context-dependent 10/12  failing 11:1; 22:1
+after t24: 74/76  context-dependent 10/12  failing 11:1; 22:1
+after t25: 76/78  context-dependent 10/12  failing 11:1; 22:1
+after t26: 78/80  context-dependent 10/12  failing 11:1; 22:1
+after t27: 83/85  context-dependent 12/14  failing 11:1; 22:1
+after t28: 88/90  context-dependent 12/14  failing 11:1; 22:1
+after t29: 92/94  context-dependent 12/14  failing 11:1; 22:1
+after t30: 97/99  context-dependent 14/16  failing 11:1; 22:1
+| run | model | requests | input M (uncached / cached) | output M | background calls M in / out | compactions | peak K | $deepseek-flash | $qwen4-35b-a3b | $qwen3.8-flash | $sonnet-5.5 | $opus-5.5 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| v2Y-open2rot60-2 | deepseek-flash | 395 | 17.1 (1.03 / 16.1) | 0.38 | 1.4 / 0.09 | 3 | 76 | 0.43 | 0.23 | 0.49 | 8.03 | 16.06 |

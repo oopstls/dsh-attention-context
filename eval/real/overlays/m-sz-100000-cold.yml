@@ -1,6 +1,0 @@
-- id: attention-context
-  config:
-    tidyMaxTokens: 8000
-    compactMaxTokens: 12000
-    tidyEveryTokens: 100000
-    cacheColdMs: 15000

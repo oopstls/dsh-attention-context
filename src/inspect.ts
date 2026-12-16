@@ -9,6 +9,7 @@ import type { Session } from '@deepseek-ai/dsh-session'
 import type { TokenMeter } from '@deepseek-ai/dsh-token-meter'
 import type { AttentionContextState, BlockState } from './projection.ts'
 import { activityLine, changeLines, stepSpan } from './render.ts'
+import { openRanges, rangesText } from './tidy.ts'
 import type { OverheadStats, ResolvedConfig, WireInheritanceView } from './types.ts'
 
 /** Per-block diagnostic snapshot. */
@@ -22,6 +23,8 @@ export interface SessionInspection {
   readonly sessionId: string
   readonly currentStep: number
   readonly organizedThroughStep: number
+  /** Finished steps no block covers: verbatim, offered to every tidy. */
+  readonly openSteps: string
   readonly surfaceTokens: number
   readonly contextWindow: number | undefined
   readonly compactThreshold: number | undefined
@@ -98,6 +101,7 @@ export function inspectSession(input: InspectInput): SessionInspection {
     sessionId: session.id,
     currentStep: state.steps.length,
     organizedThroughStep: state.organizedThroughStep,
+    openSteps: rangesText(openRanges(state, state.steps.length)),
     surfaceTokens: measurement.totalTokens,
     contextWindow: pressure.contextWindow,
     compactThreshold: input.compactThreshold,
@@ -174,8 +178,8 @@ export function formatStatus(info: SessionInspection): string {
     }
     lines.push(`- ${b.id} (${stepSpan(b)}) [${tag}] ${detail} — ${b.title}`)
   }
-  if (info.currentStep > info.organizedThroughStep) {
-    lines.push(`- active tail (steps ${info.organizedThroughStep + 1}–${info.currentStep}) unfolded (growing)`)
+  if (info.openSteps.length > 0) {
+    lines.push(`- open steps ${info.openSteps} (verbatim; the next tidy may fold them)`)
   }
   lines.push('', 'Tip: `/attention show <B#>` for details · `/attention strategy` for rules · `/attention recall <B#> [--deep] [query]` · `/attention fold <B#>` · `/attention tidy`')
   return lines.join('\n')
@@ -192,7 +196,7 @@ export function formatStrategy(info: SessionInspection): string {
     '',
     '1. Unified all-blocks partitioning (unfolded vs folded):',
     `   - Step anchoring: single \`[step N]\` on each step's last root tool result (${c.stepFooter ? 'ON' : 'OFF'}), plus natural anchoring for text-only closing replies.`,
-    `   - Background tidy: ${c.backgroundTidy ? 'ON' : 'OFF (reminder mode)'} · operates strictly on newly added steps after organized step ${info.organizedThroughStep} (earlier unfolded blocks stay untouched to preserve prefix cache).`,
+    `   - Background tidy: ${c.backgroundTidy ? 'ON' : 'OFF (reminder mode)'} · works on the open steps (${info.openSteps.length > 0 ? info.openSteps : 'none now'}); it only folds, and whatever it leaves open is offered again later. Folded blocks stay untouched to preserve the prefix cache.`,
     `   - Tidy triggers: in-turn growth ${c.tidyEveryTokens > 0 ? formatTokens(c.tidyEveryTokens) : 'off'} (currently ${formatTokens(info.grownSinceTidy)}) · turn-end ${c.idleTidyTokens > 0 ? formatTokens(c.idleTidyTokens) : 'off'} · model trigger tool \`context_tidy\` · output cap ${c.tidyMaxTokens}.`,
     '   - Immediate landing: no payback guessing or veto delay — folds produced by tidy land before the next step.',
     '',

@@ -15,9 +15,10 @@
 | `src/render.ts` | 占位消息模板（防误执行声明 + `qs` 用户原话 + 后台任务标注 + `Activity`/`Changed`）、精简系统提示词、取回消息渲染。 |
 | `src/tidy.ts` | 双轨无工具步锚点（`unmarkedStepAnchors`）、增量整理提示词（仅限 `fromStep..throughStep`）、多块全局压缩提示词与容错 JSON 解析器。 |
 | `src/env.ts` | 工具调用副作用抽取（`toolEffects`、`commandEffects`）及步前 `git` 环境探针。 |
-| `src/validate.ts` | 路径归一匹配（`pathMatches`）与异步整理期间的增量反对检查（`incrementObjection`）。 |
+| `src/validate.ts` | 路径归一匹配（`pathMatches`）、快照之后的否决检查（`incrementObjection`：再次修改同一文件或再次出现同样的失败）与腐烂信号（`rotSignal`）。 |
+| `src/quotes.ts` | 折叠时按定位保留原文（`parseQuotes`、`resolveQuote`、`withExcerpts`），含单段与单次折叠的长度上限。 |
 | `src/recall.ts` | 多层历史召回（`recallBlock`、`recallBlocks`、`expandDeepSeqs`）：默认返回子块摘要目录，`deep: true` 递归穿透底层叶节点原文。 |
-| `src/tools.ts` | 模型工具：`context_tidy`（无参触发整理）、`context_recall`（单/多块 + `deep`）、`context_blocks`。 |
+| `src/tools.ts` | 模型工具：`context_tidy`（无参触发整理）、`context_recall`（单/多块 + `deep`）、`context_blocks`、`context_compact`（请求提前重整）。 |
 | `src/inspect.ts` | 实时诊断快照（`inspectSession`）与 `/attention` 文本格式化器。 |
 | `src/commands.ts` | `/attention` 人类斜杠命令（零 LLM 消耗，同时服务聊天输入与 `client.js`）。 |
 | `src/debug.ts` | `[attention-context]` 单行调试追踪（`config.debug` 或 `DSH_ATTENTION_CONTEXT_DEBUG=1`）。 |
@@ -35,7 +36,8 @@ stateDiagram-v2
 ```
 
 - **日志即唯一事实**：全部块状态、额外花费（`aux-usage`）、Fork 继承状态均由只追加日志纯函数派生。
-- **日常整理不破历史缓存**：后台 `tidy` 严格只覆盖 `organizedThroughStep + 1 .. snapshotStep`，绝不回头折叠旧 `unfolded` 块。只有最后一个已落地折叠之前的空隙会物化为 `unfolded` 块；其后的尾段（仍在进行的工作）保持未决，下一次整理会重新考虑它。
+- **开放步骤，整理只提折叠**：后台 `tidy` 看到的是开放步骤（已完成、未被任何块覆盖的步骤，`openRanges`），只提出要折叠的块，不要求覆盖尾部。没折叠的步骤保持原文、继续开放，下一次整理会再次考虑，整理不会把它们冻结成 `unfolded` 块。快照之后若又修改了同一文件或再次出现同样的失败（`incrementObjection`），该折叠作废，这段继续开放。折叠可以按定位保留最多 4 段原文（`quotes`：步骤 / 调用 / 行范围或起止锚点），由插件从原始记录中截取，模型不必照抄。已有的块不会被日常整理重新折叠，前缀缓存保持有效。
+- **提前重整（默认关闭）**：模型调用 `context_compact`，或开启 `rotRetidy` 后最近 12 步出现腐烂迹象（`rotSignal`：同一失败 ≥3 次，或同一文件看了 ≥4 次却没改），会在阈值以下执行一次全局压缩；每 30 步最多一次，且上下文须超过 `rotMinTokens`。已折叠的块不会展开。自动压缩阈值另有 `compactCapTokens`（400K）上限，与窗口大小无关。
 - **进行中的轮次指令保持原文**：轮次未结束时，本轮的用户消息是折叠屏障，原地保留，不会被引用到“已归档历史”标题之下。
 - **全局压缩永不卡死**：接管 `ctx.compaction`（patch 中禁用 `compaction-basic`），配齐物理窗口阈值、`CONTEXT_WINDOW_EXCEEDED` 自动重试、模型切换预检、`toolResultPruner` 联动、L1/L2/L3 三级降级与非阻塞 `openJobs` 标注。
 

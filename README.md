@@ -24,14 +24,9 @@ dsh-attention-context takes a different route: **instead of compressing mechanic
 
 At natural points (a phase of work finishes, the context grows by a certain amount, or a turn ends) the plugin issues a background *tidy* call. That call **reuses the exact same prefix as the live conversation** and only appends a short instruction at the end, so nearly all of its input **hits the provider's prompt cache** and the extra cost is small.
 
-The model reviews the work it just did, splits the new steps into semantic blocks, and decides for each one:
+The model reviews the steps that are not folded yet (the *open steps*) and picks only the stretches that are finished to fold into blocks. Work in progress, a spec being followed, or code under comparison can simply be left alone: those steps stay verbatim and open, and the next tidy considers them again. A tidy does not have to cover the newest steps and never freezes what it leaves unfolded. If, while the tidy runs, the agent edits the same file again or hits the same failure again, that fold is dropped and the stretch stays verbatim.
 
-| Decision | Meaning | Typical use |
-|---|---|---|
-| **Keep verbatim** (`unfolded`) | Stays in context as-is | Work in progress, a spec being followed, code under comparison |
-| **Fold** (`folded`) | Replaced by a structured summary placeholder | Finished exploration, a fixed environment issue, research where only the result matters |
-
-A folded placeholder holds the conclusion (Summary), facts that must stay exact (Keep — paths, versions, key numbers), unfinished items (Open), plus tool activity and file changes counted by the plugin itself. Anything the user said inside the block is **quoted word for word** and never rewritten by a model.
+A folded placeholder holds the conclusion (Summary), facts that must stay exact (Keep — paths, versions, key numbers), unfinished items (Open), plus tool activity and file changes counted by the plugin itself. The model may also point at up to 4 excerpts to keep word for word — by step, call, and line range or start/end anchors — and the plugin copies them from the originals, so the model does not have to write them out. Anything the user said inside the block is **quoted word for word** and never rewritten by a model.
 
 ### 2. Originals are always recoverable
 
@@ -45,6 +40,8 @@ Routine tidying **only touches steps added since the last pass**; blocks that al
 
 If the context still approaches the window limit, the plugin takes over DSH's compaction engine (`ctx.compaction`). Unlike conventional compaction, it can split history into **multiple** compacted blocks and lets the model **keep critical blocks verbatim**. It also guards against failure modes: a safe threshold derived from the physical window, automatic compact-and-retry when the API reports the context is too long, pre-compaction before switching to a smaller-window model, and deterministic fallbacks when the compaction model fails — so a session never gets stuck on context size. The built-in `/compact` command is handled by this plugin as well.
 
+The automatic threshold is the smaller of the window fraction and `compactCapTokens` (400K by default), so a very large window does not let the context grow without bound. The model can call `context_compact` to ask for an early re-organization, and with `rotRetidy` on, the plugin does one itself when recent steps show signs of losing track (the same failure again and again, or the same file looked at repeatedly without a change). This is off by default; see the evaluation below.
+
 ## Effect
 
 **Primary benefit: context quality.** What remains in context is what still matters for the task at hand; finished work leaves behind only its conclusions. The model no longer has to dig through ever-growing history, so it stays focused and is less likely to forget constraints, repeat mistakes, or drift from the goal late in a long task.
@@ -53,6 +50,8 @@ If the context still approaches the window limit, the plugin takes over DSH's co
 
 - **Short tasks:** tidying may cost more than it saves; total usage stays flat or rises slightly.
 - **Long tasks:** every step sends far less folded-away content, savings compound with the number of steps, and total usage usually drops noticeably.
+
+In the v2 evaluation (maintaining an order/inventory service through 30 tickets with 99 hidden tests, DeepSeek V4.1 Flash, 2 runs per arm), the no-plugin baseline peaked at 420–560K context. v0.9.0 scored the same as the baseline (97/99) and cost about 22% less at DeepSeek prices and about 40% less at Sonnet prices (v0.8.0: 13% and 30%). On short and medium tasks that stay under about 400K, the plugin costs the same or slightly more. With only 2 runs per arm, the percentages show direction only. Details (Chinese): [docs/eval-v2-results.zh.md](docs/eval-v2-results.zh.md).
 
 To keep this accounting transparent, the Web UI shows both "context saved by folding" and "extra tokens spent on tidying/compaction", with cached and truly billed portions shown separately.
 
@@ -102,6 +101,7 @@ Runs in chat with zero model tokens:
 | `/attention B2` | Details of one block |
 | `/attention recall B2 [--deep] [query]` | View or search a block's originals |
 | `/attention fold B2` | Fold a verbatim block now |
+| `/attention fold 12-18` | Fold a stretch of open steps now |
 | `/attention tidy` | Tidy newly added steps now |
 | `/compact` | Run global compaction now |
 
@@ -111,7 +111,8 @@ Runs in chat with zero model tokens:
 |---|---|
 | `context_tidy` | Trigger tidying after finishing a phase of work (no step range required) |
 | `context_recall` | Read back the originals of a folded or compacted block |
-| `context_blocks` | List all blocks |
+| `context_blocks` | List all blocks and the open steps |
+| `context_compact` | Ask for an early re-organization of history (no-op below `rotMinTokens`) |
 
 ## Configuration
 
@@ -128,6 +129,9 @@ Every field has a default and rarely needs changing. Override them in your profi
 | `compactKeepRatio` | `0.1` | Fraction of the newest content kept verbatim during compaction |
 | `compactHeadroomTokens` | `32768` | Safety headroom reserved when computing the compaction threshold |
 | `compactMaxTokens` | `32000` | Output cap of one compaction call (reasoning included) |
+| `compactCapTokens` | `400000` | Absolute cap on the automatic compaction threshold (tokens) |
+| `rotRetidy` | `false` | Re-organize history early when signs of context rot appear |
+| `rotMinTokens` | `120000` | Minimum context size for an early re-organization (including `context_compact`) |
 | `maxOverflowRetries` | `2` | Max automatic retries when the provider reports the context is too long |
 | `recallMaxTokens` | `20000` | Token budget of one recall page |
 | `recallCollapseSteps` | `10` | Collapse bookkeeping-only steps to one line after N steps (`0` disables) |

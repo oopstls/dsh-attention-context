@@ -12,6 +12,7 @@ import { defineTool } from '@deepseek-ai/dsh-tools'
 import type { ToolRunContext } from '@deepseek-ai/dsh-tools'
 import type { Session } from '@deepseek-ai/dsh-session'
 import { blockLines } from './render.ts'
+import { openRanges, rangesText } from './tidy.ts'
 import type { AttentionContext } from './index.ts'
 
 const TEXT_OUTPUT = {
@@ -38,6 +39,21 @@ export function registerTools(ctx: Context, service: AttentionContext): void {
       if (exec.agent === undefined) throw new Error('context_tidy requires a calling agent')
       const note = typeof args.note === 'string' && args.note.trim().length > 0 ? args.note.trim() : undefined
       return Promise.resolve({ text: service.modelTriggerTidy(exec.agent, note) })
+    },
+  }))
+
+  ctx.tools.register(defineTool({
+    name: 'context_compact',
+    description: 'Ask for the whole history to be re-organized now (older stretches folded, merged and re-summarized) instead of waiting for the size threshold. Use it when you notice you are losing track: re-reading the same files, repeating failed attempts, or unsure what was already decided.',
+    parameters: {
+      reason: { type: 'string', description: 'Optional short note on what you are losing track of.' },
+    },
+    output: TEXT_OUTPUT,
+    isConcurrencySafe: () => false,
+    execute: (args, exec) => {
+      if (exec.agent === undefined) throw new Error('context_compact requires a calling agent')
+      const reason = typeof args.reason === 'string' && args.reason.trim().length > 0 ? args.reason.trim() : undefined
+      return Promise.resolve({ text: service.modelRequestCompaction(exec.agent, reason) })
     },
   }))
 
@@ -90,9 +106,8 @@ export function registerTools(ctx: Context, service: AttentionContext): void {
       const state = service.state(session)
       const lines = blockLines(state, state.order.filter(id => state.blocks[id]!.auto !== 'recall'))
       const surfaceK = info.surfaceTokens >= 1000 ? `${(info.surfaceTokens / 1000).toFixed(1)}K` : String(info.surfaceTokens)
-      const tail = state.steps.length > state.organizedThroughStep
-        ? ` · active unfolded tail: steps ${state.organizedThroughStep + 1}–${state.steps.length}`
-        : ''
+      const open = openRanges(state, state.steps.length)
+      const tail = open.length === 0 ? '' : ` · open (verbatim) steps: ${rangesText(open)}`
       const summary = `Current step: ${state.steps.length}. Surface ~${surfaceK} tokens (${info.totals.folded} folded, ${info.totals.unfolded} unfolded, ${info.totals.absorbed} absorbed${tail}).`
       return Promise.resolve({ text: [summary, ...lines.length === 0 ? ['No blocks yet.'] : lines].join('\n') })
     },

@@ -1,5 +1,5 @@
 /**
- * Web client plugin for `dsh-attention-context` (v0.8.0).
+ * Web client plugin for `dsh-attention-context` (v0.9.0).
  *
  * Designed from first principles to integrate natively with DSH's conversation host:
  * - Dynamic width: tracks `--dsh-chat-content-width` and `--dsh-composer-side-clearance`

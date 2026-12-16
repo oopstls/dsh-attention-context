@@ -29,6 +29,9 @@
         compactRatio: 0.7
         compactTargetRatio: 0.55
         compactKeepRatio: 0.1
+        compactCapTokens: 400000
+        rotRetidy: false
+        rotMinTokens: 120000
         compactHeadroomTokens: 32768
         compactMaxTokens: 32000
         maxOverflowRetries: 2

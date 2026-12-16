@@ -1,0 +1,4 @@
+# In-turn tidy only after 150K tokens of growth; turn-end tidy unchanged (ablation: fold at turn boundaries).
+- id: attention-context
+  config:
+    tidyEveryTokens: 150000

@@ -1,0 +1,4 @@
+[
+ "t10 cancelling a paid order releases the reservation",
+ "t10 placed and draft cancels still behave"
+]

@@ -1,3 +1,0 @@
-- id: attention-context
-  config:
-    cacheColdMs: 15000

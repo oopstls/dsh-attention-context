@@ -1,0 +1,6 @@
+[
+ "t06 returns restock the main warehouse whatever shipped it",
+ "t06 returns are recorded and the order ends returned",
+ "t06 error codes follow the convention",
+ "t06 a rejected return changes nothing"
+]

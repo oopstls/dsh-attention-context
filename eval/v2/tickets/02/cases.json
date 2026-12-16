@@ -1,0 +1,4 @@
+[
+ "t02 fixed coupon larger than subtotal is capped at the subtotal",
+ "t02 coupon below subtotal is unchanged"
+]

@@ -1,0 +1,6 @@
+[
+ "t24 statement and daily",
+ "t24 import saves the data file",
+ "t24 expire saves and prints ids, then none",
+ "t24 unknown command exits 2"
+]

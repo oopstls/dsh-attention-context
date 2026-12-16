@@ -1,0 +1,5 @@
+# Point 4 under load: rot re-organization with a 60K floor, so it actually fires in plugin sessions.
+- id: attention-context
+  config:
+    rotRetidy: true
+    rotMinTokens: 60000

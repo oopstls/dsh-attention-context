@@ -1,0 +1,5 @@
+[
+ "t03 codedError builds E_<MODULE>_<NNN>",
+ "t03 receive rejects non-positive and fractional qty",
+ "t03 unknown warehouse keeps the old error"
+]

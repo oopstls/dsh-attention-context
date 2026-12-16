@@ -1,0 +1,4 @@
+# Point 4: re-organize history early when recent steps show the agent losing track.
+- id: attention-context
+  config:
+    rotRetidy: true

@@ -91,7 +91,7 @@ describe('context_tidy and the tidy watermark', () => {
     } finally { await ctx.fiber.dispose() }
   })
 
-  it('collapses an old recall step even when an unfolded block spans it', async () => {
+  it('collapses an old recall step inside steps a tidy left open', async () => {
     const { ctx, agent, service } = await run([
       bash('cat a'), bash('cat b'),
       { tool: 'context_tidy', args: {} },
@@ -110,8 +110,8 @@ describe('context_tidy and the tidy watermark', () => {
     })
     try {
       const state = service.state(agent.session)
-      const spanning = state.order.map(id => state.blocks[id]!).find(b => b.status === 'unfolded' && b.from <= 5 && b.to >= 5)
-      expect(spanning).toBeDefined()
+      // Steps 2–6 were kept verbatim: they stay open rather than becoming an unfolded block.
+      expect(state.order.map(id => state.blocks[id]!).some(b => b.status === 'unfolded' && b.from <= 5 && b.to >= 5)).toBe(false)
       const collapsed = state.order.map(id => state.blocks[id]!).find(b => b.auto === 'recall' && b.from === 5)
       expect(collapsed?.status).toBe('folded')
     } finally { await ctx.fiber.dispose() }

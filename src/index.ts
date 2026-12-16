@@ -13,7 +13,7 @@
  * - Owned `CompactionEngine` (`ctx.compaction`) with 7 high-availability safeguards:
  *   1. Physical window threshold (`min(compactRatio * window, window - maxTokens - headroom)`).
  *   2. Automatic `CONTEXT_WINDOW_EXCEEDED` overflow recovery & retry via `agent/request-error`.
- *   3. Model-switch capacity pre-check via `agent/request`.
+ *   3. Model-switch capacity pre-check via `agent/pre-step`, before the claimed input is committed.
  *   4. `toolResultPruner` integration before compaction to trim oversized single tool outputs.
  *   5. Multi-block global compaction (forming multiple blocks while keeping critical blocks unfolded)
  *      with 3-tier graceful fallback (L1 multi-block LLM → L2 target convergence → L3 deterministic fallback).
@@ -41,7 +41,7 @@ import type {
   CompactionTrigger,
   ManualCompactAgentContext,
 } from '@deepseek-ai/dsh-compaction'
-import type { CommandId } from '@deepseek-ai/dsh-commands/brand'
+import type { CommandId } from '@deepseek-ai/dsh-commands/types'
 import {
   BlockAssembler,
   boundContextSummary,
@@ -50,10 +50,10 @@ import {
   errorChain,
   LlmError,
 } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, RequestMessage, UserMessage } from '@deepseek-ai/dsh-llm'
-import { appendPluginRecord } from '@deepseek-ai/dsh-session'
-import type { Session, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
+import type { GenerateOptions, LlmCallConfig, RequestMessage, UserMessage } from '@deepseek-ai/dsh-llm'
+import { appendPluginRecord } from '@deepseek-ai/dsh-session-store'
+import type { EpochHeader, Session, SessionSeq } from '@deepseek-ai/dsh-session'
+import type { Agent, ModelSelection, PreStepDecision } from '@deepseek-ai/dsh-agent'
 import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
 // Type-only Context merges for injected and optional services.
 import type {} from '@deepseek-ai/dsh-session-projection'
@@ -70,13 +70,14 @@ import { inspectSession } from './inspect.ts'
 import type { SessionInspection } from './inspect.ts'
 import { createAttentionContextProjection } from './projection.ts'
 import type { AttentionContextState, BlockState } from './projection.ts'
-import { recallBlock, recallBlocks } from './recall.ts'
+import { readOriginals, recallBlock, recallBlocks } from './recall.ts'
 import type { HistoryReader, RecallFilter } from './recall.ts'
 import { stepSpan, systemSection } from './render.ts'
 import { FoldRangeError, landFold, nodesIn, placeholderMessages, planFold, stepAt, SurfaceMap } from './surface.ts'
 import type { FoldPlan } from './surface.ts'
-import { compactInstruction, fallbackCompactSummary, parseCompactionAnswer, parseTidyAnswer, tidyInstruction } from './tidy.ts'
+import { compactInstruction, fallbackCompactSummary, openRanges, parseCompactionAnswer, parseTidyAnswer, rangesText, tidyInstruction } from './tidy.ts'
 import type { TidyProposal } from './tidy.ts'
+import { resolveQuote, withExcerpts } from './quotes.ts'
 import { registerTools } from './tools.ts'
 import type {
   AttentionContextConfig,
@@ -87,7 +88,7 @@ import type {
   SummaryFields,
   WireStrategyView,
 } from './types.ts'
-import { incrementObjection } from './validate.ts'
+import { incrementObjection, rotSignal } from './validate.ts'
 
 export type * from './types.ts'
 export type { AttentionContextState, BlockState, CallFact, NodeOwnerState, StepFact } from './projection.ts'
@@ -101,7 +102,7 @@ export type { HistoryReader, OriginalsPage, RecallFilter } from './recall.ts'
 export { blockLines } from './render.ts'
 export { FoldRangeError, stepAt, SurfaceMap, resolveSegments } from './surface.ts'
 export { compactInstruction, fallbackCompactSummary, parseCompactionAnswer, parseTidyAnswer, tidyInstruction, unmarkedStepAnchors } from './tidy.ts'
-export { callKind, changedFiles, incrementObjection, pathMatches } from './validate.ts'
+export { callKind, changedFiles, incrementObjection, pathMatches, rotSignal } from './validate.ts'
 
 /** Defaults of every configuration field. */
 export const DEFAULTS: ResolvedConfig = Object.freeze({
@@ -113,6 +114,9 @@ export const DEFAULTS: ResolvedConfig = Object.freeze({
   compactRatio: 0.7,
   compactTargetRatio: 0.55,
   compactKeepRatio: 0.1,
+  compactCapTokens: 400_000,
+  rotRetidy: false,
+  rotMinTokens: 120_000,
   compactHeadroomTokens: 32_768,
   compactMaxTokens: 32_000,
   maxOverflowRetries: 2,
@@ -128,7 +132,7 @@ const MIN_SUMMARY_CALL_TOKENS = 1500
 /** Smallest share of threshold that justifies a routine pressure compaction pass. */
 const MIN_COMPACT_GAIN = 0.12
 /** This plugin's own tools: a step that called nothing else is bookkeeping. */
-const BOOKKEEPING: ReadonlySet<string> = new Set(['context_recall', 'context_tidy', 'context_blocks'])
+const BOOKKEEPING: ReadonlySet<string> = new Set(['context_recall', 'context_tidy', 'context_blocks', 'context_compact'])
 /** A background tidy call that has not answered by then is abandoned. */
 const TIDY_TIMEOUT_MS = 180_000
 /** Maximum unanswered tidy calls in a row before waiting for a full growth threshold. */
@@ -155,6 +159,7 @@ interface TidyJob {
   readonly abort: AbortController
   settled?: true
 }
+
 
 /** A block to form. */
 export interface BlockInput extends Partial<SummaryFields> {
@@ -200,6 +205,18 @@ export function snapToFolded(state: AttentionContextState, range: { from: number
   return { from: lo, to: hi }
 }
 
+/** The previous request header re-routed to the selected model, or `undefined` when the route is unchanged. */
+function switchedHeader(previous: EpochHeader | undefined, selection: Readonly<ModelSelection>): EpochHeader | undefined {
+  if (previous === undefined || previous.config.provider === '' || previous.config.model === '') return undefined
+  if (previous.config.provider === selection.provider && previous.config.model === selection.model) return undefined
+  const config: LlmCallConfig = { ...previous.config, ...selection }
+  if (selection.reasoningEffort === undefined) delete config.reasoningEffort
+  if (previous.adapterDefaults?.maxTokens === true) delete config.maxTokens
+  const header: EpochHeader = { ...previous, config }
+  delete header.adapterDefaults
+  return header
+}
+
 /** Attention-context service & owned `CompactionEngine` (`ctx.compaction`). */
 export class AttentionContext extends CompactionEngine {
   static inject = ['tools', 'sessionProjections', 'tokenMeter']
@@ -221,6 +238,12 @@ export class AttentionContext extends CompactionEngine {
       .description('Target surface size after global compaction, as a fraction of the compaction threshold.'),
     compactKeepRatio: z.number().min(0).max(0.9).default(DEFAULTS.compactKeepRatio)
       .description('Share of the compaction threshold kept verbatim as recent work.'),
+    compactCapTokens: z.number().step(1).min(0).default(DEFAULTS.compactCapTokens)
+      .description('Absolute cap on the automatic compaction trigger in tokens, whatever the window; 0 = no cap.'),
+    rotRetidy: z.boolean().default(DEFAULTS.rotRetidy)
+      .description('Re-organize history early (a global compaction pass) when the agent shows signs of losing track (re-reading the same file, the same failure repeating).'),
+    rotMinTokens: z.number().step(1).min(0).default(DEFAULTS.rotMinTokens)
+      .description('Smallest surface in tokens at which an early re-organization (rot signal or context_compact) runs.'),
     compactHeadroomTokens: z.number().step(1).min(0).default(DEFAULTS.compactHeadroomTokens)
       .description('Safety headroom tokens reserved below (contextWindow - maxTokens) when computing physical compaction trigger.'),
     compactMaxTokens: z.number().step(1).min(200).default(DEFAULTS.compactMaxTokens)
@@ -247,6 +270,8 @@ export class AttentionContext extends CompactionEngine {
   private readonly tidyJobs = new Map<Session, TidyJob>()
   /** `context_tidy` requests waiting for the next pre-step (the calling step's tool result must land first). */
   private readonly tidyRequests = new WeakMap<Session, { note?: string | undefined }>()
+  private readonly compactRequests = new WeakMap<Session, string>()
+  private readonly lastReorganized = new WeakMap<Session, number>()
   private readonly overflowRetries = new WeakMap<Agent, number>()
   private readonly overflowAgents = new WeakMap<Session, Agent>()
   /** Optional custom history reader for hosts without `sessionPersistence`. */
@@ -303,12 +328,20 @@ export class AttentionContext extends CompactionEngine {
     })
 
     // Pre-step pipeline: env probe → harvest finished tidy & collapse old bookkeeping → pressure compaction → start next tidy.
-    this.ctx.on('agent/pre-step', async ({ agent, signal }, next): Promise<PreStepDecision> => {
+    this.ctx.on('agent/pre-step', async ({ agent, signal, modelSelection }, next): Promise<PreStepDecision> => {
       const session = agent.session
       if (!signal.aborted) {
         await this.guard('environment probe', () => this.probeEnvironment(session, signal))
         await this.guard('tidy harvest & housekeeping', () => { this.runPass(session) })
-        await this.guard('global compaction', async () => { await this.compactIfNeeded(agent, 'pressure', signal) })
+        // Defense 3: a switched model is priced here, before the claimed input is committed to the step, so a
+        // failure (not guarded: it rejects the step) returns that input to the queue.
+        const switched = switchedHeader(session.requestHeader(), modelSelection)
+        if (switched !== undefined) {
+          await this.compactForModelSwitch(agent, switched, signal)
+        } else {
+          await this.guard('global compaction', async () => { await this.compactIfNeeded(agent, 'pressure', signal) })
+          await this.guard('early re-organization', async () => { await this.maybeReorganize(agent, signal) })
+        }
       }
       const decision = await next()
       if (decision.kind === 'reject' || signal.aborted) return decision
@@ -333,37 +366,6 @@ export class AttentionContext extends CompactionEngine {
         this.maybeStartTidy(agent, this.config.idleTidyTokens)
       })
     })
-
-    // Defense 3: model-switch capacity pre-check when switching to a smaller-window model mid-session.
-    this.ctx.on('agent/request', async ({ agent, signal }, next) => {
-      const config = await next()
-      const previous = agent.session.requestHeader()
-      if (signal.aborted || previous === undefined || config.provider === '' || config.model === ''
-        || (previous.config.provider === config.provider && previous.config.model === config.model)) return config
-      try {
-        const threshold = await this.resolveThresholdForTarget(agent.session, config.provider, config.model, config.maxTokens, signal)
-        if (threshold !== undefined) {
-          const meter = this.ctx.tokenMeter
-          const measurement = meter.measure(agent.session, { ...previous, config })
-          if (measurement.totalTokens >= threshold) {
-            await this.runGlobalCompaction(agent, 'pressure', threshold, signal)
-            const after = meter.measure(agent.session, { ...previous, config })
-            if (after.totalTokens >= threshold) {
-              throw new Error(`context still exceeds target model threshold (${after.totalTokens} >= ${threshold})`)
-            }
-          }
-        }
-      } catch (error: unknown) {
-        signal.throwIfAborted()
-        const message = error instanceof Error ? error.message : String(error)
-        throw new LlmError(
-          `Cannot switch to ${config.provider}/${config.model}: context compaction failed: ${message}. The previous request model is preserved; retry or select a model with a larger context window.`,
-          'MODEL_SWITCH_COMPACTION_FAILED',
-          { cause: error },
-        )
-      }
-      return config
-    }, { prepend: true })
 
     // Defense 2: automatic CONTEXT_WINDOW_EXCEEDED overflow recovery & retry.
     this.ctx.on('agent/status', ({ agent, status }) => {
@@ -403,6 +405,28 @@ export class AttentionContext extends CompactionEngine {
       for (const job of this.tidyJobs.values()) job.abort.abort()
       this.tidyJobs.clear()
     }, 'attention-context: abort background tidy calls')
+  }
+
+  /** Compact below the selected model's threshold, summarizing with the previous route, or reject the step. */
+  private async compactForModelSwitch(agent: Agent, header: EpochHeader, signal: AbortSignal): Promise<void> {
+    const { provider, model, maxTokens } = header.config
+    try {
+      const threshold = await this.resolveThresholdForTarget(agent.session, provider, model, maxTokens, signal)
+      if (threshold === undefined) return
+      const meter = this.ctx.tokenMeter
+      if (meter.measure(agent.session, header).totalTokens < threshold) return
+      await this.runGlobalCompaction(agent, 'pressure', threshold, signal)
+      const after = meter.measure(agent.session, header).totalTokens
+      if (after >= threshold) throw new Error(`context still exceeds target model threshold (${after} >= ${threshold})`)
+    } catch (error: unknown) {
+      signal.throwIfAborted()
+      const message = error instanceof Error ? error.message : String(error)
+      throw new LlmError(
+        `Cannot switch to ${provider}/${model}: context compaction failed: ${message}. The previous request model is preserved; retry or select a model with a larger context window.`,
+        'MODEL_SWITCH_COMPACTION_FAILED',
+        { cause: error },
+      )
+    }
   }
 
   private async guard(what: string, run: () => void | Promise<void>): Promise<void> {
@@ -474,14 +498,14 @@ export class AttentionContext extends CompactionEngine {
     const state = this.state(session)
     // Snapshot stops at the last finished step (exclude the currently executing step calling context_tidy).
     const finished = state.steps.length - 1
-    const fromStep = Math.max(1, state.organizedThroughStep + 1, state.compactedThroughStep + 1)
-    if (finished < fromStep) {
-      return `No newly finished steps to organize yet (organized through step ${state.organizedThroughStep}; current step ${state.steps.length} is in progress).`
+    const ranges = openRanges(state, finished)
+    if (ranges.length === 0) {
+      return `No open finished steps to organize yet (current step ${state.steps.length} is in progress).`
     }
     // The call runs once this step's tool results are in: a request that ends in this step's
     // unanswered tool call is malformed (DeepSeek's serializer rejects it before sending).
     this.tidyRequests.set(session, note === undefined ? {} : { note })
-    return `Background attention-tidy requested over steps ${fromStep}–${finished} (and this one); it starts before your next step and its folds land after it answers.`
+    return `Background attention-tidy requested over open steps ${rangesText(ranges)} (and this one); it starts before your next step and its folds land after it answers.`
   }
 
   /** Start a tidy that `context_tidy` asked for, now that the calling step has finished. */
@@ -536,7 +560,57 @@ export class AttentionContext extends CompactionEngine {
     return `${block.id} (${stepSpan(block)}) folded immediately (saved ~${saved} tokens).`
   }
 
-  /** User-initiated trigger: start a background tidy pass over newly added steps immediately. */
+  /**
+   * Model trigger (`context_compact`): re-organize the history (fold, merge, rewrite older blocks)
+   * before the next step, without waiting for the size threshold.
+   */
+  modelRequestCompaction(agent: Agent, reason?: string): string {
+    const session = agent.session
+    const total = this.ctx.tokenMeter.measure(session).totalTokens
+    if (total < this.config.rotMinTokens) {
+      return `The context is ~${Math.round(total / 1000)}K tokens, below the ${Math.round(this.config.rotMinTokens / 1000)}K minimum for an early re-organization; nothing to do.`
+    }
+    this.compactRequests.set(session, reason ?? 'requested by the model')
+    return 'History re-organization requested: older stretches will be folded, merged and re-summarized before your next step. Recall any block to read its originals.'
+  }
+
+  /**
+   * Early re-organization (points 3 and 4): a global compaction pass below the size threshold when the
+   * model asked for one (`context_compact`) or, with `rotRetidy`, when recent steps show the agent
+   * losing track. Folded blocks are never unfolded; at most one rot-triggered pass per 30 steps.
+   */
+  private async maybeReorganize(agent: Agent, signal: AbortSignal): Promise<void> {
+    const session = agent.session
+    const state = this.state(session)
+    if (state.openCompactions.length > 0 || state.steps.length === 0) return
+    const requested = this.compactRequests.get(session)
+    this.compactRequests.delete(session)
+    let reason = requested
+    if (reason === undefined && this.config.rotRetidy) {
+      const last = this.lastReorganized.get(session) ?? Number.NEGATIVE_INFINITY
+      if (state.steps.length - last < 30) return
+      reason = rotSignal(state)
+    }
+    if (reason === undefined) return
+    const total = this.ctx.tokenMeter.measure(session).totalTokens
+    if (total < this.config.rotMinTokens) return
+    this.lastReorganized.set(session, state.steps.length)
+    this.trace('reorganize.start', { session: session.id, reason, total, step: state.steps.length })
+    const result = await this.runGlobalCompaction(agent, 'pressure', total, signal)
+    appendPluginRecord(session, 'plugin:attention-context/reorganized', { step: state.steps.length, reason, before: total, after: this.ctx.tokenMeter.measure(session).totalTokens, compacted: result !== null })
+  }
+
+  /** User-initiated manual fold of open steps `from`–`to` (`/attention fold N-M`). */
+  userFoldSteps(session: Session, from: number, to: number, customSummary?: string): string {
+    const state = this.state(session)
+    if (!openRanges(state, state.steps.length).some(r => from >= r.from && to <= r.to && from <= to)) {
+      throw new Error(`steps ${from}–${to} are not all open (open steps: ${rangesText(openRanges(state, state.steps.length)) || 'none'})`)
+    }
+    const block = this.formBlock(session, { from, to, title: this.defaultTitle(state, from, to), by: 'user', decision: 'unfolded' })
+    return this.userFoldBlock(session, block.id, customSummary)
+  }
+
+  /** User-initiated trigger: start a background tidy pass over open steps immediately. */
   userTriggerTidy(agent: Agent): string {
     if (!this.config.backgroundTidy) {
       return 'Background tidy is disabled in configuration (`backgroundTidy: false`).'
@@ -546,13 +620,13 @@ export class AttentionContext extends CompactionEngine {
       return 'A background tidy call is already running for this session.'
     }
     const state = this.state(session)
-    const fromStep = Math.max(1, state.organizedThroughStep + 1, state.compactedThroughStep + 1)
-    if (state.steps.length < fromStep) {
-      return `All ${state.steps.length} steps are already organized into blocks.`
+    const ranges = openRanges(state, state.steps.length)
+    if (ranges.length === 0) {
+      return `All ${state.steps.length} steps are already folded or in blocks.`
     }
     const started = this.maybeStartTidy(agent, 1)
     return started
-      ? `Started background tidy over new steps ${fromStep}–${state.steps.length}. Results will apply before the next step.`
+      ? `Started background tidy over open steps ${rangesText(ranges)}. Results will apply before the next step.`
       : 'Tidy did not start (no active LLM route, compaction in progress, or zero surface growth since the last tidy).'
   }
 
@@ -595,7 +669,8 @@ export class AttentionContext extends CompactionEngine {
     // Clamp headroom to at most 25% of available capacity so small test windows stay viable.
     const headroom = Math.min(this.config.compactHeadroomTokens, Math.floor(available * 0.25))
     const physicalCap = Math.max(1000, available - headroom)
-    return Math.max(1000, Math.min(ratioCap, physicalCap))
+    const absoluteCap = this.config.compactCapTokens > 0 ? this.config.compactCapTokens : Number.POSITIVE_INFINITY
+    return Math.max(1000, Math.min(ratioCap, physicalCap, absoluteCap))
   }
 
   private async resolveThresholdForTarget(
@@ -723,22 +798,22 @@ export class AttentionContext extends CompactionEngine {
     if (pending === null) return []
     if (this.tidyJobs.get(session)?.settled === true) this.tidyJobs.delete(session)
 
-    const { tidySeq, fromStep, snapshotStep, proposals } = pending
+    const { tidySeq, snapshotStep, proposals } = pending
     const meter = this.ctx.tokenMeter
     const state0 = this.state(session)
     const boundTo = Math.min(snapshotStep, state0.steps.length)
-    const boundFrom = Math.max(1, fromStep, state0.organizedThroughStep + 1, state0.compactedThroughStep + 1)
-    if (boundTo < boundFrom) {
+    const ranges = openRanges(state0, boundTo)
+    if (ranges.length === 0) {
       appendPluginRecord(session, 'plugin:attention-context/tidy-harvested', { tidySeq, throughStep: state0.organizedThroughStep })
       return []
     }
 
-    // Clamp & sort proposals strictly within `[boundFrom, boundTo]` without overlap.
+    // Folds only, each inside one open range, without overlap. Anything not folded stays open.
     const sorted = proposals
-      .filter(p => p.from >= boundFrom && p.to <= boundTo && p.from <= p.to)
+      .filter(p => p.decision === 'fold' && p.summary !== undefined && ranges.some(r => p.from >= r.from && p.to <= r.to))
       .sort((a, b) => a.from - b.from || a.to - b.to)
     const chosen: TidyProposal[] = []
-    let prevEnd = boundFrom - 1
+    let prevEnd = 0
     for (const p of sorted) {
       if (p.from <= prevEnd) continue
       chosen.push(p)
@@ -746,22 +821,18 @@ export class AttentionContext extends CompactionEngine {
     }
 
     const landedIds: string[] = []
-    const coveredSpans: { from: number; to: number; title?: string }[] = []
 
     for (const proposal of chosen) {
+      if (proposal.summary === undefined) continue
       const state = this.state(session)
-      if (proposal.decision !== 'fold' || proposal.summary === undefined) {
-        coveredSpans.push({ from: proposal.from, to: proposal.to, title: proposal.title })
-        continue
-      }
-      // Routine tidy respects open background jobs and post-snapshot increment objections.
+      // Steps that ran after the tidy's snapshot can show the work is not finished: then the stretch
+      // stays open and the next tidy, which sees those steps, decides again. Nothing is frozen.
       const hasOpenJob = Object.values(state.openJobs).some(step => step >= proposal.from && step <= proposal.to)
       const objection = hasOpenJob
         ? 'a background job started in this range is still running'
         : incrementObjection(state, proposal, snapshotStep)
       if (objection !== undefined) {
-        this.trace('tidy.keep-unfolded', { session: session.id, from: proposal.from, to: proposal.to, reason: objection })
-        coveredSpans.push({ from: proposal.from, to: proposal.to, title: proposal.title })
+        this.trace('tidy.keep-open', { session: session.id, from: proposal.from, to: proposal.to, reason: objection })
         continue
       }
       try {
@@ -786,7 +857,6 @@ export class AttentionContext extends CompactionEngine {
         }).reduce((sum, message) => sum + meter.estimateMessage(message), 0)
         if (placeholderTokens >= plan.shadowedTokens) {
           this.trace('tidy.skip-no-shrink', { session: session.id, from: proposal.from, to: proposal.to, shadowed: plan.shadowedTokens, placeholder: placeholderTokens })
-          coveredSpans.push({ from: proposal.from, to: proposal.to, title: proposal.title })
           continue
         }
         const block = this.formBlock(session, {
@@ -798,7 +868,7 @@ export class AttentionContext extends CompactionEngine {
           summary: proposal.summary,
           keep: proposal.keep,
           open: proposal.open,
-          evidence: `attention tidy over new steps ${boundFrom}–${boundTo}`,
+          evidence: `attention tidy over open steps ${rangesText(ranges)}`,
         })
         const formed = this.state(session)
         landFold({
@@ -825,20 +895,14 @@ export class AttentionContext extends CompactionEngine {
         })
       } catch (error: unknown) {
         this.trace('tidy.drop', { session: session.id, from: proposal.from, to: proposal.to, reason: error instanceof Error ? error.message : String(error) })
-        coveredSpans.push({ from: proposal.from, to: proposal.to, title: proposal.title })
       }
     }
 
-    // Materialize the unfolded stretches up to the last fold that landed, so 1..decided is seamlessly
-    // partitioned. The stretch after it — work that was still in progress, or that the tidier chose to
-    // keep for now — stays undecided: the next tidy sees it again and can fold it once it is finished
-    // (a materialized unfolded block would never be revisited before global compaction).
     const decided = this.state(session).order.map(id => this.state(session).blocks[id]!)
       .filter(b => landedIds.includes(b.id))
-      .reduce((max, b) => Math.max(max, b.to), boundFrom - 1)
-    this.materializeUnfoldedGaps(session, boundFrom, decided, coveredSpans, 'tidy', result)
+      .reduce((max, b) => Math.max(max, b.to), this.state(session).organizedThroughStep)
     appendPluginRecord(session, 'plugin:attention-context/tidy-harvested', { tidySeq, throughStep: decided })
-    this.trace('tidy.harvest', { session: session.id, tidySeq, from: boundFrom, to: boundTo, decided, landed: landedIds.length })
+    this.trace('tidy.harvest', { session: session.id, tidySeq, open: rangesText(ranges), landed: landedIds.length })
     return landedIds
   }
 
@@ -1026,6 +1090,9 @@ export class AttentionContext extends CompactionEngine {
     if (startIdx === -1) throw new Error(`compactRegion: start seq ${start} not found in surface`)
     if (endIdx === -1) throw new Error(`compactRegion: end seq ${end} not found in surface`)
     if (startIdx > endIdx) throw new Error(`compactRegion: start seq ${start} is after end seq ${end}`)
+    if (startIdx === 0 && session.eventAt(nodes[0]!)?.type === 'system/message') {
+      throw new Error('compactRegion: the selected range includes the protected initial system message')
+    }
     if (!toolPairingBalancedBefore(session, nodes[startIdx]!)) {
       throw new Error(`compactRegion: start seq ${start} is not a balanced boundary`)
     }
@@ -1486,8 +1553,9 @@ export class AttentionContext extends CompactionEngine {
     const state = this.state(session)
     if (llm === undefined || route === undefined || state.openCompactions.length > 0) return false
     const snapshotStep = Math.min(maxStep ?? state.steps.length, state.steps.length)
-    const fromStep = Math.max(1, state.organizedThroughStep + 1, state.compactedThroughStep + 1)
-    if (snapshotStep < fromStep) return false
+    const ranges = openRanges(state, snapshotStep)
+    if (ranges.length === 0) return false
+    const fromStep = ranges[0]!.from
 
     let fromSeq = state.tidySeq
     let due = threshold
@@ -1510,7 +1578,7 @@ export class AttentionContext extends CompactionEngine {
     this.trace('tidy.start', { session: session.id, from: job.fromStep, to: job.snapshotStep, grown, threshold: due, tidySeq })
 
     const prefixTokens = this.ctx.tokenMeter.measure(session).totalTokens
-    const baseInstruction = tidyInstruction(state, job.fromStep, job.snapshotStep, this.stepSizes(session, state, job.fromStep, job.snapshotStep))
+    const baseInstruction = tidyInstruction(state, ranges, this.stepSizes(session, state, job.fromStep, job.snapshotStep))
     const instructionText = hintNote === undefined ? baseInstruction : `${baseInstruction}\nAgent note: ${hintNote}`
     const instructionMsg: RequestMessage = { role: 'user', content: [{ type: 'text', text: instructionText }] }
     const messages: RequestMessage[] = [...session.deriveMessages(), instructionMsg]
@@ -1531,7 +1599,7 @@ export class AttentionContext extends CompactionEngine {
       try {
         for await (const chunk of llm.stream(options)) assembler.push(chunk)
         const text = assembler.blocks().map(block => (block.type === 'text' ? block.text : '')).join('')
-        result = { proposals: parseTidyAnswer(text, true) }
+        result = { proposals: await this.resolveQuotes(session, parseTidyAnswer(text, true), job.abort.signal) }
       } catch (error: unknown) {
         result = { error: error instanceof Error ? error.message : String(error) }
       }
@@ -1562,6 +1630,62 @@ export class AttentionContext extends CompactionEngine {
       }
     })()
     return true
+  }
+
+  /**
+   * Resolve the quote locators of fold proposals against the originals of their steps and append the
+   * excerpts to `keep`. A locator outside its fold or matching zero or several places is dropped.
+   */
+  private async resolveQuotes(session: Session, proposals: TidyProposal[], signal: AbortSignal): Promise<TidyProposal[]> {
+    if (!proposals.some(p => p.quotes !== undefined)) return proposals
+    const state = this.state(session)
+    const map = this.surfaceMap(state)
+    const cache = new Map<number, string[]>()
+    const resultsOf = async (step: number): Promise<string[]> => {
+      const hit = cache.get(step)
+      if (hit !== undefined) return hit
+      let texts: string[] = []
+      try {
+        const events = await readOriginals(this.ctx, this.historyReader, session, nodesIn(session, map, step, step), signal)
+        texts = (events ?? []).filter(event => event.type === 'tool/result').map((event) => {
+          const message = session.deriveEventMessage(event)
+          return (message?.content ?? [])
+            .map(block => (block.type === 'text' ? block.text : ''))
+            .filter(text => text.length > 0 && !/^\[step \d+\]$/u.test(text.trim()))
+            .join('\n')
+        })
+      } catch {
+        texts = []
+      }
+      cache.set(step, texts)
+      return texts
+    }
+    let resolved = 0
+    let dropped = 0
+    const out: TidyProposal[] = []
+    for (const p of proposals) {
+      // Locators never reach the tidy-result record (its schema has no such field): only their text does.
+      const { quotes, ...rest } = p
+      if (quotes === undefined || quotes.length === 0 || p.decision !== 'fold') {
+        out.push(rest)
+        continue
+      }
+      const excerpts: { label: string; text: string }[] = []
+      for (const q of quotes) {
+        const text = q.step >= p.from && q.step <= p.to ? resolveQuote(await resultsOf(q.step), q) : undefined
+        if (text === undefined) {
+          dropped += 1
+          continue
+        }
+        resolved += 1
+        const call = state.steps[q.step - 1]?.calls[(q.call ?? 1) - 1]
+        excerpts.push({ label: `step ${q.step}${call === undefined ? '' : ` · ${call.name} ${call.brief}`.slice(0, 120)}${q.lines === undefined ? '' : ` · lines ${q.lines}`}`, text })
+      }
+      const keep = withExcerpts(p.keep, excerpts)
+      out.push(keep === undefined ? rest : { ...rest, keep })
+    }
+    this.trace('tidy.quotes', { session: session.id, resolved, dropped })
+    return out
   }
 
   /** Wait for a running tidy call to settle; for tests and orderly shutdown. */

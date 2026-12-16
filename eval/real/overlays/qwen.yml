@@ -1,0 +1,28 @@
+# Qwen (Alibaba Cloud Model Studio, OpenAI-compatible) as a pi-ai route for eval runs.
+# sdk-session.mjs adds this overlay when PROVIDER=qwen and points QWEN_PROXY_URL at its wire proxy;
+# QWEN_API_KEY comes from eval/results/runs/.secrets/qwen.env (gitignored, never committed).
+- id: llm-pi-ai
+  config:
+    providers:
+      qwen:
+        apiKeyEnv: QWEN_API_KEY
+        api: openai-completions
+        baseURL: !!js process.env.QWEN_PROXY_URL
+        reasoning: high
+        # Uncapped thinking used the whole 32K output on the first turn (planning every file in its head)
+        # and DSH ends a turn at max-tokens, so thinking gets a budget and the answer the rest.
+        thinkingBudgets: { minimal: 1024, low: 4096, medium: 8192, high: 16384 }
+        compat:
+          supportsDeveloperRole: false
+          maxTokensField: max_tokens
+          thinkingFormat: qwen
+          thinkingTokenBudgetField: thinking_budget
+          # DashScope rejects reasoning_effort together with thinking_budget (400 invalid_parameter_error).
+          supportsReasoningEffort: false
+        models:
+          - id: qwen4-35b-a3b
+            contextWindow: 983616
+            maxTokens: 65536
+            reasoningEfforts:
+              off:
+              high: high

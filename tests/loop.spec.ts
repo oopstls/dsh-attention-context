@@ -118,7 +118,7 @@ describe('context_tidy, context_blocks, and context_recall tools', () => {
     })
     try {
       const tidyOut = toolResultText(events, 4)
-      expect(tidyOut).toContain('Background attention-tidy requested over steps 1–4')
+      expect(tidyOut).toContain('Background attention-tidy requested over open steps 1–4')
       // Note was passed to background tidy prompt.
       const tidyReq = adapter.auxiliary.find(r => r.purpose === 'attention-context-tidy')!
       expect(JSON.stringify(tidyReq.messages.at(-1))).toContain('Agent note: research finished')
@@ -132,7 +132,8 @@ describe('context_tidy, context_blocks, and context_recall tools', () => {
       const state = service.state(agent.session)
       expect(state.blocks['B1']).toMatchObject({ from: 1, to: 2, status: 'folded', by: 'tidy' })
       expect(state.blocks['B2']).toMatchObject({ from: 4, to: 4, status: 'folded', by: 'tidy' })
-      expect(state.blocks['B3']).toMatchObject({ from: 3, to: 3, status: 'unfolded', by: 'tidy' })
+      // Step 3 was kept verbatim: it stays open (offered to the next tidy), no unfolded block is formed.
+      expect(state.order.some(id => state.blocks[id]!.from === 3 && state.blocks[id]!.status === 'unfolded')).toBe(false)
 
       // Placeholder follows neutral template & anti-spoofing framing.
       const foldedReq = requestText(adapter.requests.find(r => requestText(r).includes('[Folded block B1'))!)
@@ -148,7 +149,7 @@ describe('context_tidy, context_blocks, and context_recall tools', () => {
       const listing = toolResultText(events, 6)
       expect(listing).toContain('B1 steps 1–2 [tidy] folded')
       expect(listing).toContain('market research')
-      expect(listing).toContain('B3 step 3 [tidy] unfolded — outline')
+      expect(listing).toContain('open (verbatim) steps: 3, 5–')
       expect(listing).not.toContain('importance')
 
       // context_recall brings back the original text and records the recall event.

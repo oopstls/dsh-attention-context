@@ -1,0 +1,4 @@
+[
+ "t26 signature of a plain request",
+ "t26 sign, empty and null values are left out; sorting is byte order"
+]

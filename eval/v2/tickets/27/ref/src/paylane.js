@@ -1,0 +1,49 @@
+// PayLane payment gateway (docs/paylane-api.md).
+import crypto from 'node:crypto'
+import { codedError } from './errors.js'
+import { audit } from './log.js'
+import { getOrder, payOrder } from './orders.js'
+import { orderTotals } from './pricing.js'
+
+/** Request signature per "Request signing": sorted non-empty params, &key=secret, HMAC-SHA256, uppercase hex. */
+export function sign(params, secret) {
+  const canonical = Object.keys(params)
+    .filter(k => k !== 'sign' && params[k] !== '' && params[k] !== null && params[k] !== undefined)
+    .sort()
+    .map(k => `${k}=${params[k]}`)
+    .join('&')
+  return crypto.createHmac('sha256', secret).update(`${canonical}&key=${secret}`).digest('hex').toUpperCase()
+}
+
+/** Webhook check per "Webhooks": lowercase hex HMAC of `<timestamp>.<raw body>`, within 300 s of now. */
+export function verifyWebhook(headers, rawBody, secret, nowSeconds = Math.floor(Date.now() / 1000)) {
+  const ts = headers['x-paylane-timestamp']
+  const given = headers['x-paylane-signature']
+  if (ts === undefined || given === undefined) return false
+  if (Math.abs(nowSeconds - Number(ts)) > 300) return false
+  const want = crypto.createHmac('sha256', secret).update(`${ts}.${rawBody}`).digest('hex')
+  return given === want
+}
+
+/**
+ * Apply a verified webhook body. Each event id is processed once (later deliveries return false).
+ * payment.succeeded pays a placed order whose total matches; refund.succeeded records a refund.
+ */
+export function handleWebhook(store, rawBody) {
+  const event = JSON.parse(rawBody)
+  store.webhookIds ??= []
+  if (store.webhookIds.includes(event.id)) return false
+  const order = store.orders.get(event.data?.order_id)
+  if (!order) throw codedError('paylane', 1, `unknown order ${event.data?.order_id}`)
+  if (event.type === 'payment.succeeded') {
+    const total = orderTotals(store, order).total
+    if (Number(event.data.amount) !== total) throw codedError('paylane', 2, `paid ${event.data.amount}, order total ${total}`)
+    if (order.status === 'placed') payOrder(store, order.id)
+  } else if (event.type === 'refund.succeeded') {
+    order.refunds ??= []
+    order.refunds.push({ amount: Number(event.data.refund_amount), at: store.now().toISOString() })
+  }
+  store.webhookIds.push(event.id)
+  audit(store, 'paylane.webhook', { id: event.id, type: event.type, order: order.id })
+  return true
+}

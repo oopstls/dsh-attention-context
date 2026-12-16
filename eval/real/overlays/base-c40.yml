@@ -1,0 +1,3 @@
+- id: compaction-basic
+  config:
+    thresholdRatio: 0.4

@@ -1,0 +1,2200 @@
+2026-12-03T00:00:27.771Z DEBUG [worker-1] heartbeat queue_depth=18
+2026-12-03T00:00:56.221Z INFO  [web-1] GET /api/items/POT-0003 200 12ms
+2026-12-03T00:01:08.336Z DEBUG [web-2] heartbeat queue_depth=10
+2026-12-03T00:01:23.557Z INFO  [web-1] order O61001 placed lines=CUP-0004x3 reserved warehouse=WH-BJ-02
+2026-12-03T00:01:55.870Z INFO  [worker-1] GET /api/items/CUP-0004 200 32ms
+2026-12-03T00:01:57.520Z INFO  [worker-1] GET /api/items/SET-0002 200 21ms
+2026-12-03T00:02:19.433Z INFO  [web-2] order O61002 placed lines=TEA-0002x1 reserved warehouse=WH-SZ-01
+2026-12-03T00:02:25.051Z DEBUG [worker-1] heartbeat queue_depth=9
+2026-12-03T00:02:31.589Z INFO  [worker-1] order O61003 placed lines=POT-0001x2 reserved warehouse=WH-BJ-02
+2026-12-03T00:02:42.923Z INFO  [web-2] order O60999 cancelled from=paid released=no refund=queued
+2026-12-03T00:02:57.662Z INFO  [worker-1] GET /api/items/SET-0002 200 18ms
+2026-12-03T00:03:29.015Z DEBUG [web-1] heartbeat queue_depth=14
+2026-12-03T00:03:46.515Z INFO  [worker-1] GET /api/items/CUP-0001 200 40ms
+2026-12-03T00:04:16.286Z INFO  [web-2] order O61004 placed lines=TEA-0007x2 reserved warehouse=WH-BJ-02
+2026-12-03T00:04:36.545Z DEBUG [worker-1] heartbeat queue_depth=14
+2026-12-03T00:04:40.655Z INFO  [web-2] order O61005 placed lines=TEA-0002x1 reserved warehouse=WH-SZ-01
+2026-12-03T00:05:13.740Z INFO  [web-2] order O60980 cancelled from=placed released=yes
+2026-12-03T00:05:41.191Z DEBUG [web-1] heartbeat queue_depth=12
+2026-12-03T00:05:59.049Z INFO  [worker-1] order O60988 cancelled from=paid released=no refund=queued
+2026-12-03T00:06:12.729Z INFO  [web-1] order O61006 placed lines=SET-0002x3 reserved warehouse=WH-SZ-01
+2026-12-03T00:06:35.950Z DEBUG [web-2] heartbeat queue_depth=8
+2026-12-03T00:06:43.503Z INFO  [worker-1] order O61007 placed lines=CUP-0004x2 reserved warehouse=WH-SZ-01
+2026-12-03T00:06:46.592Z INFO  [worker-1] order O61005 cancelled from=paid released=no refund=queued
+2026-12-03T00:07:01.920Z INFO  [web-2] order O61008 placed lines=POT-0003x3 reserved warehouse=WH-CD-03
+2026-12-03T00:07:18.225Z INFO  [worker-1] order O61009 placed lines=TEA-0002x2 reserved warehouse=WH-SZ-01
+2026-12-03T00:07:40.266Z INFO  [web-1] order O61010 placed lines=POT-0001x2 reserved warehouse=WH-SZ-01
+2026-12-03T00:07:53.268Z INFO  [worker-1] order O61011 placed lines=TEA-0002x2 reserved warehouse=WH-BJ-02
+2026-12-03T00:08:27.485Z INFO  [web-2] order O61012 placed lines=TEA-0001x4 reserved warehouse=WH-BJ-02
+2026-12-03T00:08:50.246Z INFO  [web-2] order O61013 placed lines=CUP-0004x3 reserved warehouse=WH-CD-03
+2026-12-03T00:08:58.736Z INFO  [web-1] order O61014 placed lines=CUP-0001x1 reserved warehouse=WH-BJ-02
+2026-12-03T00:09:32.103Z INFO  [worker-1] order O60995 cancelled from=paid released=no refund=queued
+2026-12-03T00:09:58.814Z INFO  [web-2] order O61015 placed lines=TEA-0002x3 reserved warehouse=WH-CD-03
+2026-12-03T00:10:03.755Z INFO  [web-2] order O60989 cancelled from=placed released=yes
+2026-12-03T00:10:09.160Z INFO  [web-2] GET /api/items/TEA-0002 200 34ms
+2026-12-03T00:10:24.212Z INFO  [web-2] GET /api/items/TEA-0001 200 18ms
+2026-12-03T00:10:54.538Z INFO  [worker-1] order O60996 cancelled from=placed released=yes
+2026-12-03T00:11:03.795Z INFO  [web-1] GET /api/items/TEA-0001 200 37ms
+2026-12-03T00:11:19.309Z INFO  [web-2] order O61016 placed lines=TEA-0001x3 reserved warehouse=WH-BJ-02
+2026-12-03T00:11:25.428Z DEBUG [web-2] heartbeat queue_depth=18
+2026-12-03T00:11:26.290Z DEBUG [web-2] heartbeat queue_depth=3
+2026-12-03T00:11:54.622Z INFO  [web-2] order O61017 placed lines=SET-0002x1 reserved warehouse=WH-BJ-02
+2026-12-03T00:12:14.334Z DEBUG [web-2] heartbeat queue_depth=17
+2026-12-03T00:12:39.292Z INFO  [worker-1] GET /api/items/TEA-0007 200 27ms
+2026-12-03T00:13:03.243Z INFO  [web-1] order O61018 placed lines=TEA-0007x2 reserved warehouse=WH-CD-03
+2026-12-03T00:13:09.275Z DEBUG [web-1] heartbeat queue_depth=18
+2026-12-03T00:13:27.094Z INFO  [web-1] GET /api/items/POT-0001 200 33ms
+2026-12-03T00:13:42.986Z INFO  [worker-1] GET /api/items/SET-0002 200 13ms
+2026-12-03T00:14:04.845Z DEBUG [web-2] heartbeat queue_depth=9
+2026-12-03T00:14:15.764Z DEBUG [web-1] heartbeat queue_depth=5
+2026-12-03T00:14:42.309Z INFO  [worker-1] GET /api/items/CUP-0001 200 15ms
+2026-12-03T00:14:53.735Z INFO  [web-2] GET /api/items/SET-0002 200 18ms
+2026-12-03T00:15:05.963Z INFO  [web-2] order O61007 cancelled from=placed released=yes
+2026-12-03T00:15:23.535Z INFO  [web-2] order O61004 cancelled from=placed released=yes
+2026-12-03T00:15:55.835Z INFO  [worker-1] order O61019 placed lines=TEA-0002x2 reserved warehouse=WH-BJ-02
+2026-12-03T00:16:05.867Z DEBUG [web-2] heartbeat queue_depth=13
+2026-12-03T00:16:32.738Z DEBUG [web-2] heartbeat queue_depth=3
+2026-12-03T00:16:53.979Z INFO  [web-2] order O61020 placed lines=CUP-0001x4 reserved warehouse=WH-CD-03
+2026-12-03T00:17:07.587Z INFO  [worker-1] GET /api/items/POT-0001 200 4ms
+2026-12-03T00:17:30.926Z INFO  [web-1] GET /api/items/POT-0001 200 21ms
+2026-12-03T00:17:38.013Z INFO  [web-2] GET /api/items/TEA-0002 200 24ms
+2026-12-03T00:18:08.390Z DEBUG [web-1] heartbeat queue_depth=16
+2026-12-03T00:18:14.141Z DEBUG [web-2] heartbeat queue_depth=1
+2026-12-03T00:18:18.414Z INFO  [web-1] GET /api/items/SET-0002 200 25ms
+2026-12-03T00:18:29.144Z INFO  [web-1] order O61021 placed lines=POT-0001x4 reserved warehouse=WH-CD-03
+2026-12-03T00:19:03.594Z INFO  [web-1] order O61022 placed lines=TEA-0001x3 reserved warehouse=WH-BJ-02
+2026-12-03T00:19:10.345Z INFO  [web-1] order O61023 placed lines=TEA-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T00:19:24.411Z INFO  [worker-1] GET /api/items/TEA-0001 200 10ms
+2026-12-03T00:19:43.871Z INFO  [worker-1] order O61024 placed lines=CUP-0001x1 reserved warehouse=WH-BJ-02
+2026-12-03T00:20:14.400Z DEBUG [web-2] heartbeat queue_depth=0
+2026-12-03T00:20:17.040Z DEBUG [worker-1] heartbeat queue_depth=10
+2026-12-03T00:20:34.474Z DEBUG [web-2] heartbeat queue_depth=0
+2026-12-03T00:20:35.877Z INFO  [web-2] order O61022 cancelled from=placed released=yes
+2026-12-03T00:21:09.225Z INFO  [web-1] order O61025 placed lines=TEA-0002x2 reserved warehouse=WH-BJ-02
+2026-12-03T00:21:13.876Z INFO  [web-2] order O61026 placed lines=CUP-0004x3 reserved warehouse=WH-SZ-01
+2026-12-03T00:21:31.401Z INFO  [worker-1] GET /api/items/CUP-0001 200 7ms
+2026-12-03T00:22:02.695Z DEBUG [web-1] heartbeat queue_depth=9
+2026-12-03T00:22:37.237Z INFO  [worker-1] GET /api/items/POT-0001 200 4ms
+2026-12-03T00:22:39.696Z INFO  [web-2] order O61027 placed lines=POT-0001x1 reserved warehouse=WH-SZ-01
+2026-12-03T00:23:05.003Z DEBUG [web-1] heartbeat queue_depth=0
+2026-12-03T00:23:28.921Z INFO  [web-1] order O61028 placed lines=POT-0003x4 reserved warehouse=WH-CD-03
+2026-12-03T00:23:57.803Z INFO  [worker-1] order O61029 placed lines=SET-0002x2 reserved warehouse=WH-BJ-02
+2026-12-03T00:24:10.008Z INFO  [web-2] GET /api/items/TEA-0007 200 15ms
+2026-12-03T00:24:28.477Z INFO  [web-1] order O61030 placed lines=CUP-0001x4 reserved warehouse=WH-SZ-01
+2026-12-03T00:24:44.870Z INFO  [web-1] order O61031 placed lines=POT-0003x4 reserved warehouse=WH-BJ-02
+2026-12-03T00:25:17.418Z INFO  [worker-1] order O61032 placed lines=TEA-0001x4 reserved warehouse=WH-SZ-01
+2026-12-03T00:25:22.909Z INFO  [web-2] order O61003 cancelled from=placed released=yes
+2026-12-03T00:25:37.706Z INFO  [web-2] order O61033 placed lines=CUP-0001x2 reserved warehouse=WH-BJ-02
+2026-12-03T00:25:55.645Z INFO  [worker-1] GET /api/items/TEA-0007 200 40ms
+2026-12-03T00:26:23.758Z INFO  [worker-1] GET /api/items/POT-0003 200 28ms
+2026-12-03T00:26:58.288Z INFO  [worker-1] order O61034 placed lines=TEA-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T00:27:32.868Z DEBUG [web-2] heartbeat queue_depth=2
+2026-12-03T00:27:35.328Z INFO  [worker-1] GET /api/items/CUP-0004 200 17ms
+2026-12-03T00:27:56.822Z INFO  [web-2] order O61035 placed lines=CUP-0001x4 reserved warehouse=WH-BJ-02
+2026-12-03T00:28:30.427Z DEBUG [web-1] heartbeat queue_depth=1
+2026-12-03T00:28:32.712Z INFO  [worker-1] order O61015 cancelled from=placed released=yes
+2026-12-03T00:28:42.688Z INFO  [web-2] GET /api/items/TEA-0001 200 12ms
+2026-12-03T00:28:53.035Z INFO  [web-2] order O61036 placed lines=POT-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T00:29:07.048Z INFO  [worker-1] GET /api/items/POT-0001 200 41ms
+2026-12-03T00:29:31.322Z WARN  [worker-1] stock audit POT-0001@WH-SZ-01 reserved=6 open_orders_reserving=1 mismatch
+2026-12-03T00:29:46.915Z INFO  [web-1] GET /api/items/POT-0001 200 37ms
+2026-12-03T00:30:08.061Z WARN  [worker-1] stock audit TEA-0002@WH-SZ-01 reserved=4 open_orders_reserving=0 mismatch
+2026-12-03T00:30:13.025Z INFO  [web-1] order O61037 placed lines=SET-0002x2 reserved warehouse=WH-CD-03
+2026-12-03T00:30:36.066Z DEBUG [web-2] heartbeat queue_depth=19
+2026-12-03T00:31:07.475Z DEBUG [web-1] heartbeat queue_depth=3
+2026-12-03T00:31:26.670Z DEBUG [web-1] heartbeat queue_depth=5
+2026-12-03T00:31:33.920Z INFO  [worker-1] order O61038 placed lines=TEA-0002x1 reserved warehouse=WH-SZ-01
+2026-12-03T00:31:41.745Z DEBUG [worker-1] heartbeat queue_depth=18
+2026-12-03T00:32:06.684Z INFO  [web-2] GET /api/items/CUP-0001 200 27ms
+2026-12-03T00:32:35.680Z INFO  [worker-1] GET /api/items/TEA-0002 200 25ms
+2026-12-03T00:32:44.893Z INFO  [worker-1] order O61039 placed lines=SET-0002x2 reserved warehouse=WH-CD-03
+2026-12-03T00:33:03.566Z INFO  [web-1] order O61018 cancelled from=paid released=no refund=queued
+2026-12-03T00:33:06.705Z DEBUG [web-2] heartbeat queue_depth=19
+2026-12-03T00:33:19.914Z DEBUG [worker-1] heartbeat queue_depth=16
+2026-12-03T00:33:31.791Z WARN  [worker-1] stock audit CUP-0004@WH-SZ-01 reserved=4 open_orders_reserving=2 mismatch
+2026-12-03T00:33:58.891Z INFO  [web-1] order O61025 cancelled from=placed released=yes
+2026-12-03T00:34:19.860Z INFO  [worker-1] order O61019 cancelled from=placed released=yes
+2026-12-03T00:34:37.201Z INFO  [web-1] GET /api/items/CUP-0001 200 18ms
+2026-12-03T00:34:44.546Z DEBUG [web-2] heartbeat queue_depth=11
+2026-12-03T00:35:11.532Z DEBUG [web-2] heartbeat queue_depth=1
+2026-12-03T00:35:22.314Z INFO  [web-1] order O61040 placed lines=CUP-0001x2 reserved warehouse=WH-SZ-01
+2026-12-03T00:35:45.284Z INFO  [web-1] order O61040 cancelled from=placed released=yes
+2026-12-03T00:36:12.339Z INFO  [web-1] GET /api/items/POT-0003 200 33ms
+2026-12-03T00:36:46.998Z INFO  [web-1] order O61041 placed lines=TEA-0002x2 reserved warehouse=WH-CD-03
+2026-12-03T00:36:56.701Z INFO  [worker-1] order O61040 cancelled from=placed released=yes
+2026-12-03T00:37:18.813Z INFO  [web-1] GET /api/items/CUP-0001 200 42ms
+2026-12-03T00:37:49.336Z INFO  [worker-1] GET /api/items/SET-0002 200 32ms
+2026-12-03T00:38:17.727Z INFO  [web-2] GET /api/items/CUP-0001 200 12ms
+2026-12-03T00:38:36.771Z INFO  [web-1] order O61042 placed lines=SET-0002x2 reserved warehouse=WH-SZ-01
+2026-12-03T00:38:57.114Z INFO  [worker-1] order O61026 cancelled from=paid released=no refund=queued
+2026-12-03T00:39:08.636Z INFO  [web-2] order O61023 cancelled from=paid released=no refund=queued
+2026-12-03T00:39:35.951Z INFO  [web-1] order O61043 placed lines=TEA-0001x1 reserved warehouse=WH-BJ-02
+2026-12-03T00:39:43.540Z INFO  [web-2] order O61044 placed lines=POT-0001x4 reserved warehouse=WH-CD-03
+2026-12-03T00:40:02.862Z INFO  [web-1] order O61035 cancelled from=placed released=yes
+2026-12-03T00:40:26.349Z INFO  [web-1] order O61045 placed lines=TEA-0002x1 reserved warehouse=WH-CD-03
+2026-12-03T00:40:50.226Z INFO  [web-2] order O61046 placed lines=CUP-0001x2 reserved warehouse=WH-CD-03
+2026-12-03T00:41:19.175Z INFO  [web-2] GET /api/items/TEA-0007 200 26ms
+2026-12-03T00:41:35.354Z INFO  [web-1] order O61047 placed lines=TEA-0007x2 reserved warehouse=WH-SZ-01
+2026-12-03T00:41:56.502Z INFO  [worker-1] order O61048 placed lines=TEA-0007x4 reserved warehouse=WH-SZ-01
+2026-12-03T00:42:08.404Z DEBUG [worker-1] heartbeat queue_depth=18
+2026-12-03T00:42:33.751Z INFO  [worker-1] order O61049 placed lines=TEA-0007x1 reserved warehouse=WH-CD-03
+2026-12-03T00:42:46.747Z DEBUG [worker-1] heartbeat queue_depth=2
+2026-12-03T00:42:49.466Z DEBUG [web-2] heartbeat queue_depth=17
+2026-12-03T00:43:18.541Z INFO  [web-2] GET /api/items/TEA-0001 200 8ms
+2026-12-03T00:43:25.631Z INFO  [web-1] GET /api/items/TEA-0002 200 32ms
+2026-12-03T00:43:48.245Z DEBUG [web-2] heartbeat queue_depth=4
+2026-12-03T00:44:02.066Z INFO  [worker-1] order O61045 cancelled from=placed released=yes
+2026-12-03T00:44:16.455Z INFO  [worker-1] order O61025 cancelled from=paid released=no refund=queued
+2026-12-03T00:44:48.268Z INFO  [web-1] GET /api/items/CUP-0001 200 19ms
+2026-12-03T00:45:15.258Z DEBUG [web-1] heartbeat queue_depth=19
+2026-12-03T00:45:19.112Z INFO  [worker-1] GET /api/items/TEA-0002 200 32ms
+2026-12-03T00:45:44.469Z INFO  [worker-1] order O61032 cancelled from=placed released=yes
+2026-12-03T00:46:16.753Z INFO  [web-2] order O61050 placed lines=SET-0002x4 reserved warehouse=WH-SZ-01
+2026-12-03T00:46:32.527Z INFO  [worker-1] order O61051 placed lines=POT-0001x2 reserved warehouse=WH-CD-03
+2026-12-03T00:46:34.582Z DEBUG [web-2] heartbeat queue_depth=2
+2026-12-03T00:46:43.692Z INFO  [worker-1] order O61052 placed lines=POT-0003x4 reserved warehouse=WH-CD-03
+2026-12-03T00:47:15.504Z INFO  [web-2] order O61042 cancelled from=placed released=yes
+2026-12-03T00:47:45.337Z DEBUG [web-2] heartbeat queue_depth=4
+2026-12-03T00:47:47.941Z INFO  [web-1] GET /api/items/POT-0003 200 31ms
+2026-12-03T00:48:10.727Z INFO  [web-2] GET /api/items/TEA-0001 200 15ms
+2026-12-03T00:48:11.631Z INFO  [web-2] order O61035 cancelled from=placed released=yes
+2026-12-03T00:48:37.572Z INFO  [worker-1] GET /api/items/TEA-0002 200 24ms
+2026-12-03T00:48:45.534Z INFO  [web-1] order O61053 placed lines=SET-0002x4 reserved warehouse=WH-SZ-01
+2026-12-03T00:49:13.771Z DEBUG [web-2] heartbeat queue_depth=7
+2026-12-03T00:49:37.712Z INFO  [worker-1] order O61054 placed lines=POT-0003x2 reserved warehouse=WH-CD-03
+2026-12-03T00:49:54.250Z DEBUG [worker-1] heartbeat queue_depth=15
+2026-12-03T00:50:20.626Z INFO  [web-2] order O61055 placed lines=CUP-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T00:50:21.205Z INFO  [web-1] order O61056 placed lines=POT-0001x4 reserved warehouse=WH-BJ-02
+2026-12-03T00:50:44.996Z INFO  [web-1] order O61057 placed lines=TEA-0007x1 reserved warehouse=WH-CD-03
+2026-12-03T00:51:06.415Z INFO  [web-1] GET /api/items/TEA-0002 200 35ms
+2026-12-03T00:51:39.529Z DEBUG [web-1] heartbeat queue_depth=17
+2026-12-03T00:51:49.357Z DEBUG [web-2] heartbeat queue_depth=10
+2026-12-03T00:51:59.222Z DEBUG [web-2] heartbeat queue_depth=11
+2026-12-03T00:52:24.151Z INFO  [worker-1] GET /api/items/TEA-0002 200 31ms
+2026-12-03T00:52:49.917Z INFO  [web-2] order O61035 cancelled from=placed released=yes
+2026-12-03T00:53:20.106Z INFO  [web-2] order O61058 placed lines=TEA-0007x2 reserved warehouse=WH-BJ-02
+2026-12-03T00:53:30.646Z INFO  [web-1] order O61035 cancelled from=placed released=yes
+2026-12-03T00:53:31.985Z DEBUG [web-2] heartbeat queue_depth=17
+2026-12-03T00:53:43.360Z INFO  [worker-1] order O61059 placed lines=TEA-0002x2 reserved warehouse=WH-CD-03
+2026-12-03T00:53:53.924Z INFO  [web-1] order O61060 placed lines=CUP-0004x3 reserved warehouse=WH-SZ-01
+2026-12-03T00:54:27.875Z INFO  [worker-1] order O61046 cancelled from=paid released=no refund=queued
+2026-12-03T00:54:55.767Z INFO  [worker-1] GET /api/items/CUP-0004 200 39ms
+2026-12-03T00:55:16.954Z INFO  [web-2] GET /api/items/CUP-0004 200 26ms
+2026-12-03T00:55:41.642Z INFO  [worker-1] GET /api/items/TEA-0001 200 39ms
+2026-12-03T00:55:48.337Z INFO  [web-2] order O61061 placed lines=CUP-0001x2 reserved warehouse=WH-SZ-01
+2026-12-03T00:56:03.069Z DEBUG [web-2] heartbeat queue_depth=3
+2026-12-03T00:56:33.442Z INFO  [web-2] GET /api/items/CUP-0001 200 8ms
+2026-12-03T00:57:02.867Z INFO  [web-1] GET /api/items/TEA-0007 200 21ms
+2026-12-03T00:57:23.503Z INFO  [worker-1] order O61034 cancelled from=placed released=yes
+2026-12-03T00:57:38.821Z DEBUG [web-1] heartbeat queue_depth=9
+2026-12-03T00:57:39.164Z INFO  [web-1] GET /api/items/POT-0003 200 39ms
+2026-12-03T00:57:50.697Z INFO  [worker-1] GET /api/items/POT-0001 200 23ms
+2026-12-03T00:58:02.824Z INFO  [worker-1] GET /api/items/POT-0001 200 24ms
+2026-12-03T00:58:29.746Z INFO  [web-2] GET /api/items/POT-0001 200 12ms
+2026-12-03T00:58:38.983Z INFO  [worker-1] GET /api/items/TEA-0001 200 18ms
+2026-12-03T00:58:45.986Z DEBUG [web-1] heartbeat queue_depth=11
+2026-12-03T00:59:02.815Z WARN  [worker-1] stock audit CUP-0004@WH-BJ-02 reserved=9 open_orders_reserving=2 mismatch
+2026-12-03T00:59:32.620Z INFO  [web-2] GET /api/items/TEA-0001 200 5ms
+2026-12-03T01:00:04.337Z DEBUG [web-2] heartbeat queue_depth=6
+2026-12-03T01:00:07.360Z INFO  [worker-1] order O61035 cancelled from=paid released=no refund=queued
+2026-12-03T01:00:31.861Z INFO  [web-2] order O61062 placed lines=TEA-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T01:00:37.615Z INFO  [web-1] GET /api/items/TEA-0001 200 42ms
+2026-12-03T01:01:08.803Z WARN  [worker-1] stock audit CUP-0004@WH-BJ-02 reserved=4 open_orders_reserving=0 mismatch
+2026-12-03T01:01:38.861Z INFO  [worker-1] order O61063 placed lines=POT-0003x2 reserved warehouse=WH-SZ-01
+2026-12-03T01:01:46.720Z INFO  [web-2] order O61064 placed lines=TEA-0002x2 reserved warehouse=WH-SZ-01
+2026-12-03T01:02:16.125Z INFO  [web-1] order O61065 placed lines=TEA-0002x3 reserved warehouse=WH-CD-03
+2026-12-03T01:02:35.751Z DEBUG [worker-1] heartbeat queue_depth=7
+2026-12-03T01:02:50.164Z INFO  [web-1] GET /api/items/POT-0003 200 33ms
+2026-12-03T01:03:17.251Z INFO  [worker-1] order O61042 cancelled from=placed released=yes
+2026-12-03T01:03:20.652Z INFO  [web-1] order O61066 placed lines=POT-0001x1 reserved warehouse=WH-BJ-02
+2026-12-03T01:03:37.157Z DEBUG [web-1] heartbeat queue_depth=8
+2026-12-03T01:04:09.865Z INFO  [web-2] order O61067 placed lines=CUP-0001x1 reserved warehouse=WH-CD-03
+2026-12-03T01:04:17.481Z DEBUG [worker-1] heartbeat queue_depth=6
+2026-12-03T01:04:29.041Z DEBUG [web-2] heartbeat queue_depth=14
+2026-12-03T01:04:56.830Z INFO  [worker-1] order O61068 placed lines=SET-0002x1 reserved warehouse=WH-CD-03
+2026-12-03T01:05:08.362Z INFO  [web-1] order O61043 cancelled from=placed released=yes
+2026-12-03T01:05:34.537Z DEBUG [web-2] heartbeat queue_depth=10
+2026-12-03T01:06:00.982Z INFO  [web-2] order O61069 placed lines=POT-0003x4 reserved warehouse=WH-CD-03
+2026-12-03T01:06:17.470Z DEBUG [worker-1] heartbeat queue_depth=2
+2026-12-03T01:06:44.069Z INFO  [web-1] order O61070 placed lines=POT-0001x2 reserved warehouse=WH-BJ-02
+2026-12-03T01:07:13.488Z INFO  [web-2] order O61049 cancelled from=placed released=yes
+2026-12-03T01:07:36.918Z INFO  [web-2] order O61050 cancelled from=placed released=yes
+2026-12-03T01:07:51.039Z INFO  [web-2] GET /api/items/CUP-0004 200 12ms
+2026-12-03T01:08:25.771Z DEBUG [web-2] heartbeat queue_depth=0
+2026-12-03T01:08:27.106Z DEBUG [web-1] heartbeat queue_depth=0
+2026-12-03T01:08:36.023Z INFO  [worker-1] GET /api/items/TEA-0007 200 20ms
+2026-12-03T01:08:45.648Z INFO  [web-1] GET /api/items/SET-0002 200 32ms
+2026-12-03T01:09:01.109Z DEBUG [web-1] heartbeat queue_depth=11
+2026-12-03T01:09:01.526Z DEBUG [web-1] heartbeat queue_depth=0
+2026-12-03T01:09:03.091Z INFO  [web-1] order O61071 placed lines=CUP-0004x4 reserved warehouse=WH-CD-03
+2026-12-03T01:09:30.981Z DEBUG [worker-1] heartbeat queue_depth=1
+2026-12-03T01:10:03.835Z INFO  [web-2] GET /api/items/TEA-0001 200 18ms
+2026-12-03T01:10:13.588Z DEBUG [web-1] heartbeat queue_depth=8
+2026-12-03T01:10:45.879Z INFO  [web-2] order O61072 placed lines=POT-0003x4 reserved warehouse=WH-CD-03
+2026-12-03T01:11:19.482Z DEBUG [worker-1] heartbeat queue_depth=19
+2026-12-03T01:11:20.349Z INFO  [web-1] order O61051 cancelled from=placed released=yes
+2026-12-03T01:11:23.238Z INFO  [web-2] order O61053 cancelled from=placed released=yes
+2026-12-03T01:11:54.496Z INFO  [web-2] order O61051 cancelled from=paid released=no refund=queued
+2026-12-03T01:12:29.223Z INFO  [web-2] order O61072 cancelled from=paid released=no refund=queued
+2026-12-03T01:13:01.884Z INFO  [web-1] order O61073 placed lines=TEA-0002x1 reserved warehouse=WH-CD-03
+2026-12-03T01:13:19.216Z INFO  [worker-1] order O61074 placed lines=POT-0001x2 reserved warehouse=WH-SZ-01
+2026-12-03T01:13:24.925Z INFO  [worker-1] GET /api/items/TEA-0002 200 23ms
+2026-12-03T01:13:35.884Z WARN  [worker-1] stock audit TEA-0002@WH-SZ-01 reserved=7 open_orders_reserving=0 mismatch
+2026-12-03T01:13:55.994Z INFO  [web-1] order O61075 placed lines=TEA-0001x4 reserved warehouse=WH-SZ-01
+2026-12-03T01:14:14.785Z INFO  [web-2] order O61076 placed lines=SET-0002x4 reserved warehouse=WH-CD-03
+2026-12-03T01:14:42.768Z INFO  [worker-1] order O61077 placed lines=TEA-0002x1 reserved warehouse=WH-SZ-01
+2026-12-03T01:14:59.776Z INFO  [worker-1] order O61057 cancelled from=placed released=yes
+2026-12-03T01:15:20.660Z DEBUG [web-2] heartbeat queue_depth=16
+2026-12-03T01:15:39.831Z INFO  [worker-1] order O61078 placed lines=POT-0001x1 reserved warehouse=WH-CD-03
+2026-12-03T01:15:46.903Z DEBUG [worker-1] heartbeat queue_depth=16
+2026-12-03T01:15:49.175Z INFO  [worker-1] order O61079 placed lines=TEA-0001x2 reserved warehouse=WH-SZ-01
+2026-12-03T01:16:17.358Z INFO  [web-1] order O61080 placed lines=SET-0002x1 reserved warehouse=WH-SZ-01
+2026-12-03T01:16:40.329Z INFO  [worker-1] GET /api/items/POT-0003 200 17ms
+2026-12-03T01:17:12.160Z DEBUG [worker-1] heartbeat queue_depth=5
+2026-12-03T01:17:21.642Z INFO  [worker-1] order O61081 placed lines=POT-0001x2 reserved warehouse=WH-BJ-02
+2026-12-03T01:17:50.280Z INFO  [worker-1] order O61081 cancelled from=placed released=yes
+2026-12-03T01:17:57.353Z INFO  [worker-1] order O61082 placed lines=POT-0001x2 reserved warehouse=WH-BJ-02
+2026-12-03T01:18:10.046Z INFO  [web-1] order O61083 placed lines=SET-0002x1 reserved warehouse=WH-BJ-02
+2026-12-03T01:18:42.309Z DEBUG [worker-1] heartbeat queue_depth=8
+2026-12-03T01:19:03.209Z INFO  [web-2] GET /api/items/TEA-0007 200 39ms
+2026-12-03T01:19:35.149Z INFO  [web-2] order O61084 placed lines=POT-0003x1 reserved warehouse=WH-SZ-01
+2026-12-03T01:19:41.406Z WARN  [worker-1] stock audit POT-0003@WH-SZ-01 reserved=7 open_orders_reserving=0 mismatch
+2026-12-03T01:20:14.407Z INFO  [web-2] GET /api/items/TEA-0002 200 18ms
+2026-12-03T01:20:36.080Z INFO  [worker-1] GET /api/items/POT-0001 200 20ms
+2026-12-03T01:20:40.604Z INFO  [worker-1] order O61084 cancelled from=placed released=yes
+2026-12-03T01:20:41.391Z INFO  [worker-1] GET /api/items/CUP-0004 200 13ms
+2026-12-03T01:21:05.850Z INFO  [worker-1] order O61060 cancelled from=placed released=yes
+2026-12-03T01:21:21.193Z INFO  [worker-1] GET /api/items/TEA-0001 200 10ms
+2026-12-03T01:21:25.464Z INFO  [web-1] GET /api/items/SET-0002 200 39ms
+2026-12-03T01:21:34.260Z INFO  [web-2] order O61073 cancelled from=placed released=yes
+2026-12-03T01:21:59.722Z INFO  [worker-1] order O61071 cancelled from=paid released=no refund=queued
+2026-12-03T01:22:10.370Z DEBUG [web-2] heartbeat queue_depth=0
+2026-12-03T01:22:37.422Z INFO  [web-2] order O61085 placed lines=POT-0001x3 reserved warehouse=WH-CD-03
+2026-12-03T01:23:04.016Z DEBUG [web-2] heartbeat queue_depth=9
+2026-12-03T01:23:23.135Z DEBUG [worker-1] heartbeat queue_depth=1
+2026-12-03T01:23:39.334Z INFO  [web-2] order O61086 placed lines=POT-0001x4 reserved warehouse=WH-CD-03
+2026-12-03T01:24:13.584Z INFO  [web-2] order O61079 cancelled from=placed released=yes
+2026-12-03T01:24:22.953Z INFO  [web-2] order O61078 cancelled from=placed released=yes
+2026-12-03T01:24:25.318Z INFO  [web-2] GET /api/items/TEA-0001 200 20ms
+2026-12-03T01:24:37.353Z DEBUG [web-2] heartbeat queue_depth=15
+2026-12-03T01:25:06.961Z INFO  [worker-1] order O61070 cancelled from=paid released=no refund=queued
+2026-12-03T01:25:08.150Z INFO  [web-2] order O61087 placed lines=TEA-0007x2 reserved warehouse=WH-SZ-01
+2026-12-03T01:25:08.431Z INFO  [web-1] order O61088 placed lines=CUP-0004x1 reserved warehouse=WH-SZ-01
+2026-12-03T01:25:18.394Z INFO  [web-1] order O61089 placed lines=SET-0002x2 reserved warehouse=WH-BJ-02
+2026-12-03T01:25:22.102Z INFO  [web-2] order O61090 placed lines=POT-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T01:25:26.654Z INFO  [worker-1] order O61076 cancelled from=placed released=yes
+2026-12-03T01:25:38.069Z INFO  [web-2] GET /api/items/CUP-0004 200 39ms
+2026-12-03T01:26:11.781Z INFO  [worker-1] order O61091 placed lines=SET-0002x3 reserved warehouse=WH-SZ-01
+2026-12-03T01:26:40.906Z DEBUG [web-2] heartbeat queue_depth=17
+2026-12-03T01:26:49.435Z INFO  [web-2] GET /api/items/SET-0002 200 28ms
+2026-12-03T01:27:07.917Z INFO  [web-1] order O61092 placed lines=SET-0002x3 reserved warehouse=WH-SZ-01
+2026-12-03T01:27:36.442Z INFO  [worker-1] GET /api/items/CUP-0001 200 4ms
+2026-12-03T01:27:58.548Z INFO  [worker-1] order O61068 cancelled from=placed released=yes
+2026-12-03T01:28:02.850Z DEBUG [worker-1] heartbeat queue_depth=9
+2026-12-03T01:28:33.776Z INFO  [web-2] order O61093 placed lines=POT-0003x1 reserved warehouse=WH-SZ-01
+2026-12-03T01:28:36.188Z INFO  [worker-1] GET /api/items/TEA-0007 200 31ms
+2026-12-03T01:28:42.306Z INFO  [web-2] order O61094 placed lines=CUP-0004x4 reserved warehouse=WH-CD-03
+2026-12-03T01:28:53.489Z INFO  [worker-1] order O61095 placed lines=TEA-0002x3 reserved warehouse=WH-BJ-02
+2026-12-03T01:29:16.209Z INFO  [worker-1] GET /api/items/SET-0002 200 25ms
+2026-12-03T01:29:36.732Z INFO  [web-1] GET /api/items/POT-0001 200 37ms
+2026-12-03T01:30:02.506Z DEBUG [worker-1] heartbeat queue_depth=3
+2026-12-03T01:30:22.699Z INFO  [web-1] order O61096 placed lines=CUP-0001x2 reserved warehouse=WH-BJ-02
+2026-12-03T01:30:37.001Z INFO  [web-2] GET /api/items/TEA-0001 200 17ms
+2026-12-03T01:30:49.629Z INFO  [worker-1] GET /api/items/SET-0002 200 7ms
+2026-12-03T01:31:22.404Z INFO  [web-2] order O61072 cancelled from=paid released=no refund=queued
+2026-12-03T01:31:43.385Z INFO  [web-2] order O61097 placed lines=POT-0003x3 reserved warehouse=WH-SZ-01
+2026-12-03T01:31:51.906Z DEBUG [worker-1] heartbeat queue_depth=1
+2026-12-03T01:32:13.399Z DEBUG [web-2] heartbeat queue_depth=0
+2026-12-03T01:32:30.806Z INFO  [web-1] order O61098 placed lines=TEA-0007x1 reserved warehouse=WH-SZ-01
+2026-12-03T01:32:41.870Z INFO  [worker-1] order O61099 placed lines=TEA-0002x3 reserved warehouse=WH-SZ-01
+2026-12-03T01:33:12.225Z DEBUG [web-1] heartbeat queue_depth=2
+2026-12-03T01:33:28.037Z DEBUG [web-1] heartbeat queue_depth=10
+2026-12-03T01:33:43.727Z DEBUG [web-1] heartbeat queue_depth=4
+2026-12-03T01:34:08.497Z INFO  [web-2] order O61100 placed lines=POT-0001x3 reserved warehouse=WH-CD-03
+2026-12-03T01:34:28.799Z INFO  [worker-1] GET /api/items/POT-0003 200 28ms
+2026-12-03T01:34:54.418Z INFO  [web-1] order O61076 cancelled from=paid released=no refund=queued
+2026-12-03T01:34:57.351Z INFO  [web-1] GET /api/items/TEA-0001 200 9ms
+2026-12-03T01:35:14.689Z DEBUG [worker-1] heartbeat queue_depth=6
+2026-12-03T01:35:27.026Z INFO  [web-1] GET /api/items/TEA-0001 200 18ms
+2026-12-03T01:35:35.988Z INFO  [web-2] order O61101 placed lines=POT-0003x3 reserved warehouse=WH-SZ-01
+2026-12-03T01:35:47.858Z INFO  [web-2] order O61102 placed lines=POT-0001x4 reserved warehouse=WH-SZ-01
+2026-12-03T01:35:56.987Z INFO  [web-1] GET /api/items/CUP-0001 200 8ms
+2026-12-03T01:36:08.419Z INFO  [web-1] order O61103 placed lines=POT-0001x2 reserved warehouse=WH-CD-03
+2026-12-03T01:36:22.586Z INFO  [web-1] order O61104 placed lines=TEA-0001x4 reserved warehouse=WH-BJ-02
+2026-12-03T01:36:51.715Z DEBUG [worker-1] heartbeat queue_depth=16
+2026-12-03T01:36:57.192Z INFO  [web-1] order O61105 placed lines=POT-0003x4 reserved warehouse=WH-CD-03
+2026-12-03T01:37:28.432Z INFO  [web-2] GET /api/items/TEA-0002 200 35ms
+2026-12-03T01:37:53.156Z DEBUG [worker-1] heartbeat queue_depth=10
+2026-12-03T01:38:28.079Z INFO  [web-1] order O61106 placed lines=POT-0001x3 reserved warehouse=WH-BJ-02
+2026-12-03T01:38:48.793Z INFO  [web-1] order O61107 placed lines=TEA-0007x1 reserved warehouse=WH-CD-03
+2026-12-03T01:39:13.656Z INFO  [worker-1] order O61108 placed lines=CUP-0004x3 reserved warehouse=WH-SZ-01
+2026-12-03T01:39:30.324Z WARN  [worker-1] stock audit POT-0001@WH-BJ-02 reserved=12 open_orders_reserving=2 mismatch
+2026-12-03T01:39:38.158Z INFO  [web-2] GET /api/items/POT-0003 200 8ms
+2026-12-03T01:40:00.765Z INFO  [web-1] order O61109 placed lines=CUP-0004x3 reserved warehouse=WH-CD-03
+2026-12-03T01:40:05.845Z DEBUG [worker-1] heartbeat queue_depth=4
+2026-12-03T01:40:37.036Z INFO  [worker-1] order O61096 cancelled from=placed released=yes
+2026-12-03T01:40:46.859Z INFO  [worker-1] order O61110 placed lines=TEA-0002x1 reserved warehouse=WH-CD-03
+2026-12-03T01:41:20.253Z INFO  [web-1] GET /api/items/SET-0002 200 16ms
+2026-12-03T01:41:35.354Z INFO  [worker-1] GET /api/items/TEA-0002 200 6ms
+2026-12-03T01:41:35.508Z INFO  [worker-1] GET /api/items/TEA-0002 200 41ms
+2026-12-03T01:42:01.080Z INFO  [worker-1] order O61099 cancelled from=placed released=yes
+2026-12-03T01:42:12.731Z INFO  [worker-1] order O61101 cancelled from=paid released=no refund=queued
+2026-12-03T01:42:15.774Z INFO  [web-1] GET /api/items/SET-0002 200 23ms
+2026-12-03T01:42:42.087Z INFO  [web-2] GET /api/items/CUP-0001 200 9ms
+2026-12-03T01:43:05.832Z INFO  [worker-1] order O61111 placed lines=SET-0002x2 reserved warehouse=WH-SZ-01
+2026-12-03T01:43:12.518Z DEBUG [worker-1] heartbeat queue_depth=13
+2026-12-03T01:43:17.792Z INFO  [worker-1] order O61112 placed lines=TEA-0002x1 reserved warehouse=WH-SZ-01
+2026-12-03T01:43:32.920Z INFO  [web-2] order O61113 placed lines=TEA-0001x2 reserved warehouse=WH-CD-03
+2026-12-03T01:43:47.406Z INFO  [worker-1] order O61114 placed lines=TEA-0002x3 reserved warehouse=WH-CD-03
+2026-12-03T01:43:51.247Z INFO  [worker-1] order O61115 placed lines=POT-0001x4 reserved warehouse=WH-SZ-01
+2026-12-03T01:44:19.153Z DEBUG [web-1] heartbeat queue_depth=7
+2026-12-03T01:44:27.924Z INFO  [worker-1] GET /api/items/TEA-0007 200 39ms
+2026-12-03T01:44:28.832Z INFO  [web-1] GET /api/items/CUP-0004 200 26ms
+2026-12-03T01:44:51.558Z INFO  [web-2] order O61116 placed lines=TEA-0002x3 reserved warehouse=WH-SZ-01
+2026-12-03T01:45:15.421Z INFO  [worker-1] order O61117 placed lines=POT-0001x1 reserved warehouse=WH-SZ-01
+2026-12-03T01:45:35.968Z INFO  [web-1] order O61118 placed lines=POT-0001x1 reserved warehouse=WH-CD-03
+2026-12-03T01:45:46.500Z DEBUG [web-1] heartbeat queue_depth=19
+2026-12-03T01:46:03.045Z INFO  [web-2] order O61119 placed lines=TEA-0007x3 reserved warehouse=WH-CD-03
+2026-12-03T01:46:29.575Z INFO  [web-1] order O61108 cancelled from=paid released=no refund=queued
+2026-12-03T01:46:39.114Z INFO  [worker-1] GET /api/items/TEA-0001 200 24ms
+2026-12-03T01:46:40.006Z INFO  [web-2] order O61117 cancelled from=placed released=yes
+2026-12-03T01:46:47.159Z INFO  [worker-1] order O61120 placed lines=POT-0003x4 reserved warehouse=WH-SZ-01
+2026-12-03T01:47:15.129Z INFO  [worker-1] order O61118 cancelled from=paid released=no refund=queued
+2026-12-03T01:47:30.294Z INFO  [worker-1] GET /api/items/TEA-0007 200 26ms
+2026-12-03T01:47:46.235Z INFO  [worker-1] order O61110 cancelled from=placed released=yes
+2026-12-03T01:48:20.651Z INFO  [worker-1] order O61121 placed lines=SET-0002x2 reserved warehouse=WH-CD-03
+2026-12-03T01:48:35.768Z INFO  [worker-1] order O61122 placed lines=POT-0003x1 reserved warehouse=WH-SZ-01
+2026-12-03T01:49:10.662Z DEBUG [web-1] heartbeat queue_depth=18
+2026-12-03T01:49:45.420Z INFO  [web-2] order O61123 placed lines=CUP-0001x1 reserved warehouse=WH-BJ-02
+2026-12-03T01:50:14.227Z INFO  [web-2] order O61124 placed lines=CUP-0004x1 reserved warehouse=WH-CD-03
+2026-12-03T01:50:37.353Z WARN  [worker-1] stock audit TEA-0001@WH-BJ-02 reserved=10 open_orders_reserving=1 mismatch
+2026-12-03T01:50:53.885Z INFO  [web-1] GET /api/items/SET-0002 200 12ms
+2026-12-03T01:51:01.139Z INFO  [web-2] order O61125 placed lines=TEA-0002x3 reserved warehouse=WH-BJ-02
+2026-12-03T01:51:04.986Z INFO  [web-1] order O61126 placed lines=CUP-0004x4 reserved warehouse=WH-BJ-02
+2026-12-03T01:51:32.751Z INFO  [web-1] order O61127 placed lines=TEA-0002x2 reserved warehouse=WH-BJ-02
+2026-12-03T01:51:40.381Z INFO  [web-1] GET /api/items/TEA-0007 200 41ms
+2026-12-03T01:52:11.986Z INFO  [worker-1] order O61128 placed lines=TEA-0007x2 reserved warehouse=WH-CD-03
+2026-12-03T01:52:22.803Z INFO  [worker-1] order O61129 placed lines=POT-0001x4 reserved warehouse=WH-SZ-01
+2026-12-03T01:52:53.468Z INFO  [worker-1] order O61130 placed lines=CUP-0001x4 reserved warehouse=WH-BJ-02
+2026-12-03T01:53:16.420Z DEBUG [web-2] heartbeat queue_depth=2
+2026-12-03T01:53:20.767Z INFO  [web-1] GET /api/items/TEA-0001 200 3ms
+2026-12-03T01:53:34.868Z INFO  [worker-1] order O61129 cancelled from=placed released=yes
+2026-12-03T01:54:09.808Z INFO  [worker-1] order O61131 placed lines=TEA-0007x2 reserved warehouse=WH-BJ-02
+2026-12-03T01:54:23.728Z INFO  [worker-1] order O61132 placed lines=CUP-0001x1 reserved warehouse=WH-SZ-01
+2026-12-03T01:54:46.327Z INFO  [worker-1] order O61133 placed lines=TEA-0002x3 reserved warehouse=WH-BJ-02
+2026-12-03T01:54:59.423Z INFO  [web-1] order O61125 cancelled from=paid released=no refund=queued
+2026-12-03T01:55:06.666Z INFO  [worker-1] order O61107 cancelled from=placed released=yes
+2026-12-03T01:55:20.475Z INFO  [web-2] GET /api/items/CUP-0004 200 32ms
+2026-12-03T01:55:28.148Z DEBUG [web-2] heartbeat queue_depth=16
+2026-12-03T01:55:48.117Z INFO  [worker-1] GET /api/items/POT-0003 200 35ms
+2026-12-03T01:56:04.642Z INFO  [web-2] order O61134 placed lines=TEA-0002x1 reserved warehouse=WH-SZ-01
+2026-12-03T01:56:32.654Z INFO  [worker-1] order O61135 placed lines=TEA-0007x1 reserved warehouse=WH-BJ-02
+2026-12-03T01:56:44.023Z INFO  [web-1] GET /api/items/TEA-0002 200 35ms
+2026-12-03T01:57:19.004Z DEBUG [web-2] heartbeat queue_depth=17
+2026-12-03T01:57:22.266Z INFO  [web-2] order O61136 placed lines=TEA-0001x2 reserved warehouse=WH-SZ-01
+2026-12-03T01:57:47.742Z INFO  [web-1] GET /api/items/TEA-0007 200 40ms
+2026-12-03T01:57:56.444Z INFO  [worker-1] order O61137 placed lines=POT-0003x4 reserved warehouse=WH-SZ-01
+2026-12-03T01:58:14.686Z INFO  [web-1] order O61138 placed lines=TEA-0002x1 reserved warehouse=WH-CD-03
+2026-12-03T01:58:44.378Z INFO  [web-1] order O61115 cancelled from=paid released=no refund=queued
+2026-12-03T01:59:15.067Z INFO  [web-2] order O61139 placed lines=CUP-0001x1 reserved warehouse=WH-BJ-02
+2026-12-03T01:59:15.129Z INFO  [worker-1] GET /api/items/POT-0001 200 33ms
+2026-12-03T01:59:20.542Z INFO  [worker-1] GET /api/items/TEA-0007 200 4ms
+2026-12-03T01:59:41.531Z INFO  [web-2] order O61140 placed lines=SET-0002x3 reserved warehouse=WH-CD-03
+2026-12-03T02:00:09.159Z DEBUG [web-1] heartbeat queue_depth=17
+2026-12-03T02:00:32.786Z INFO  [web-1] order O61141 placed lines=TEA-0002x2 reserved warehouse=WH-SZ-01
+2026-12-03T02:00:44.728Z DEBUG [web-1] heartbeat queue_depth=2
+2026-12-03T02:00:56.575Z INFO  [web-1] GET /api/items/TEA-0001 200 15ms
+2026-12-03T02:01:14.694Z DEBUG [worker-1] heartbeat queue_depth=15
+2026-12-03T02:01:39.496Z DEBUG [worker-1] heartbeat queue_depth=19
+2026-12-03T02:02:14.086Z INFO  [web-2] order O61142 placed lines=POT-0003x3 reserved warehouse=WH-CD-03
+2026-12-03T02:02:48.489Z INFO  [worker-1] order O61143 placed lines=SET-0002x4 reserved warehouse=WH-CD-03
+2026-12-03T02:03:01.113Z INFO  [web-2] order O61132 cancelled from=paid released=no refund=queued
+2026-12-03T02:03:33.292Z INFO  [web-2] order O61144 placed lines=TEA-0001x2 reserved warehouse=WH-SZ-01
+2026-12-03T02:04:04.373Z INFO  [worker-1] order O61145 placed lines=POT-0001x4 reserved warehouse=WH-SZ-01
+2026-12-03T02:04:28.266Z INFO  [web-1] order O61139 cancelled from=paid released=no refund=queued
+2026-12-03T02:04:49.326Z INFO  [worker-1] order O61146 placed lines=SET-0002x2 reserved warehouse=WH-BJ-02
+2026-12-03T02:05:00.418Z DEBUG [web-1] heartbeat queue_depth=16
+2026-12-03T02:05:34.489Z DEBUG [web-1] heartbeat queue_depth=19
+2026-12-03T02:06:03.356Z INFO  [worker-1] GET /api/items/TEA-0007 200 23ms
+2026-12-03T02:06:09.220Z DEBUG [web-1] heartbeat queue_depth=12
+2026-12-03T02:06:36.153Z INFO  [web-1] order O61146 cancelled from=placed released=yes
+2026-12-03T02:06:48.606Z INFO  [web-1] order O61147 placed lines=CUP-0001x3 reserved warehouse=WH-CD-03
+2026-12-03T02:07:06.001Z INFO  [web-2] order O61148 placed lines=POT-0003x4 reserved warehouse=WH-CD-03
+2026-12-03T02:07:30.774Z INFO  [worker-1] order O61149 placed lines=CUP-0001x4 reserved warehouse=WH-SZ-01
+2026-12-03T02:07:45.522Z INFO  [web-1] order O61138 cancelled from=placed released=yes
+2026-12-03T02:08:04.520Z DEBUG [worker-1] heartbeat queue_depth=14
+2026-12-03T02:08:19.798Z INFO  [worker-1] order O61150 placed lines=POT-0003x4 reserved warehouse=WH-CD-03
+2026-12-03T02:08:29.546Z INFO  [web-1] order O61126 cancelled from=placed released=yes
+2026-12-03T02:08:45.438Z INFO  [web-1] order O61151 placed lines=CUP-0004x3 reserved warehouse=WH-BJ-02
+2026-12-03T02:08:52.626Z DEBUG [web-2] heartbeat queue_depth=6
+2026-12-03T02:08:59.280Z INFO  [worker-1] order O61152 placed lines=POT-0001x3 reserved warehouse=WH-BJ-02
+2026-12-03T02:09:13.069Z INFO  [web-1] GET /api/items/CUP-0001 200 11ms
+2026-12-03T02:09:44.072Z INFO  [web-2] order O61153 placed lines=SET-0002x1 reserved warehouse=WH-BJ-02
+2026-12-03T02:10:17.755Z INFO  [web-1] order O61154 placed lines=POT-0001x4 reserved warehouse=WH-BJ-02
+2026-12-03T02:10:33.556Z INFO  [worker-1] GET /api/items/POT-0003 200 4ms
+2026-12-03T02:10:53.665Z WARN  [worker-1] stock audit SET-0002@WH-SZ-01 reserved=13 open_orders_reserving=0 mismatch
+2026-12-03T02:11:15.290Z INFO  [web-1] GET /api/items/TEA-0007 200 10ms
+2026-12-03T02:11:20.325Z INFO  [web-2] GET /api/items/TEA-0001 200 38ms
+2026-12-03T02:11:39.530Z INFO  [web-1] GET /api/items/TEA-0007 200 8ms
+2026-12-03T02:12:03.119Z WARN  [worker-1] stock audit TEA-0001@WH-SZ-01 reserved=7 open_orders_reserving=0 mismatch
+2026-12-03T02:12:25.180Z INFO  [web-2] order O61155 placed lines=CUP-0004x3 reserved warehouse=WH-SZ-01
+2026-12-03T02:12:55.514Z DEBUG [web-1] heartbeat queue_depth=8
+2026-12-03T02:12:55.664Z INFO  [web-1] GET /api/items/TEA-0002 200 10ms
+2026-12-03T02:13:17.260Z INFO  [web-1] GET /api/items/TEA-0001 200 6ms
+2026-12-03T02:13:41.672Z DEBUG [web-2] heartbeat queue_depth=11
+2026-12-03T02:13:42.077Z INFO  [web-1] order O61156 placed lines=TEA-0002x2 reserved warehouse=WH-BJ-02
+2026-12-03T02:14:12.241Z INFO  [web-2] GET /api/items/POT-0001 200 36ms
+2026-12-03T02:14:13.101Z INFO  [web-1] order O61157 placed lines=POT-0003x4 reserved warehouse=WH-CD-03
+2026-12-03T02:14:18.793Z DEBUG [worker-1] heartbeat queue_depth=2
+2026-12-03T02:14:30.055Z DEBUG [web-1] heartbeat queue_depth=8
+2026-12-03T02:14:47.623Z DEBUG [web-1] heartbeat queue_depth=15
+2026-12-03T02:14:50.289Z INFO  [web-1] order O61151 cancelled from=paid released=no refund=queued
+2026-12-03T02:15:15.867Z DEBUG [web-2] heartbeat queue_depth=8
+2026-12-03T02:15:33.744Z INFO  [worker-1] order O61156 cancelled from=placed released=yes
+2026-12-03T02:16:07.652Z INFO  [web-2] order O61149 cancelled from=paid released=no refund=queued
+2026-12-03T02:16:11.631Z INFO  [worker-1] GET /api/items/CUP-0001 200 15ms
+2026-12-03T02:16:14.604Z INFO  [web-2] GET /api/items/SET-0002 200 4ms
+2026-12-03T02:16:41.169Z DEBUG [web-2] heartbeat queue_depth=16
+2026-12-03T02:17:11.207Z INFO  [web-2] order O61158 placed lines=TEA-0007x2 reserved warehouse=WH-BJ-02
+2026-12-03T02:17:44.538Z INFO  [worker-1] order O61145 cancelled from=placed released=yes
+2026-12-03T02:18:12.446Z INFO  [web-1] GET /api/items/CUP-0001 200 18ms
+2026-12-03T02:18:20.109Z INFO  [web-1] order O61159 placed lines=TEA-0007x3 reserved warehouse=WH-CD-03
+2026-12-03T02:18:35.615Z INFO  [web-1] order O61151 cancelled from=paid released=no refund=queued
+2026-12-03T02:18:44.707Z INFO  [web-1] order O61160 placed lines=TEA-0001x3 reserved warehouse=WH-BJ-02
+2026-12-03T02:19:16.647Z INFO  [web-2] GET /api/items/CUP-0001 200 20ms
+2026-12-03T02:19:38.828Z INFO  [worker-1] GET /api/items/POT-0003 200 25ms
+2026-12-03T02:19:50.876Z INFO  [worker-1] order O61161 placed lines=SET-0002x1 reserved warehouse=WH-CD-03
+2026-12-03T02:19:52.111Z DEBUG [web-1] heartbeat queue_depth=3
+2026-12-03T02:20:03.649Z INFO  [web-2] order O61162 placed lines=CUP-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T02:20:17.295Z INFO  [web-1] order O61161 cancelled from=paid released=no refund=queued
+2026-12-03T02:20:28.249Z INFO  [worker-1] order O61163 placed lines=TEA-0002x3 reserved warehouse=WH-CD-03
+2026-12-03T02:20:58.073Z INFO  [web-1] GET /api/items/SET-0002 200 35ms
+2026-12-03T02:21:16.067Z WARN  [worker-1] stock audit POT-0003@WH-SZ-01 reserved=13 open_orders_reserving=2 mismatch
+2026-12-03T02:21:21.861Z INFO  [web-1] order O61164 placed lines=SET-0002x2 reserved warehouse=WH-BJ-02
+2026-12-03T02:21:25.352Z INFO  [web-1] order O61165 placed lines=TEA-0002x1 reserved warehouse=WH-BJ-02
+2026-12-03T02:21:46.273Z INFO  [web-1] order O61166 placed lines=TEA-0001x4 reserved warehouse=WH-BJ-02
+2026-12-03T02:21:48.063Z DEBUG [web-1] heartbeat queue_depth=12
+2026-12-03T02:22:01.801Z INFO  [web-1] order O61167 placed lines=TEA-0002x1 reserved warehouse=WH-BJ-02
+2026-12-03T02:22:08.814Z DEBUG [web-2] heartbeat queue_depth=7
+2026-12-03T02:22:09.003Z INFO  [web-1] order O61168 placed lines=POT-0003x1 reserved warehouse=WH-BJ-02
+2026-12-03T02:22:18.765Z INFO  [web-1] order O61151 cancelled from=paid released=no refund=queued
+2026-12-03T02:22:31.054Z INFO  [web-2] order O61169 placed lines=TEA-0001x2 reserved warehouse=WH-BJ-02
+2026-12-03T02:22:54.754Z INFO  [worker-1] order O61170 placed lines=TEA-0001x2 reserved warehouse=WH-CD-03
+2026-12-03T02:23:25.076Z INFO  [web-1] order O61171 placed lines=CUP-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T02:23:38.999Z WARN  [worker-1] stock audit POT-0003@WH-SZ-01 reserved=14 open_orders_reserving=1 mismatch
+2026-12-03T02:24:07.868Z INFO  [web-2] order O61172 placed lines=POT-0003x1 reserved warehouse=WH-SZ-01
+2026-12-03T02:24:35.310Z INFO  [worker-1] order O61173 placed lines=TEA-0001x4 reserved warehouse=WH-SZ-01
+2026-12-03T02:25:02.405Z INFO  [web-1] order O61174 placed lines=POT-0001x4 reserved warehouse=WH-CD-03
+2026-12-03T02:25:18.702Z DEBUG [worker-1] heartbeat queue_depth=4
+2026-12-03T02:25:50.185Z DEBUG [worker-1] heartbeat queue_depth=16
+2026-12-03T02:25:59.615Z INFO  [web-2] GET /api/items/POT-0003 200 27ms
+2026-12-03T02:26:32.379Z INFO  [web-2] order O61175 placed lines=TEA-0001x4 reserved warehouse=WH-CD-03
+2026-12-03T02:26:54.954Z DEBUG [web-2] heartbeat queue_depth=8
+2026-12-03T02:27:04.168Z INFO  [web-2] GET /api/items/TEA-0002 200 32ms
+2026-12-03T02:27:36.528Z INFO  [web-1] order O61170 cancelled from=paid released=no refund=queued
+2026-12-03T02:27:53.317Z DEBUG [worker-1] heartbeat queue_depth=15
+2026-12-03T02:28:00.961Z INFO  [worker-1] order O61169 cancelled from=paid released=no refund=queued
+2026-12-03T02:28:09.933Z INFO  [worker-1] order O61176 placed lines=POT-0003x1 reserved warehouse=WH-BJ-02
+2026-12-03T02:28:12.161Z INFO  [web-2] GET /api/items/TEA-0001 200 37ms
+2026-12-03T02:28:41.065Z INFO  [worker-1] GET /api/items/TEA-0001 200 22ms
+2026-12-03T02:29:03.088Z DEBUG [web-2] heartbeat queue_depth=5
+2026-12-03T02:29:26.909Z INFO  [web-2] GET /api/items/TEA-0002 200 26ms
+2026-12-03T02:29:35.787Z INFO  [worker-1] order O61159 cancelled from=placed released=yes
+2026-12-03T02:30:01.778Z INFO  [web-2] GET /api/items/TEA-0007 200 3ms
+2026-12-03T02:30:16.517Z INFO  [web-1] order O61164 cancelled from=paid released=no refund=queued
+2026-12-03T02:30:28.641Z INFO  [worker-1] GET /api/items/TEA-0002 200 35ms
+2026-12-03T02:30:47.886Z INFO  [web-2] GET /api/items/CUP-0001 200 24ms
+2026-12-03T02:31:20.631Z INFO  [web-2] order O61166 cancelled from=placed released=yes
+2026-12-03T02:31:46.326Z DEBUG [web-1] heartbeat queue_depth=4
+2026-12-03T02:32:03.896Z INFO  [web-1] order O61177 placed lines=POT-0003x2 reserved warehouse=WH-BJ-02
+2026-12-03T02:32:22.204Z INFO  [web-1] GET /api/items/POT-0003 200 37ms
+2026-12-03T02:32:36.814Z DEBUG [web-1] heartbeat queue_depth=2
+2026-12-03T02:33:09.668Z DEBUG [web-1] heartbeat queue_depth=16
+2026-12-03T02:33:39.485Z INFO  [web-1] GET /api/items/TEA-0002 200 8ms
+2026-12-03T02:33:51.045Z INFO  [web-1] GET /api/items/SET-0002 200 8ms
+2026-12-03T02:34:04.090Z INFO  [web-2] order O61178 placed lines=SET-0002x2 reserved warehouse=WH-SZ-01
+2026-12-03T02:34:12.254Z DEBUG [web-2] heartbeat queue_depth=18
+2026-12-03T02:34:27.455Z INFO  [web-2] order O61157 cancelled from=placed released=yes
+2026-12-03T02:34:48.963Z INFO  [web-1] GET /api/items/CUP-0004 200 7ms
+2026-12-03T02:34:51.859Z INFO  [web-2] order O61179 placed lines=POT-0003x2 reserved warehouse=WH-CD-03
+2026-12-03T02:35:13.231Z INFO  [worker-1] order O61180 placed lines=TEA-0002x2 reserved warehouse=WH-SZ-01
+2026-12-03T02:35:38.128Z INFO  [web-2] order O61172 cancelled from=paid released=no refund=queued
+2026-12-03T02:36:09.868Z INFO  [web-2] order O61170 cancelled from=placed released=yes
+2026-12-03T02:36:20.344Z INFO  [web-1] GET /api/items/POT-0001 200 16ms
+2026-12-03T02:36:42.605Z INFO  [worker-1] order O61181 placed lines=CUP-0001x4 reserved warehouse=WH-SZ-01
+2026-12-03T02:36:47.844Z DEBUG [web-2] heartbeat queue_depth=4
+2026-12-03T02:36:56.282Z INFO  [worker-1] GET /api/items/POT-0003 200 5ms
+2026-12-03T02:36:58.510Z WARN  [worker-1] stock audit CUP-0001@WH-BJ-02 reserved=12 open_orders_reserving=0 mismatch
+2026-12-03T02:37:26.610Z INFO  [web-1] order O61182 placed lines=SET-0002x1 reserved warehouse=WH-BJ-02
+2026-12-03T02:37:45.075Z INFO  [web-2] order O61157 cancelled from=paid released=no refund=queued
+2026-12-03T02:38:03.702Z WARN  [worker-1] stock audit TEA-0007@WH-SZ-01 reserved=4 open_orders_reserving=1 mismatch
+2026-12-03T02:38:19.278Z DEBUG [web-1] heartbeat queue_depth=6
+2026-12-03T02:38:43.140Z DEBUG [worker-1] heartbeat queue_depth=7
+2026-12-03T02:38:59.512Z DEBUG [worker-1] heartbeat queue_depth=10
+2026-12-03T02:39:28.681Z INFO  [web-2] GET /api/items/TEA-0007 200 35ms
+2026-12-03T02:39:45.433Z INFO  [web-2] order O61183 placed lines=TEA-0002x3 reserved warehouse=WH-BJ-02
+2026-12-03T02:40:14.730Z INFO  [worker-1] order O61184 placed lines=TEA-0007x3 reserved warehouse=WH-SZ-01
+2026-12-03T02:40:15.394Z DEBUG [web-2] heartbeat queue_depth=13
+2026-12-03T02:40:44.113Z INFO  [web-2] order O61185 placed lines=CUP-0004x1 reserved warehouse=WH-CD-03
+2026-12-03T02:41:00.441Z INFO  [web-2] order O61186 placed lines=TEA-0002x2 reserved warehouse=WH-CD-03
+2026-12-03T02:41:23.656Z INFO  [web-2] GET /api/items/POT-0001 200 14ms
+2026-12-03T02:41:30.848Z INFO  [web-2] GET /api/items/TEA-0007 200 5ms
+2026-12-03T02:41:47.139Z INFO  [web-1] order O61187 placed lines=CUP-0004x3 reserved warehouse=WH-SZ-01
+2026-12-03T02:41:59.362Z INFO  [web-1] GET /api/items/TEA-0001 200 7ms
+2026-12-03T02:42:21.394Z INFO  [worker-1] order O61188 placed lines=TEA-0001x2 reserved warehouse=WH-CD-03
+2026-12-03T02:42:22.648Z INFO  [web-1] GET /api/items/CUP-0001 200 19ms
+2026-12-03T02:42:38.657Z INFO  [web-2] GET /api/items/POT-0003 200 17ms
+2026-12-03T02:43:01.160Z INFO  [web-2] order O61189 placed lines=CUP-0004x3 reserved warehouse=WH-BJ-02
+2026-12-03T02:43:19.849Z INFO  [web-2] GET /api/items/TEA-0001 200 13ms
+2026-12-03T02:43:29.491Z INFO  [web-1] order O61190 placed lines=CUP-0004x1 reserved warehouse=WH-BJ-02
+2026-12-03T02:43:51.222Z INFO  [web-1] GET /api/items/TEA-0002 200 40ms
+2026-12-03T02:44:11.561Z INFO  [web-2] order O61191 placed lines=CUP-0001x4 reserved warehouse=WH-BJ-02
+2026-12-03T02:44:32.288Z DEBUG [worker-1] heartbeat queue_depth=11
+2026-12-03T02:44:45.150Z INFO  [worker-1] order O61162 cancelled from=placed released=yes
+2026-12-03T02:45:17.751Z DEBUG [web-1] heartbeat queue_depth=1
+2026-12-03T02:45:49.050Z INFO  [web-2] order O61192 placed lines=TEA-0002x2 reserved warehouse=WH-SZ-01
+2026-12-03T02:46:03.343Z INFO  [web-1] order O61193 placed lines=CUP-0001x4 reserved warehouse=WH-CD-03
+2026-12-03T02:46:21.292Z INFO  [web-1] GET /api/items/POT-0001 200 19ms
+2026-12-03T02:46:48.264Z INFO  [web-1] order O61166 cancelled from=paid released=no refund=queued
+2026-12-03T02:47:17.338Z INFO  [worker-1] order O61194 placed lines=POT-0003x3 reserved warehouse=WH-SZ-01
+2026-12-03T02:47:37.809Z DEBUG [web-2] heartbeat queue_depth=10
+2026-12-03T02:47:47.838Z INFO  [web-2] order O61195 placed lines=TEA-0002x3 reserved warehouse=WH-CD-03
+2026-12-03T02:47:57.411Z INFO  [web-1] order O61196 placed lines=SET-0002x1 reserved warehouse=WH-BJ-02
+2026-12-03T02:48:25.697Z INFO  [worker-1] GET /api/items/SET-0002 200 28ms
+2026-12-03T02:48:46.483Z INFO  [web-1] GET /api/items/POT-0001 200 16ms
+2026-12-03T02:49:19.002Z DEBUG [web-2] heartbeat queue_depth=14
+2026-12-03T02:49:24.560Z INFO  [worker-1] order O61197 placed lines=SET-0002x2 reserved warehouse=WH-BJ-02
+2026-12-03T02:49:58.311Z INFO  [web-2] GET /api/items/TEA-0007 200 27ms
+2026-12-03T02:50:21.101Z INFO  [web-1] order O61198 placed lines=CUP-0001x4 reserved warehouse=WH-SZ-01
+2026-12-03T02:50:52.139Z INFO  [web-1] GET /api/items/POT-0001 200 41ms
+2026-12-03T02:51:16.420Z INFO  [worker-1] order O61199 placed lines=TEA-0002x2 reserved warehouse=WH-SZ-01
+2026-12-03T02:51:50.076Z INFO  [web-2] GET /api/items/TEA-0001 200 21ms
+2026-12-03T02:52:24.180Z INFO  [worker-1] order O61200 placed lines=TEA-0007x1 reserved warehouse=WH-CD-03
+2026-12-03T02:52:31.711Z INFO  [worker-1] order O61201 placed lines=TEA-0001x1 reserved warehouse=WH-BJ-02
+2026-12-03T02:53:00.520Z DEBUG [web-1] heartbeat queue_depth=17
+2026-12-03T02:53:31.535Z INFO  [web-2] GET /api/items/TEA-0001 200 6ms
+2026-12-03T02:53:43.752Z DEBUG [web-1] heartbeat queue_depth=14
+2026-12-03T02:53:53.058Z INFO  [web-1] GET /api/items/CUP-0001 200 7ms
+2026-12-03T02:54:22.821Z INFO  [web-1] GET /api/items/POT-0001 200 10ms
+2026-12-03T02:54:45.441Z INFO  [worker-1] order O61202 placed lines=TEA-0007x2 reserved warehouse=WH-BJ-02
+2026-12-03T02:55:03.668Z INFO  [web-2] GET /api/items/CUP-0001 200 42ms
+2026-12-03T02:55:05.074Z INFO  [web-1] order O61203 placed lines=CUP-0004x3 reserved warehouse=WH-BJ-02
+2026-12-03T02:55:27.590Z INFO  [web-1] order O61199 cancelled from=placed released=yes
+2026-12-03T02:55:55.185Z INFO  [worker-1] order O61204 placed lines=TEA-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T02:55:59.613Z INFO  [web-1] GET /api/items/SET-0002 200 7ms
+2026-12-03T02:56:23.003Z INFO  [web-1] order O61187 cancelled from=placed released=yes
+2026-12-03T02:56:33.014Z INFO  [web-2] GET /api/items/TEA-0002 200 17ms
+2026-12-03T02:57:05.915Z INFO  [worker-1] order O61205 placed lines=SET-0002x1 reserved warehouse=WH-CD-03
+2026-12-03T02:57:24.686Z DEBUG [worker-1] heartbeat queue_depth=6
+2026-12-03T02:57:33.165Z DEBUG [worker-1] heartbeat queue_depth=8
+2026-12-03T02:58:01.849Z DEBUG [web-1] heartbeat queue_depth=6
+2026-12-03T02:58:24.582Z INFO  [worker-1] order O61193 cancelled from=placed released=yes
+2026-12-03T02:58:44.895Z INFO  [web-2] GET /api/items/SET-0002 200 33ms
+2026-12-03T02:58:48.313Z INFO  [web-1] order O61192 cancelled from=placed released=yes
+2026-12-03T02:59:05.143Z DEBUG [worker-1] heartbeat queue_depth=10
+2026-12-03T02:59:37.139Z INFO  [web-2] GET /api/items/POT-0001 200 29ms
+2026-12-03T03:00:00.418Z INFO  [worker-1] GET /api/items/TEA-0002 200 8ms
+2026-12-03T03:00:04.858Z DEBUG [worker-1] heartbeat queue_depth=1
+2026-12-03T03:00:22.318Z INFO  [web-2] GET /api/items/TEA-0002 200 38ms
+2026-12-03T03:00:31.470Z INFO  [worker-1] order O61206 placed lines=POT-0003x2 reserved warehouse=WH-SZ-01
+2026-12-03T03:01:05.147Z DEBUG [web-2] heartbeat queue_depth=4
+2026-12-03T03:01:25.830Z INFO  [worker-1] order O61193 cancelled from=placed released=yes
+2026-12-03T03:01:39.536Z INFO  [worker-1] order O61207 placed lines=CUP-0001x3 reserved warehouse=WH-BJ-02
+2026-12-03T03:02:06.715Z INFO  [web-1] order O61208 placed lines=TEA-0002x3 reserved warehouse=WH-BJ-02
+2026-12-03T03:02:33.382Z INFO  [web-1] order O61209 placed lines=SET-0002x1 reserved warehouse=WH-BJ-02
+2026-12-03T03:02:40.261Z INFO  [web-1] order O61197 cancelled from=placed released=yes
+2026-12-03T03:02:52.439Z INFO  [web-1] order O61210 placed lines=TEA-0001x4 reserved warehouse=WH-CD-03
+2026-12-03T03:03:01.077Z DEBUG [web-1] heartbeat queue_depth=14
+2026-12-03T03:03:30.585Z DEBUG [web-2] heartbeat queue_depth=10
+2026-12-03T03:03:36.976Z DEBUG [web-1] heartbeat queue_depth=3
+2026-12-03T03:03:39.291Z INFO  [web-2] order O61182 cancelled from=placed released=yes
+2026-12-03T03:03:52.175Z INFO  [worker-1] order O61187 cancelled from=placed released=yes
+2026-12-03T03:03:56.806Z INFO  [web-2] order O61203 cancelled from=placed released=yes
+2026-12-03T03:04:31.456Z INFO  [web-1] order O61211 placed lines=POT-0001x3 reserved warehouse=WH-CD-03
+2026-12-03T03:04:48.058Z DEBUG [web-2] heartbeat queue_depth=18
+2026-12-03T03:05:10.557Z INFO  [worker-1] GET /api/items/SET-0002 200 28ms
+2026-12-03T03:05:13.440Z INFO  [worker-1] order O61212 placed lines=SET-0002x1 reserved warehouse=WH-CD-03
+2026-12-03T03:05:44.158Z INFO  [web-1] order O61213 placed lines=TEA-0001x3 reserved warehouse=WH-CD-03
+2026-12-03T03:06:16.131Z INFO  [worker-1] GET /api/items/TEA-0001 200 30ms
+2026-12-03T03:06:16.846Z INFO  [worker-1] order O61214 placed lines=TEA-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T03:06:24.154Z DEBUG [worker-1] heartbeat queue_depth=8
+2026-12-03T03:06:41.304Z INFO  [web-1] order O61215 placed lines=POT-0001x4 reserved warehouse=WH-CD-03
+2026-12-03T03:07:01.020Z DEBUG [worker-1] heartbeat queue_depth=3
+2026-12-03T03:07:26.255Z INFO  [web-2] order O61193 cancelled from=placed released=yes
+2026-12-03T03:07:36.663Z INFO  [web-2] order O61211 cancelled from=paid released=no refund=queued
+2026-12-03T03:08:01.110Z INFO  [web-2] order O61216 placed lines=POT-0001x3 reserved warehouse=WH-CD-03
+2026-12-03T03:08:06.336Z INFO  [web-1] order O61217 placed lines=POT-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T03:08:34.650Z INFO  [web-1] order O61197 cancelled from=placed released=yes
+2026-12-03T03:08:44.881Z INFO  [web-1] order O61218 placed lines=TEA-0001x3 reserved warehouse=WH-CD-03
+2026-12-03T03:08:55.094Z INFO  [web-1] GET /api/items/TEA-0001 200 26ms
+2026-12-03T03:09:09.185Z DEBUG [web-1] heartbeat queue_depth=7
+2026-12-03T03:09:40.772Z INFO  [web-1] order O61219 placed lines=TEA-0007x2 reserved warehouse=WH-BJ-02
+2026-12-03T03:09:41.148Z DEBUG [web-1] heartbeat queue_depth=3
+2026-12-03T03:09:48.202Z INFO  [web-2] GET /api/items/CUP-0001 200 19ms
+2026-12-03T03:10:12.151Z INFO  [web-1] order O61220 placed lines=CUP-0004x3 reserved warehouse=WH-BJ-02
+2026-12-03T03:10:21.952Z DEBUG [web-2] heartbeat queue_depth=4
+2026-12-03T03:10:39.914Z INFO  [web-1] order O61217 cancelled from=placed released=yes
+2026-12-03T03:10:54.088Z DEBUG [worker-1] heartbeat queue_depth=18
+2026-12-03T03:11:00.673Z INFO  [web-2] GET /api/items/CUP-0001 200 8ms
+2026-12-03T03:11:28.279Z INFO  [worker-1] order O61221 placed lines=SET-0002x4 reserved warehouse=WH-BJ-02
+2026-12-03T03:11:33.327Z INFO  [web-2] order O61222 placed lines=CUP-0001x1 reserved warehouse=WH-BJ-02
+2026-12-03T03:11:51.967Z INFO  [web-1] order O61210 cancelled from=paid released=no refund=queued
+2026-12-03T03:12:20.869Z INFO  [worker-1] order O61223 placed lines=TEA-0001x3 reserved warehouse=WH-BJ-02
+2026-12-03T03:12:45.860Z INFO  [web-2] order O61224 placed lines=CUP-0001x4 reserved warehouse=WH-CD-03
+2026-12-03T03:13:04.207Z DEBUG [web-2] heartbeat queue_depth=15
+2026-12-03T03:13:17.118Z DEBUG [worker-1] heartbeat queue_depth=16
+2026-12-03T03:13:21.696Z INFO  [web-1] GET /api/items/CUP-0004 200 39ms
+2026-12-03T03:13:45.426Z INFO  [web-1] GET /api/items/POT-0003 200 38ms
+2026-12-03T03:14:17.561Z INFO  [web-1] order O61225 placed lines=TEA-0001x1 reserved warehouse=WH-BJ-02
+2026-12-03T03:14:30.600Z INFO  [web-2] GET /api/items/CUP-0001 200 32ms
+2026-12-03T03:14:54.171Z INFO  [web-1] order O61226 placed lines=CUP-0004x3 reserved warehouse=WH-SZ-01
+2026-12-03T03:14:59.354Z INFO  [worker-1] order O61215 cancelled from=placed released=yes
+2026-12-03T03:15:24.856Z INFO  [worker-1] order O61209 cancelled from=placed released=yes
+2026-12-03T03:15:46.122Z INFO  [worker-1] GET /api/items/TEA-0001 200 32ms
+2026-12-03T03:16:11.960Z INFO  [web-2] order O61227 placed lines=TEA-0007x1 reserved warehouse=WH-SZ-01
+2026-12-03T03:16:33.010Z DEBUG [web-2] heartbeat queue_depth=7
+2026-12-03T03:17:02.796Z INFO  [web-1] order O61228 placed lines=TEA-0001x2 reserved warehouse=WH-BJ-02
+2026-12-03T03:17:09.348Z INFO  [web-2] GET /api/items/POT-0001 200 11ms
+2026-12-03T03:17:22.396Z INFO  [web-1] GET /api/items/TEA-0007 200 37ms
+2026-12-03T03:17:51.638Z INFO  [worker-1] GET /api/items/POT-0003 200 39ms
+2026-12-03T03:18:10.530Z INFO  [worker-1] order O61218 cancelled from=placed released=yes
+2026-12-03T03:18:32.781Z INFO  [web-2] order O61229 placed lines=TEA-0002x4 reserved warehouse=WH-SZ-01
+2026-12-03T03:18:47.121Z INFO  [web-2] GET /api/items/TEA-0002 200 33ms
+2026-12-03T03:19:01.057Z INFO  [web-1] order O61207 cancelled from=paid released=no refund=queued
+2026-12-03T03:19:21.964Z INFO  [worker-1] order O61230 placed lines=CUP-0001x1 reserved warehouse=WH-CD-03
+2026-12-03T03:19:56.948Z INFO  [web-2] order O61208 cancelled from=paid released=no refund=queued
+2026-12-03T03:20:11.877Z WARN  [worker-1] stock audit SET-0002@WH-BJ-02 reserved=7 open_orders_reserving=1 mismatch
+2026-12-03T03:20:32.274Z INFO  [web-1] order O61210 cancelled from=placed released=yes
+2026-12-03T03:20:48.584Z INFO  [web-2] GET /api/items/CUP-0001 200 35ms
+2026-12-03T03:20:54.524Z DEBUG [web-2] heartbeat queue_depth=19
+2026-12-03T03:21:01.343Z INFO  [web-1] order O61231 placed lines=TEA-0007x2 reserved warehouse=WH-SZ-01
+2026-12-03T03:21:33.300Z INFO  [web-1] order O61221 cancelled from=placed released=yes
+2026-12-03T03:21:47.122Z INFO  [worker-1] order O61232 placed lines=TEA-0002x3 reserved warehouse=WH-SZ-01
+2026-12-03T03:22:20.300Z DEBUG [web-1] heartbeat queue_depth=6
+2026-12-03T03:22:44.881Z INFO  [web-2] order O61233 placed lines=TEA-0002x2 reserved warehouse=WH-SZ-01
+2026-12-03T03:23:08.052Z INFO  [worker-1] order O61234 placed lines=CUP-0004x1 reserved warehouse=WH-BJ-02
+2026-12-03T03:23:16.928Z INFO  [web-1] order O61235 placed lines=TEA-0002x2 reserved warehouse=WH-SZ-01
+2026-12-03T03:23:43.317Z DEBUG [web-2] heartbeat queue_depth=12
+2026-12-03T03:23:51.804Z INFO  [web-2] order O61234 cancelled from=placed released=yes
+2026-12-03T03:23:53.752Z INFO  [web-2] order O61236 placed lines=CUP-0001x3 reserved warehouse=WH-BJ-02
+2026-12-03T03:24:23.588Z INFO  [web-2] order O61237 placed lines=POT-0001x2 reserved warehouse=WH-CD-03
+2026-12-03T03:24:44.524Z INFO  [web-2] order O61208 cancelled from=paid released=no refund=queued
+2026-12-03T03:24:53.604Z INFO  [web-1] order O61238 placed lines=SET-0002x2 reserved warehouse=WH-BJ-02
+2026-12-03T03:25:04.105Z INFO  [worker-1] order O61239 placed lines=CUP-0001x4 reserved warehouse=WH-CD-03
+2026-12-03T03:25:08.428Z DEBUG [web-1] heartbeat queue_depth=0
+2026-12-03T03:25:31.597Z DEBUG [worker-1] heartbeat queue_depth=4
+2026-12-03T03:25:41.111Z DEBUG [worker-1] heartbeat queue_depth=8
+2026-12-03T03:26:08.558Z INFO  [worker-1] GET /api/items/CUP-0004 200 31ms
+2026-12-03T03:26:26.332Z INFO  [worker-1] GET /api/items/SET-0002 200 7ms
+2026-12-03T03:26:30.831Z DEBUG [web-1] heartbeat queue_depth=6
+2026-12-03T03:26:47.108Z INFO  [worker-1] order O61227 cancelled from=placed released=yes
+2026-12-03T03:27:05.575Z INFO  [web-2] order O61240 placed lines=POT-0001x1 reserved warehouse=WH-SZ-01
+2026-12-03T03:27:31.150Z WARN  [worker-1] stock audit POT-0001@WH-BJ-02 reserved=12 open_orders_reserving=1 mismatch
+2026-12-03T03:28:03.558Z INFO  [worker-1] GET /api/items/TEA-0002 200 40ms
+2026-12-03T03:28:18.071Z INFO  [worker-1] order O61241 placed lines=TEA-0007x4 reserved warehouse=WH-CD-03
+2026-12-03T03:28:39.630Z INFO  [worker-1] order O61242 placed lines=POT-0003x2 reserved warehouse=WH-SZ-01
+2026-12-03T03:28:39.934Z INFO  [web-2] GET /api/items/CUP-0004 200 33ms
+2026-12-03T03:28:54.280Z INFO  [web-2] GET /api/items/CUP-0001 200 33ms
+2026-12-03T03:29:17.053Z INFO  [web-2] GET /api/items/TEA-0002 200 27ms
+2026-12-03T03:29:45.469Z INFO  [worker-1] order O61225 cancelled from=placed released=yes
+2026-12-03T03:29:56.842Z INFO  [web-2] GET /api/items/SET-0002 200 25ms
+2026-12-03T03:30:07.047Z INFO  [web-1] GET /api/items/POT-0001 200 33ms
+2026-12-03T03:30:07.317Z INFO  [web-1] order O61217 cancelled from=placed released=yes
+2026-12-03T03:30:33.628Z INFO  [web-1] order O61243 placed lines=CUP-0001x4 reserved warehouse=WH-BJ-02
+2026-12-03T03:30:34.143Z INFO  [web-1] order O61244 placed lines=TEA-0007x2 reserved warehouse=WH-BJ-02
+2026-12-03T03:31:00.138Z INFO  [web-1] GET /api/items/TEA-0001 200 30ms
+2026-12-03T03:31:33.288Z DEBUG [worker-1] heartbeat queue_depth=8
+2026-12-03T03:31:57.665Z INFO  [worker-1] order O61222 cancelled from=paid released=no refund=queued
+2026-12-03T03:32:08.610Z INFO  [worker-1] order O61244 cancelled from=paid released=no refund=queued
+2026-12-03T03:32:22.213Z DEBUG [worker-1] heartbeat queue_depth=2
+2026-12-03T03:32:44.559Z INFO  [worker-1] GET /api/items/POT-0001 200 12ms
+2026-12-03T03:32:49.491Z INFO  [web-1] order O61245 placed lines=CUP-0004x3 reserved warehouse=WH-SZ-01
+2026-12-03T03:32:56.365Z INFO  [worker-1] order O61246 placed lines=TEA-0007x2 reserved warehouse=WH-BJ-02
+2026-12-03T03:33:20.682Z DEBUG [worker-1] heartbeat queue_depth=16
+2026-12-03T03:33:46.791Z INFO  [web-2] GET /api/items/SET-0002 200 12ms
+2026-12-03T03:34:03.098Z INFO  [web-1] GET /api/items/POT-0003 200 41ms
+2026-12-03T03:34:17.451Z INFO  [web-1] order O61247 placed lines=CUP-0001x4 reserved warehouse=WH-BJ-02
+2026-12-03T03:34:46.393Z INFO  [worker-1] order O61248 placed lines=SET-0002x3 reserved warehouse=WH-BJ-02
+2026-12-03T03:35:03.296Z INFO  [worker-1] order O61249 placed lines=SET-0002x2 reserved warehouse=WH-CD-03
+2026-12-03T03:35:34.878Z INFO  [worker-1] order O61250 placed lines=POT-0003x2 reserved warehouse=WH-CD-03
+2026-12-03T03:36:04.517Z INFO  [web-1] GET /api/items/CUP-0004 200 40ms
+2026-12-03T03:36:31.065Z DEBUG [web-2] heartbeat queue_depth=8
+2026-12-03T03:36:37.210Z INFO  [web-2] GET /api/items/TEA-0007 200 24ms
+2026-12-03T03:36:53.644Z INFO  [web-2] order O61251 placed lines=TEA-0002x2 reserved warehouse=WH-BJ-02
+2026-12-03T03:37:25.838Z INFO  [web-2] order O61252 placed lines=TEA-0002x3 reserved warehouse=WH-BJ-02
+2026-12-03T03:37:59.628Z INFO  [worker-1] order O61253 placed lines=TEA-0001x2 reserved warehouse=WH-BJ-02
+2026-12-03T03:38:03.107Z INFO  [worker-1] order O61254 placed lines=TEA-0007x1 reserved warehouse=WH-SZ-01
+2026-12-03T03:38:25.420Z DEBUG [web-1] heartbeat queue_depth=4
+2026-12-03T03:38:55.135Z INFO  [web-1] order O61255 placed lines=TEA-0002x4 reserved warehouse=WH-BJ-02
+2026-12-03T03:38:56.354Z INFO  [web-2] order O61256 placed lines=CUP-0001x2 reserved warehouse=WH-SZ-01
+2026-12-03T03:38:59.701Z INFO  [web-1] order O61257 placed lines=TEA-0007x2 reserved warehouse=WH-BJ-02
+2026-12-03T03:39:04.108Z DEBUG [worker-1] heartbeat queue_depth=0
+2026-12-03T03:39:08.139Z INFO  [web-1] order O61258 placed lines=TEA-0007x2 reserved warehouse=WH-BJ-02
+2026-12-03T03:39:25.771Z INFO  [worker-1] GET /api/items/TEA-0007 200 30ms
+2026-12-03T03:40:00.362Z INFO  [web-1] GET /api/items/CUP-0004 200 20ms
+2026-12-03T03:40:06.993Z INFO  [worker-1] order O61259 placed lines=TEA-0002x2 reserved warehouse=WH-BJ-02
+2026-12-03T03:40:41.598Z INFO  [web-1] order O61260 placed lines=POT-0003x2 reserved warehouse=WH-BJ-02
+2026-12-03T03:40:44.387Z INFO  [worker-1] order O61243 cancelled from=placed released=yes
+2026-12-03T03:40:51.902Z INFO  [web-2] order O61261 placed lines=TEA-0007x4 reserved warehouse=WH-CD-03
+2026-12-03T03:41:24.471Z INFO  [web-1] GET /api/items/TEA-0001 200 7ms
+2026-12-03T03:41:44.326Z DEBUG [worker-1] heartbeat queue_depth=13
+2026-12-03T03:42:09.751Z INFO  [web-2] order O61257 cancelled from=paid released=no refund=queued
+2026-12-03T03:42:20.574Z INFO  [web-1] order O61245 cancelled from=paid released=no refund=queued
+2026-12-03T03:42:29.883Z INFO  [web-2] order O61262 placed lines=CUP-0004x3 reserved warehouse=WH-CD-03
+2026-12-03T03:42:31.438Z INFO  [worker-1] GET /api/items/POT-0003 200 41ms
+2026-12-03T03:42:33.838Z INFO  [web-2] GET /api/items/TEA-0002 200 4ms
+2026-12-03T03:43:03.559Z INFO  [worker-1] GET /api/items/CUP-0001 200 12ms
+2026-12-03T03:43:22.343Z INFO  [web-1] order O61263 placed lines=POT-0001x1 reserved warehouse=WH-CD-03
+2026-12-03T03:43:23.698Z DEBUG [worker-1] heartbeat queue_depth=1
+2026-12-03T03:43:38.055Z INFO  [web-1] order O61264 placed lines=SET-0002x4 reserved warehouse=WH-SZ-01
+2026-12-03T03:43:57.454Z INFO  [web-1] order O61265 placed lines=POT-0001x1 reserved warehouse=WH-SZ-01
+2026-12-03T03:44:17.168Z INFO  [worker-1] GET /api/items/TEA-0007 200 33ms
+2026-12-03T03:44:47.936Z INFO  [web-2] order O61266 placed lines=CUP-0004x3 reserved warehouse=WH-CD-03
+2026-12-03T03:44:56.646Z INFO  [worker-1] order O61267 placed lines=CUP-0004x2 reserved warehouse=WH-SZ-01
+2026-12-03T03:45:00.954Z INFO  [worker-1] order O61268 placed lines=POT-0001x4 reserved warehouse=WH-SZ-01
+2026-12-03T03:45:08.400Z INFO  [worker-1] order O61267 cancelled from=placed released=yes
+2026-12-03T03:45:28.504Z INFO  [web-2] GET /api/items/POT-0001 200 24ms
+2026-12-03T03:45:47.613Z INFO  [worker-1] GET /api/items/SET-0002 200 14ms
+2026-12-03T03:46:09.393Z INFO  [web-2] order O61269 placed lines=POT-0001x2 reserved warehouse=WH-BJ-02
+2026-12-03T03:46:16.809Z INFO  [web-1] order O61270 placed lines=CUP-0004x1 reserved warehouse=WH-CD-03
+2026-12-03T03:46:50.325Z DEBUG [worker-1] heartbeat queue_depth=5
+2026-12-03T03:47:11.913Z INFO  [web-2] order O61271 placed lines=CUP-0004x3 reserved warehouse=WH-BJ-02
+2026-12-03T03:47:23.704Z INFO  [web-1] GET /api/items/CUP-0001 200 32ms
+2026-12-03T03:47:44.212Z INFO  [web-1] order O61272 placed lines=CUP-0001x2 reserved warehouse=WH-BJ-02
+2026-12-03T03:47:48.625Z INFO  [web-1] order O61273 placed lines=CUP-0004x1 reserved warehouse=WH-SZ-01
+2026-12-03T03:48:15.896Z WARN  [worker-1] stock audit CUP-0001@WH-BJ-02 reserved=9 open_orders_reserving=1 mismatch
+2026-12-03T03:48:19.003Z DEBUG [worker-1] heartbeat queue_depth=14
+2026-12-03T03:48:26.845Z INFO  [worker-1] order O61274 placed lines=TEA-0007x4 reserved warehouse=WH-BJ-02
+2026-12-03T03:48:31.154Z DEBUG [web-2] heartbeat queue_depth=14
+2026-12-03T03:49:05.937Z DEBUG [web-2] heartbeat queue_depth=0
+2026-12-03T03:49:28.099Z INFO  [web-1] order O61275 placed lines=SET-0002x2 reserved warehouse=WH-CD-03
+2026-12-03T03:50:00.835Z INFO  [web-1] order O61276 placed lines=CUP-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T03:50:05.633Z INFO  [web-2] order O61273 cancelled from=paid released=no refund=queued
+2026-12-03T03:50:19.879Z INFO  [worker-1] order O61277 placed lines=TEA-0002x4 reserved warehouse=WH-SZ-01
+2026-12-03T03:50:23.687Z DEBUG [worker-1] heartbeat queue_depth=9
+2026-12-03T03:50:33.518Z INFO  [web-2] order O61274 cancelled from=paid released=no refund=queued
+2026-12-03T03:50:48.927Z DEBUG [worker-1] heartbeat queue_depth=3
+2026-12-03T03:50:52.846Z INFO  [web-1] GET /api/items/TEA-0001 200 41ms
+2026-12-03T03:50:59.027Z INFO  [web-2] GET /api/items/POT-0001 200 16ms
+2026-12-03T03:51:19.217Z DEBUG [web-2] heartbeat queue_depth=19
+2026-12-03T03:51:48.121Z INFO  [web-1] GET /api/items/POT-0003 200 28ms
+2026-12-03T03:52:05.165Z INFO  [worker-1] order O61278 placed lines=TEA-0001x1 reserved warehouse=WH-BJ-02
+2026-12-03T03:52:27.907Z INFO  [web-2] order O61279 placed lines=TEA-0001x2 reserved warehouse=WH-CD-03
+2026-12-03T03:52:31.332Z INFO  [web-2] order O61280 placed lines=CUP-0004x4 reserved warehouse=WH-SZ-01
+2026-12-03T03:52:52.456Z INFO  [worker-1] order O61281 placed lines=TEA-0007x1 reserved warehouse=WH-BJ-02
+2026-12-03T03:53:17.244Z INFO  [worker-1] GET /api/items/POT-0001 200 5ms
+2026-12-03T03:53:28.115Z INFO  [worker-1] GET /api/items/POT-0003 200 31ms
+2026-12-03T03:53:29.605Z DEBUG [worker-1] heartbeat queue_depth=1
+2026-12-03T03:53:30.750Z INFO  [web-2] GET /api/items/SET-0002 200 42ms
+2026-12-03T03:53:56.078Z INFO  [worker-1] order O61282 placed lines=CUP-0001x1 reserved warehouse=WH-SZ-01
+2026-12-03T03:54:00.265Z INFO  [web-2] order O61255 cancelled from=paid released=no refund=queued
+2026-12-03T03:54:00.858Z INFO  [web-1] order O61283 placed lines=SET-0002x4 reserved warehouse=WH-CD-03
+2026-12-03T03:54:23.058Z INFO  [web-2] GET /api/items/TEA-0001 200 23ms
+2026-12-03T03:54:38.974Z INFO  [worker-1] order O61284 placed lines=SET-0002x1 reserved warehouse=WH-SZ-01
+2026-12-03T03:54:44.389Z INFO  [web-1] GET /api/items/CUP-0001 200 15ms
+2026-12-03T03:55:05.347Z DEBUG [web-1] heartbeat queue_depth=17
+2026-12-03T03:55:37.484Z INFO  [web-2] order O61285 placed lines=TEA-0001x4 reserved warehouse=WH-SZ-01
+2026-12-03T03:55:59.405Z INFO  [web-1] GET /api/items/CUP-0004 200 8ms
+2026-12-03T03:56:13.837Z DEBUG [web-2] heartbeat queue_depth=9
+2026-12-03T03:56:19.440Z INFO  [web-1] order O61272 cancelled from=paid released=no refund=queued
+2026-12-03T03:56:53.597Z INFO  [web-2] GET /api/items/TEA-0002 200 41ms
+2026-12-03T03:56:54.658Z INFO  [worker-1] order O61286 placed lines=CUP-0001x1 reserved warehouse=WH-CD-03
+2026-12-03T03:57:22.087Z INFO  [web-1] order O61286 cancelled from=placed released=yes
+2026-12-03T03:57:29.501Z INFO  [web-1] order O61263 cancelled from=placed released=yes
+2026-12-03T03:57:37.081Z INFO  [web-2] order O61287 placed lines=TEA-0002x2 reserved warehouse=WH-BJ-02
+2026-12-03T03:57:54.963Z INFO  [worker-1] order O61284 cancelled from=paid released=no refund=queued
+2026-12-03T03:58:08.770Z INFO  [web-1] order O61288 placed lines=SET-0002x2 reserved warehouse=WH-CD-03
+2026-12-03T03:58:22.733Z INFO  [web-1] GET /api/items/TEA-0001 200 6ms
+2026-12-03T03:58:51.898Z INFO  [web-2] GET /api/items/TEA-0002 200 35ms
+2026-12-03T03:59:07.213Z INFO  [web-1] order O61279 cancelled from=paid released=no refund=queued
+2026-12-03T03:59:32.656Z INFO  [web-1] order O61289 placed lines=TEA-0002x1 reserved warehouse=WH-CD-03
+2026-12-03T04:00:05.234Z INFO  [web-1] order O61290 placed lines=POT-0001x1 reserved warehouse=WH-BJ-02
+2026-12-03T04:00:14.096Z DEBUG [worker-1] heartbeat queue_depth=2
+2026-12-03T04:00:34.240Z INFO  [web-1] order O61274 cancelled from=placed released=yes
+2026-12-03T04:00:46.716Z INFO  [web-1] order O61276 cancelled from=placed released=yes
+2026-12-03T04:01:05.774Z INFO  [worker-1] GET /api/items/TEA-0007 200 5ms
+2026-12-03T04:01:38.361Z INFO  [web-1] GET /api/items/TEA-0002 200 41ms
+2026-12-03T04:02:01.560Z DEBUG [web-1] heartbeat queue_depth=16
+2026-12-03T04:02:07.466Z INFO  [web-1] order O61267 cancelled from=paid released=no refund=queued
+2026-12-03T04:02:23.389Z INFO  [worker-1] order O61277 cancelled from=placed released=yes
+2026-12-03T04:02:29.064Z INFO  [worker-1] order O61291 placed lines=POT-0003x1 reserved warehouse=WH-SZ-01
+2026-12-03T04:02:54.478Z INFO  [worker-1] order O61266 cancelled from=paid released=no refund=queued
+2026-12-03T04:03:10.675Z INFO  [web-2] order O61292 placed lines=CUP-0004x1 reserved warehouse=WH-CD-03
+2026-12-03T04:03:27.943Z DEBUG [worker-1] heartbeat queue_depth=9
+2026-12-03T04:03:55.352Z DEBUG [web-1] heartbeat queue_depth=11
+2026-12-03T04:04:22.046Z INFO  [web-1] GET /api/items/TEA-0002 200 8ms
+2026-12-03T04:04:38.997Z INFO  [web-2] order O61293 placed lines=POT-0003x2 reserved warehouse=WH-CD-03
+2026-12-03T04:04:54.222Z INFO  [web-2] GET /api/items/TEA-0001 200 7ms
+2026-12-03T04:05:20.471Z INFO  [worker-1] order O61270 cancelled from=paid released=no refund=queued
+2026-12-03T04:05:21.877Z INFO  [web-1] GET /api/items/TEA-0001 200 34ms
+2026-12-03T04:05:23.573Z DEBUG [web-2] heartbeat queue_depth=15
+2026-12-03T04:05:43.950Z INFO  [web-1] GET /api/items/CUP-0004 200 21ms
+2026-12-03T04:06:10.809Z INFO  [worker-1] order O61294 placed lines=CUP-0004x3 reserved warehouse=WH-SZ-01
+2026-12-03T04:06:24.771Z INFO  [worker-1] order O61295 placed lines=SET-0002x3 reserved warehouse=WH-BJ-02
+2026-12-03T04:06:58.239Z INFO  [web-1] order O61296 placed lines=TEA-0002x3 reserved warehouse=WH-BJ-02
+2026-12-03T04:07:06.353Z INFO  [web-2] GET /api/items/SET-0002 200 9ms
+2026-12-03T04:07:22.873Z INFO  [worker-1] GET /api/items/TEA-0001 200 31ms
+2026-12-03T04:07:32.664Z INFO  [worker-1] GET /api/items/SET-0002 200 34ms
+2026-12-03T04:07:38.358Z DEBUG [web-2] heartbeat queue_depth=7
+2026-12-03T04:08:02.889Z INFO  [web-1] order O61290 cancelled from=paid released=no refund=queued
+2026-12-03T04:08:24.749Z INFO  [web-1] order O61291 cancelled from=placed released=yes
+2026-12-03T04:08:48.293Z DEBUG [web-1] heartbeat queue_depth=19
+2026-12-03T04:09:10.568Z INFO  [web-1] order O61295 cancelled from=placed released=yes
+2026-12-03T04:09:20.989Z DEBUG [web-1] heartbeat queue_depth=11
+2026-12-03T04:09:44.573Z INFO  [web-1] order O61293 cancelled from=placed released=yes
+2026-12-03T04:10:01.900Z DEBUG [web-1] heartbeat queue_depth=6
+2026-12-03T04:10:33.837Z INFO  [web-2] order O61297 placed lines=POT-0001x1 reserved warehouse=WH-SZ-01
+2026-12-03T04:10:43.832Z INFO  [web-1] order O61298 placed lines=POT-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T04:10:52.570Z INFO  [web-1] order O61271 cancelled from=paid released=no refund=queued
+2026-12-03T04:11:24.424Z INFO  [web-2] GET /api/items/TEA-0002 200 23ms
+2026-12-03T04:11:48.724Z INFO  [web-2] GET /api/items/TEA-0001 200 17ms
+2026-12-03T04:12:21.868Z INFO  [web-1] order O61299 placed lines=SET-0002x3 reserved warehouse=WH-CD-03
+2026-12-03T04:12:29.272Z INFO  [web-2] order O61300 placed lines=POT-0003x2 reserved warehouse=WH-BJ-02
+2026-12-03T04:12:47.084Z DEBUG [web-1] heartbeat queue_depth=6
+2026-12-03T04:13:09.074Z INFO  [web-2] GET /api/items/TEA-0001 200 40ms
+2026-12-03T04:13:32.585Z INFO  [worker-1] GET /api/items/CUP-0004 200 9ms
+2026-12-03T04:13:52.008Z INFO  [web-2] GET /api/items/POT-0001 200 38ms
+2026-12-03T04:13:57.137Z DEBUG [web-1] heartbeat queue_depth=6
+2026-12-03T04:14:11.498Z DEBUG [web-2] heartbeat queue_depth=16
+2026-12-03T04:14:37.134Z INFO  [web-2] order O61301 placed lines=TEA-0002x2 reserved warehouse=WH-CD-03
+2026-12-03T04:15:03.068Z INFO  [worker-1] GET /api/items/POT-0003 200 27ms
+2026-12-03T04:15:06.266Z INFO  [web-1] order O61302 placed lines=POT-0003x3 reserved warehouse=WH-BJ-02
+2026-12-03T04:15:39.429Z DEBUG [web-1] heartbeat queue_depth=4
+2026-12-03T04:15:53.155Z INFO  [web-2] GET /api/items/TEA-0001 200 27ms
+2026-12-03T04:16:00.437Z INFO  [worker-1] order O61292 cancelled from=paid released=no refund=queued
+2026-12-03T04:16:01.591Z INFO  [worker-1] GET /api/items/SET-0002 200 6ms
+2026-12-03T04:16:27.786Z INFO  [worker-1] order O61292 cancelled from=placed released=yes
+2026-12-03T04:16:31.198Z DEBUG [web-2] heartbeat queue_depth=15
+2026-12-03T04:16:35.695Z INFO  [worker-1] order O61293 cancelled from=paid released=no refund=queued
+2026-12-03T04:16:48.996Z INFO  [web-1] GET /api/items/CUP-0004 200 40ms
+2026-12-03T04:16:56.000Z DEBUG [web-1] heartbeat queue_depth=15
+2026-12-03T04:17:22.750Z DEBUG [web-1] heartbeat queue_depth=16
+2026-12-03T04:17:54.853Z INFO  [web-1] order O61303 placed lines=SET-0002x1 reserved warehouse=WH-BJ-02
+2026-12-03T04:18:27.767Z INFO  [web-2] GET /api/items/SET-0002 200 9ms
+2026-12-03T04:18:28.150Z INFO  [web-1] order O61304 placed lines=TEA-0001x1 reserved warehouse=WH-SZ-01
+2026-12-03T04:18:35.056Z DEBUG [web-1] heartbeat queue_depth=16
+2026-12-03T04:19:07.782Z INFO  [web-1] order O61305 placed lines=TEA-0001x1 reserved warehouse=WH-CD-03
+2026-12-03T04:19:41.003Z INFO  [worker-1] order O61306 placed lines=CUP-0004x2 reserved warehouse=WH-SZ-01
+2026-12-03T04:19:51.565Z INFO  [worker-1] order O61307 placed lines=CUP-0001x2 reserved warehouse=WH-SZ-01
+2026-12-03T04:20:20.650Z DEBUG [worker-1] heartbeat queue_depth=9
+2026-12-03T04:20:21.655Z INFO  [worker-1] order O61308 placed lines=TEA-0007x3 reserved warehouse=WH-SZ-01
+2026-12-03T04:20:22.291Z INFO  [worker-1] order O61309 placed lines=TEA-0001x1 reserved warehouse=WH-CD-03
+2026-12-03T04:20:28.311Z DEBUG [web-1] heartbeat queue_depth=14
+2026-12-03T04:21:01.433Z DEBUG [worker-1] heartbeat queue_depth=0
+2026-12-03T04:21:35.123Z INFO  [web-2] order O61310 placed lines=SET-0002x4 reserved warehouse=WH-SZ-01
+2026-12-03T04:21:47.490Z INFO  [web-1] order O61287 cancelled from=placed released=yes
+2026-12-03T04:21:53.109Z INFO  [web-2] GET /api/items/TEA-0002 200 16ms
+2026-12-03T04:21:59.924Z INFO  [worker-1] order O61311 placed lines=POT-0003x2 reserved warehouse=WH-BJ-02
+2026-12-03T04:22:05.428Z DEBUG [web-2] heartbeat queue_depth=1
+2026-12-03T04:22:34.583Z INFO  [web-2] order O61302 cancelled from=placed released=yes
+2026-12-03T04:22:56.050Z INFO  [web-1] GET /api/items/POT-0001 200 11ms
+2026-12-03T04:23:05.007Z INFO  [worker-1] GET /api/items/TEA-0001 200 23ms
+2026-12-03T04:23:25.874Z DEBUG [web-1] heartbeat queue_depth=15
+2026-12-03T04:23:50.126Z INFO  [web-2] order O61312 placed lines=TEA-0002x4 reserved warehouse=WH-CD-03
+2026-12-03T04:24:02.878Z INFO  [web-1] order O61313 placed lines=SET-0002x2 reserved warehouse=WH-SZ-01
+2026-12-03T04:24:20.805Z INFO  [web-2] GET /api/items/TEA-0007 200 10ms
+2026-12-03T04:24:53.577Z INFO  [web-2] order O61314 placed lines=TEA-0002x1 reserved warehouse=WH-BJ-02
+2026-12-03T04:25:18.646Z INFO  [worker-1] order O61305 cancelled from=placed released=yes
+2026-12-03T04:25:49.051Z DEBUG [web-1] heartbeat queue_depth=17
+2026-12-03T04:25:49.581Z INFO  [web-2] order O61315 placed lines=TEA-0007x1 reserved warehouse=WH-CD-03
+2026-12-03T04:25:53.227Z INFO  [worker-1] order O61316 placed lines=CUP-0001x1 reserved warehouse=WH-CD-03
+2026-12-03T04:26:03.972Z INFO  [worker-1] order O61317 placed lines=TEA-0007x1 reserved warehouse=WH-CD-03
+2026-12-03T04:26:17.107Z DEBUG [web-2] heartbeat queue_depth=5
+2026-12-03T04:26:51.677Z INFO  [worker-1] GET /api/items/SET-0002 200 41ms
+2026-12-03T04:26:56.788Z INFO  [web-1] order O61318 placed lines=CUP-0004x2 reserved warehouse=WH-CD-03
+2026-12-03T04:27:02.596Z DEBUG [worker-1] heartbeat queue_depth=17
+2026-12-03T04:27:10.086Z INFO  [worker-1] order O61319 placed lines=SET-0002x3 reserved warehouse=WH-BJ-02
+2026-12-03T04:27:12.295Z INFO  [worker-1] order O61290 cancelled from=placed released=yes
+2026-12-03T04:27:26.261Z INFO  [worker-1] order O61300 cancelled from=paid released=no refund=queued
+2026-12-03T04:27:50.089Z DEBUG [worker-1] heartbeat queue_depth=0
+2026-12-03T04:28:22.010Z INFO  [worker-1] order O61320 placed lines=POT-0003x2 reserved warehouse=WH-SZ-01
+2026-12-03T04:28:41.202Z DEBUG [web-1] heartbeat queue_depth=11
+2026-12-03T04:28:52.080Z INFO  [web-1] GET /api/items/POT-0003 200 21ms
+2026-12-03T04:29:12.985Z INFO  [worker-1] order O61291 cancelled from=paid released=no refund=queued
+2026-12-03T04:29:34.775Z INFO  [web-1] GET /api/items/TEA-0007 200 4ms
+2026-12-03T04:29:49.014Z INFO  [worker-1] order O61321 placed lines=POT-0003x2 reserved warehouse=WH-CD-03
+2026-12-03T04:30:11.007Z INFO  [worker-1] order O61322 placed lines=TEA-0001x2 reserved warehouse=WH-BJ-02
+2026-12-03T04:30:23.582Z DEBUG [web-2] heartbeat queue_depth=2
+2026-12-03T04:30:57.109Z INFO  [web-2] order O61295 cancelled from=placed released=yes
+2026-12-03T04:31:13.870Z DEBUG [web-2] heartbeat queue_depth=3
+2026-12-03T04:31:26.207Z INFO  [web-2] order O61295 cancelled from=paid released=no refund=queued
+2026-12-03T04:31:27.896Z INFO  [web-1] order O61314 cancelled from=paid released=no refund=queued
+2026-12-03T04:32:01.373Z INFO  [web-2] order O61323 placed lines=SET-0002x2 reserved warehouse=WH-SZ-01
+2026-12-03T04:32:26.286Z INFO  [worker-1] order O61324 placed lines=CUP-0001x2 reserved warehouse=WH-CD-03
+2026-12-03T04:32:34.392Z INFO  [web-2] order O61325 placed lines=SET-0002x1 reserved warehouse=WH-BJ-02
+2026-12-03T04:33:07.668Z DEBUG [web-2] heartbeat queue_depth=1
+2026-12-03T04:33:13.255Z DEBUG [web-1] heartbeat queue_depth=7
+2026-12-03T04:33:47.531Z INFO  [web-1] order O61326 placed lines=TEA-0002x3 reserved warehouse=WH-CD-03
+2026-12-03T04:33:52.321Z WARN  [worker-1] stock audit TEA-0007@WH-BJ-02 reserved=12 open_orders_reserving=0 mismatch
+2026-12-03T04:34:21.766Z DEBUG [worker-1] heartbeat queue_depth=2
+2026-12-03T04:34:28.999Z INFO  [worker-1] order O61300 cancelled from=placed released=yes
+2026-12-03T04:34:31.462Z INFO  [web-1] order O61327 placed lines=TEA-0002x1 reserved warehouse=WH-SZ-01
+2026-12-03T04:34:43.052Z INFO  [worker-1] order O61317 cancelled from=placed released=yes
+2026-12-03T04:35:11.613Z INFO  [web-1] order O61328 placed lines=SET-0002x3 reserved warehouse=WH-SZ-01
+2026-12-03T04:35:12.136Z INFO  [worker-1] GET /api/items/TEA-0002 200 17ms
+2026-12-03T04:35:15.154Z INFO  [web-1] order O61321 cancelled from=paid released=no refund=queued
+2026-12-03T04:35:40.401Z INFO  [worker-1] GET /api/items/CUP-0001 200 17ms
+2026-12-03T04:36:07.872Z DEBUG [web-1] heartbeat queue_depth=12
+2026-12-03T04:36:25.713Z INFO  [web-2] order O61309 cancelled from=paid released=no refund=queued
+2026-12-03T04:36:43.363Z INFO  [worker-1] order O61315 cancelled from=placed released=yes
+2026-12-03T04:36:57.483Z INFO  [worker-1] GET /api/items/POT-0003 200 34ms
+2026-12-03T04:37:12.492Z INFO  [web-2] order O61300 cancelled from=placed released=yes
+2026-12-03T04:37:21.280Z DEBUG [web-2] heartbeat queue_depth=9
+2026-12-03T04:37:47.668Z DEBUG [worker-1] heartbeat queue_depth=0
+2026-12-03T04:38:19.960Z INFO  [worker-1] order O61329 placed lines=TEA-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T04:38:47.540Z INFO  [web-1] order O61330 placed lines=SET-0002x3 reserved warehouse=WH-SZ-01
+2026-12-03T04:39:13.501Z INFO  [worker-1] GET /api/items/TEA-0007 200 28ms
+2026-12-03T04:39:42.360Z INFO  [web-1] GET /api/items/TEA-0007 200 41ms
+2026-12-03T04:40:12.931Z INFO  [web-1] order O61331 placed lines=TEA-0002x2 reserved warehouse=WH-CD-03
+2026-12-03T04:40:19.570Z INFO  [worker-1] order O61332 placed lines=TEA-0001x1 reserved warehouse=WH-CD-03
+2026-12-03T04:40:42.158Z DEBUG [web-2] heartbeat queue_depth=18
+2026-12-03T04:41:16.063Z WARN  [worker-1] stock audit POT-0001@WH-BJ-02 reserved=10 open_orders_reserving=1 mismatch
+2026-12-03T04:41:27.014Z INFO  [web-2] GET /api/items/POT-0001 200 18ms
+2026-12-03T04:41:35.743Z WARN  [worker-1] stock audit TEA-0007@WH-SZ-01 reserved=9 open_orders_reserving=2 mismatch
+2026-12-03T04:41:45.743Z INFO  [worker-1] GET /api/items/SET-0002 200 38ms
+2026-12-03T04:41:59.856Z INFO  [web-1] order O61333 placed lines=CUP-0001x1 reserved warehouse=WH-BJ-02
+2026-12-03T04:42:30.248Z INFO  [web-2] GET /api/items/TEA-0001 200 37ms
+2026-12-03T04:42:33.879Z INFO  [web-1] order O61334 placed lines=TEA-0007x4 reserved warehouse=WH-BJ-02
+2026-12-03T04:42:59.177Z DEBUG [worker-1] heartbeat queue_depth=13
+2026-12-03T04:43:22.396Z INFO  [worker-1] GET /api/items/TEA-0007 200 22ms
+2026-12-03T04:43:30.960Z DEBUG [worker-1] heartbeat queue_depth=7
+2026-12-03T04:43:57.256Z INFO  [web-1] order O61335 placed lines=POT-0001x3 reserved warehouse=WH-BJ-02
+2026-12-03T04:44:20.150Z INFO  [worker-1] order O61336 placed lines=CUP-0004x1 reserved warehouse=WH-CD-03
+2026-12-03T04:44:45.276Z DEBUG [worker-1] heartbeat queue_depth=14
+2026-12-03T04:44:49.844Z INFO  [web-1] GET /api/items/TEA-0001 200 12ms
+2026-12-03T04:44:59.027Z INFO  [web-1] order O61337 placed lines=CUP-0004x2 reserved warehouse=WH-BJ-02
+2026-12-03T04:45:24.378Z INFO  [worker-1] order O61329 cancelled from=placed released=yes
+2026-12-03T04:45:49.957Z INFO  [worker-1] order O61338 placed lines=POT-0003x3 reserved warehouse=WH-BJ-02
+2026-12-03T04:46:07.371Z INFO  [web-1] GET /api/items/CUP-0004 200 22ms
+2026-12-03T04:46:20.974Z INFO  [worker-1] order O61339 placed lines=SET-0002x3 reserved warehouse=WH-SZ-01
+2026-12-03T04:46:40.088Z INFO  [worker-1] order O61340 placed lines=TEA-0002x1 reserved warehouse=WH-CD-03
+2026-12-03T04:46:51.003Z INFO  [worker-1] order O61341 placed lines=TEA-0002x3 reserved warehouse=WH-SZ-01
+2026-12-03T04:47:24.883Z INFO  [worker-1] GET /api/items/TEA-0007 200 24ms
+2026-12-03T04:47:57.032Z INFO  [web-1] order O61342 placed lines=TEA-0002x2 reserved warehouse=WH-SZ-01
+2026-12-03T04:48:07.808Z INFO  [web-2] order O61343 placed lines=TEA-0002x2 reserved warehouse=WH-BJ-02
+2026-12-03T04:48:20.259Z INFO  [worker-1] GET /api/items/TEA-0002 200 29ms
+2026-12-03T04:48:44.123Z INFO  [web-2] order O61321 cancelled from=placed released=yes
+2026-12-03T04:48:56.675Z INFO  [web-2] order O61344 placed lines=SET-0002x2 reserved warehouse=WH-CD-03
+2026-12-03T04:49:03.742Z INFO  [web-1] order O61344 cancelled from=paid released=no refund=queued
+2026-12-03T04:49:13.951Z INFO  [web-2] order O61345 placed lines=CUP-0004x3 reserved warehouse=WH-SZ-01
+2026-12-03T04:49:34.989Z INFO  [web-1] order O61346 placed lines=CUP-0001x4 reserved warehouse=WH-BJ-02
+2026-12-03T04:49:44.082Z INFO  [web-1] GET /api/items/TEA-0001 200 6ms
+2026-12-03T04:49:45.918Z INFO  [web-2] order O61325 cancelled from=placed released=yes
+2026-12-03T04:49:50.145Z INFO  [web-1] order O61339 cancelled from=placed released=yes
+2026-12-03T04:50:05.021Z INFO  [web-1] order O61347 placed lines=TEA-0001x2 reserved warehouse=WH-CD-03
+2026-12-03T04:50:17.167Z INFO  [web-1] order O61336 cancelled from=placed released=yes
+2026-12-03T04:50:20.539Z INFO  [web-1] GET /api/items/CUP-0004 200 21ms
+2026-12-03T04:50:42.072Z INFO  [web-1] order O61348 placed lines=SET-0002x3 reserved warehouse=WH-CD-03
+2026-12-03T04:50:50.857Z INFO  [web-1] GET /api/items/TEA-0007 200 11ms
+2026-12-03T04:51:25.476Z INFO  [web-1] order O61349 placed lines=POT-0001x1 reserved warehouse=WH-SZ-01
+2026-12-03T04:51:28.660Z INFO  [web-1] order O61350 placed lines=CUP-0001x2 reserved warehouse=WH-CD-03
+2026-12-03T04:51:51.693Z DEBUG [worker-1] heartbeat queue_depth=15
+2026-12-03T04:52:00.307Z INFO  [web-1] GET /api/items/CUP-0001 200 20ms
+2026-12-03T04:52:10.536Z INFO  [worker-1] GET /api/items/TEA-0001 200 24ms
+2026-12-03T04:52:22.168Z INFO  [web-1] order O61342 cancelled from=paid released=no refund=queued
+2026-12-03T04:52:32.007Z INFO  [web-1] order O61338 cancelled from=paid released=no refund=queued
+2026-12-03T04:53:01.780Z INFO  [web-2] GET /api/items/POT-0003 200 5ms
+2026-12-03T04:53:18.888Z INFO  [web-1] order O61340 cancelled from=placed released=yes
+2026-12-03T04:53:49.625Z INFO  [worker-1] GET /api/items/SET-0002 200 30ms
+2026-12-03T04:54:09.340Z INFO  [web-1] GET /api/items/TEA-0002 200 11ms
+2026-12-03T04:54:10.248Z INFO  [web-2] order O61351 placed lines=SET-0002x3 reserved warehouse=WH-CD-03
+2026-12-03T04:54:22.587Z INFO  [web-1] order O61352 placed lines=CUP-0004x1 reserved warehouse=WH-BJ-02
+2026-12-03T04:54:54.204Z INFO  [web-1] order O61326 cancelled from=placed released=yes
+2026-12-03T04:55:01.959Z DEBUG [web-1] heartbeat queue_depth=7
+2026-12-03T04:55:16.334Z DEBUG [web-2] heartbeat queue_depth=15
+2026-12-03T04:55:39.790Z WARN  [worker-1] stock audit CUP-0004@WH-SZ-01 reserved=4 open_orders_reserving=2 mismatch
+2026-12-03T04:56:00.719Z DEBUG [web-2] heartbeat queue_depth=12
+2026-12-03T04:56:05.792Z INFO  [web-2] order O61339 cancelled from=placed released=yes
+2026-12-03T04:56:12.585Z INFO  [worker-1] order O61353 placed lines=SET-0002x4 reserved warehouse=WH-CD-03
+2026-12-03T04:56:15.059Z DEBUG [web-1] heartbeat queue_depth=5
+2026-12-03T04:56:35.718Z INFO  [worker-1] order O61354 placed lines=CUP-0001x3 reserved warehouse=WH-CD-03
+2026-12-03T04:57:03.880Z DEBUG [worker-1] heartbeat queue_depth=16
+2026-12-03T04:57:26.282Z INFO  [web-1] GET /api/items/TEA-0002 200 30ms
+2026-12-03T04:57:28.798Z INFO  [web-1] GET /api/items/POT-0001 200 22ms
+2026-12-03T04:57:55.016Z INFO  [worker-1] order O61355 placed lines=SET-0002x1 reserved warehouse=WH-BJ-02
+2026-12-03T04:58:12.776Z INFO  [web-2] order O61356 placed lines=POT-0003x1 reserved warehouse=WH-BJ-02
+2026-12-03T04:58:40.139Z INFO  [worker-1] GET /api/items/SET-0002 200 22ms
+2026-12-03T04:59:08.040Z INFO  [web-1] GET /api/items/TEA-0002 200 30ms
+2026-12-03T04:59:14.089Z INFO  [worker-1] order O61357 placed lines=CUP-0001x1 reserved warehouse=WH-SZ-01
+2026-12-03T04:59:24.643Z INFO  [web-1] order O61358 placed lines=CUP-0004x3 reserved warehouse=WH-SZ-01
+2026-12-03T04:59:31.344Z INFO  [worker-1] order O61359 placed lines=CUP-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T04:59:40.871Z WARN  [worker-1] stock audit TEA-0001@WH-SZ-01 reserved=9 open_orders_reserving=2 mismatch
+2026-12-03T04:59:54.663Z INFO  [worker-1] order O61332 cancelled from=placed released=yes
+2026-12-03T05:00:10.394Z INFO  [web-1] GET /api/items/SET-0002 200 41ms
+2026-12-03T05:00:13.736Z DEBUG [worker-1] heartbeat queue_depth=7
+2026-12-03T05:00:19.873Z INFO  [web-2] order O61360 placed lines=CUP-0004x1 reserved warehouse=WH-SZ-01
+2026-12-03T05:00:26.985Z INFO  [web-2] order O61361 placed lines=CUP-0001x1 reserved warehouse=WH-SZ-01
+2026-12-03T05:00:51.872Z INFO  [web-2] order O61357 cancelled from=paid released=no refund=queued
+2026-12-03T05:01:00.110Z INFO  [web-1] order O61341 cancelled from=placed released=yes
+2026-12-03T05:01:04.116Z INFO  [web-1] order O61362 placed lines=TEA-0007x3 reserved warehouse=WH-SZ-01
+2026-12-03T05:01:14.663Z DEBUG [worker-1] heartbeat queue_depth=14
+2026-12-03T05:01:21.708Z INFO  [web-2] order O61363 placed lines=TEA-0007x4 reserved warehouse=WH-BJ-02
+2026-12-03T05:01:48.321Z INFO  [web-1] order O61364 placed lines=TEA-0001x1 reserved warehouse=WH-BJ-02
+2026-12-03T05:02:03.006Z INFO  [web-2] GET /api/items/TEA-0002 200 16ms
+2026-12-03T05:02:33.312Z INFO  [worker-1] order O61365 placed lines=TEA-0001x3 reserved warehouse=WH-CD-03
+2026-12-03T05:03:02.734Z INFO  [web-1] GET /api/items/TEA-0001 200 42ms
+2026-12-03T05:03:20.125Z INFO  [web-1] order O61366 placed lines=POT-0001x2 reserved warehouse=WH-BJ-02
+2026-12-03T05:03:50.443Z INFO  [worker-1] GET /api/items/TEA-0007 200 41ms
+2026-12-03T05:04:04.117Z INFO  [web-1] order O61367 placed lines=CUP-0004x1 reserved warehouse=WH-BJ-02
+2026-12-03T05:04:20.893Z INFO  [web-2] order O61368 placed lines=CUP-0001x3 reserved warehouse=WH-CD-03
+2026-12-03T05:04:44.622Z INFO  [worker-1] order O61369 placed lines=TEA-0002x2 reserved warehouse=WH-SZ-01
+2026-12-03T05:05:09.154Z INFO  [worker-1] order O61370 placed lines=TEA-0007x4 reserved warehouse=WH-SZ-01
+2026-12-03T05:05:18.278Z INFO  [web-2] GET /api/items/CUP-0004 200 11ms
+2026-12-03T05:05:23.478Z INFO  [web-1] order O61364 cancelled from=placed released=yes
+2026-12-03T05:05:43.948Z INFO  [worker-1] GET /api/items/POT-0003 200 17ms
+2026-12-03T05:05:45.194Z INFO  [web-2] order O61371 placed lines=POT-0001x2 reserved warehouse=WH-SZ-01
+2026-12-03T05:05:57.892Z INFO  [worker-1] order O61372 placed lines=TEA-0007x2 reserved warehouse=WH-CD-03
+2026-12-03T05:06:00.908Z INFO  [web-2] order O61373 placed lines=TEA-0007x3 reserved warehouse=WH-SZ-01
+2026-12-03T05:06:17.988Z INFO  [web-2] order O61364 cancelled from=placed released=yes
+2026-12-03T05:06:46.934Z DEBUG [web-2] heartbeat queue_depth=17
+2026-12-03T05:07:08.305Z INFO  [worker-1] GET /api/items/TEA-0007 200 26ms
+2026-12-03T05:07:34.823Z INFO  [worker-1] GET /api/items/POT-0003 200 24ms
+2026-12-03T05:07:36.704Z INFO  [worker-1] GET /api/items/POT-0001 200 19ms
+2026-12-03T05:08:03.984Z INFO  [worker-1] order O61374 placed lines=POT-0003x4 reserved warehouse=WH-SZ-01
+2026-12-03T05:08:26.732Z INFO  [web-1] GET /api/items/CUP-0001 200 24ms
+2026-12-03T05:08:44.625Z INFO  [web-2] order O61349 cancelled from=placed released=yes
+2026-12-03T05:08:48.634Z DEBUG [web-1] heartbeat queue_depth=12
+2026-12-03T05:08:49.809Z DEBUG [web-1] heartbeat queue_depth=8
+2026-12-03T05:09:10.148Z INFO  [web-2] order O61375 placed lines=POT-0003x1 reserved warehouse=WH-CD-03
+2026-12-03T05:09:43.657Z INFO  [worker-1] order O61376 placed lines=POT-0003x4 reserved warehouse=WH-CD-03
+2026-12-03T05:10:07.039Z INFO  [web-2] order O61368 cancelled from=placed released=yes
+2026-12-03T05:10:20.688Z INFO  [web-2] order O61369 cancelled from=placed released=yes
+2026-12-03T05:10:31.682Z INFO  [web-2] GET /api/items/TEA-0001 200 19ms
+2026-12-03T05:10:33.534Z INFO  [web-1] order O61360 cancelled from=placed released=yes
+2026-12-03T05:10:39.447Z INFO  [web-1] order O61377 placed lines=POT-0001x1 reserved warehouse=WH-CD-03
+2026-12-03T05:10:51.135Z INFO  [worker-1] order O61378 placed lines=SET-0002x2 reserved warehouse=WH-SZ-01
+2026-12-03T05:11:12.612Z INFO  [worker-1] order O61350 cancelled from=placed released=yes
+2026-12-03T05:11:13.482Z INFO  [worker-1] order O61352 cancelled from=paid released=no refund=queued
+2026-12-03T05:11:30.722Z INFO  [web-2] order O61379 placed lines=CUP-0001x4 reserved warehouse=WH-CD-03
+2026-12-03T05:11:31.554Z INFO  [web-2] GET /api/items/CUP-0004 200 34ms
+2026-12-03T05:11:41.279Z INFO  [worker-1] GET /api/items/TEA-0007 200 36ms
+2026-12-03T05:11:49.096Z INFO  [web-2] GET /api/items/TEA-0001 200 25ms
+2026-12-03T05:12:12.472Z DEBUG [web-1] heartbeat queue_depth=10
+2026-12-03T05:12:17.075Z INFO  [web-2] order O61380 placed lines=TEA-0002x4 reserved warehouse=WH-BJ-02
+2026-12-03T05:12:28.737Z DEBUG [web-1] heartbeat queue_depth=19
+2026-12-03T05:12:45.049Z INFO  [worker-1] order O61381 placed lines=TEA-0002x3 reserved warehouse=WH-SZ-01
+2026-12-03T05:12:48.418Z DEBUG [worker-1] heartbeat queue_depth=8
+2026-12-03T05:13:03.933Z WARN  [worker-1] stock audit POT-0003@WH-SZ-01 reserved=14 open_orders_reserving=1 mismatch
+2026-12-03T05:13:13.583Z INFO  [web-2] order O61382 placed lines=SET-0002x3 reserved warehouse=WH-CD-03
+2026-12-03T05:13:45.633Z INFO  [web-1] GET /api/items/TEA-0002 200 34ms
+2026-12-03T05:13:55.538Z DEBUG [worker-1] heartbeat queue_depth=11
+2026-12-03T05:14:25.595Z INFO  [web-1] order O61383 placed lines=CUP-0004x1 reserved warehouse=WH-SZ-01
+2026-12-03T05:14:47.556Z INFO  [worker-1] GET /api/items/CUP-0001 200 17ms
+2026-12-03T05:15:04.644Z DEBUG [web-1] heartbeat queue_depth=5
+2026-12-03T05:15:18.350Z INFO  [web-2] order O61384 placed lines=TEA-0002x1 reserved warehouse=WH-BJ-02
+2026-12-03T05:15:21.234Z DEBUG [web-2] heartbeat queue_depth=9
+2026-12-03T05:15:39.185Z DEBUG [worker-1] heartbeat queue_depth=10
+2026-12-03T05:15:43.844Z INFO  [web-1] order O61385 placed lines=CUP-0004x3 reserved warehouse=WH-BJ-02
+2026-12-03T05:15:58.214Z INFO  [worker-1] order O61386 placed lines=CUP-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T05:16:09.344Z INFO  [web-1] order O61387 placed lines=CUP-0004x4 reserved warehouse=WH-SZ-01
+2026-12-03T05:16:13.496Z INFO  [worker-1] order O61388 placed lines=TEA-0001x1 reserved warehouse=WH-SZ-01
+2026-12-03T05:16:16.760Z INFO  [web-2] order O61377 cancelled from=paid released=no refund=queued
+2026-12-03T05:16:28.724Z DEBUG [web-2] heartbeat queue_depth=3
+2026-12-03T05:16:56.260Z INFO  [web-2] GET /api/items/SET-0002 200 14ms
+2026-12-03T05:17:21.639Z WARN  [worker-1] stock audit TEA-0001@WH-BJ-02 reserved=7 open_orders_reserving=0 mismatch
+2026-12-03T05:17:55.878Z INFO  [web-1] order O61389 placed lines=CUP-0004x4 reserved warehouse=WH-BJ-02
+2026-12-03T05:17:58.646Z INFO  [web-2] GET /api/items/TEA-0002 200 22ms
+2026-12-03T05:18:20.062Z INFO  [worker-1] order O61390 placed lines=TEA-0002x4 reserved warehouse=WH-CD-03
+2026-12-03T05:18:40.209Z INFO  [web-1] order O61391 placed lines=POT-0001x1 reserved warehouse=WH-BJ-02
+2026-12-03T05:18:47.466Z INFO  [web-1] order O61374 cancelled from=placed released=yes
+2026-12-03T05:19:07.687Z INFO  [web-2] order O61392 placed lines=CUP-0001x1 reserved warehouse=WH-SZ-01
+2026-12-03T05:19:10.393Z INFO  [worker-1] order O61393 placed lines=TEA-0007x4 reserved warehouse=WH-CD-03
+2026-12-03T05:19:30.510Z INFO  [worker-1] GET /api/items/TEA-0007 200 40ms
+2026-12-03T05:19:54.955Z DEBUG [web-1] heartbeat queue_depth=0
+2026-12-03T05:20:12.422Z INFO  [web-2] order O61394 placed lines=POT-0003x4 reserved warehouse=WH-BJ-02
+2026-12-03T05:20:30.216Z INFO  [worker-1] order O61395 placed lines=POT-0001x4 reserved warehouse=WH-SZ-01
+2026-12-03T05:20:50.554Z INFO  [worker-1] order O61396 placed lines=CUP-0001x2 reserved warehouse=WH-SZ-01
+2026-12-03T05:21:04.681Z INFO  [web-2] GET /api/items/CUP-0001 200 5ms
+2026-12-03T05:21:33.329Z INFO  [web-1] order O61397 placed lines=CUP-0001x4 reserved warehouse=WH-SZ-01
+2026-12-03T05:22:01.114Z DEBUG [worker-1] heartbeat queue_depth=13
+2026-12-03T05:22:22.098Z INFO  [worker-1] order O61398 placed lines=SET-0002x3 reserved warehouse=WH-BJ-02
+2026-12-03T05:22:49.570Z INFO  [web-2] order O61399 placed lines=CUP-0001x1 reserved warehouse=WH-BJ-02
+2026-12-03T05:23:16.144Z DEBUG [web-1] heartbeat queue_depth=5
+2026-12-03T05:23:46.335Z INFO  [worker-1] GET /api/items/SET-0002 200 42ms
+2026-12-03T05:23:54.562Z INFO  [web-2] order O61400 placed lines=POT-0003x4 reserved warehouse=WH-SZ-01
+2026-12-03T05:24:25.798Z INFO  [web-2] order O61391 cancelled from=paid released=no refund=queued
+2026-12-03T05:24:30.812Z INFO  [web-2] GET /api/items/TEA-0002 200 39ms
+2026-12-03T05:24:54.700Z INFO  [web-1] order O61401 placed lines=TEA-0002x4 reserved warehouse=WH-CD-03
+2026-12-03T05:25:01.849Z DEBUG [worker-1] heartbeat queue_depth=4
+2026-12-03T05:25:16.862Z INFO  [worker-1] order O61402 placed lines=TEA-0002x4 reserved warehouse=WH-SZ-01
+2026-12-03T05:25:46.613Z INFO  [web-2] order O61403 placed lines=POT-0001x2 reserved warehouse=WH-CD-03
+2026-12-03T05:26:10.433Z INFO  [worker-1] order O61404 placed lines=CUP-0001x2 reserved warehouse=WH-BJ-02
+2026-12-03T05:26:38.338Z INFO  [web-1] order O61382 cancelled from=placed released=yes
+2026-12-03T05:27:02.618Z INFO  [web-1] GET /api/items/POT-0001 200 20ms
+2026-12-03T05:27:06.974Z INFO  [worker-1] GET /api/items/CUP-0001 200 21ms
+2026-12-03T05:27:12.055Z INFO  [worker-1] GET /api/items/TEA-0001 200 37ms
+2026-12-03T05:27:27.283Z INFO  [worker-1] GET /api/items/SET-0002 200 5ms
+2026-12-03T05:27:35.429Z INFO  [web-2] order O61385 cancelled from=placed released=yes
+2026-12-03T05:28:00.530Z INFO  [worker-1] order O61398 cancelled from=placed released=yes
+2026-12-03T05:28:01.520Z DEBUG [web-2] heartbeat queue_depth=15
+2026-12-03T05:28:15.284Z INFO  [worker-1] GET /api/items/CUP-0001 200 18ms
+2026-12-03T05:28:20.038Z INFO  [worker-1] GET /api/items/TEA-0002 200 18ms
+2026-12-03T05:28:23.545Z INFO  [web-2] order O61405 placed lines=CUP-0004x3 reserved warehouse=WH-CD-03
+2026-12-03T05:28:48.649Z INFO  [worker-1] order O61392 cancelled from=paid released=no refund=queued
+2026-12-03T05:29:03.394Z WARN  [worker-1] stock audit CUP-0001@WH-SZ-01 reserved=10 open_orders_reserving=1 mismatch
+2026-12-03T05:29:25.851Z INFO  [web-2] order O61401 cancelled from=placed released=yes
+2026-12-03T05:29:31.872Z INFO  [web-1] order O61399 cancelled from=paid released=no refund=queued
+2026-12-03T05:29:57.624Z INFO  [web-1] GET /api/items/CUP-0001 200 35ms
+2026-12-03T05:30:12.891Z INFO  [web-2] order O61397 cancelled from=paid released=no refund=queued
+2026-12-03T05:30:26.553Z DEBUG [worker-1] heartbeat queue_depth=0
+2026-12-03T05:30:34.899Z INFO  [web-2] GET /api/items/POT-0001 200 25ms
+2026-12-03T05:30:56.174Z INFO  [web-2] order O61406 placed lines=SET-0002x1 reserved warehouse=WH-SZ-01
+2026-12-03T05:31:28.876Z INFO  [web-2] GET /api/items/CUP-0004 200 13ms
+2026-12-03T05:31:52.009Z INFO  [web-2] order O61393 cancelled from=placed released=yes
+2026-12-03T05:32:06.401Z WARN  [worker-1] stock audit CUP-0001@WH-BJ-02 reserved=13 open_orders_reserving=2 mismatch
+2026-12-03T05:32:40.888Z DEBUG [web-2] heartbeat queue_depth=19
+2026-12-03T05:33:03.091Z INFO  [worker-1] GET /api/items/TEA-0001 200 24ms
+2026-12-03T05:33:05.430Z INFO  [web-1] order O61407 placed lines=CUP-0004x3 reserved warehouse=WH-SZ-01
+2026-12-03T05:33:34.191Z INFO  [web-1] GET /api/items/POT-0001 200 40ms
+2026-12-03T05:34:07.640Z INFO  [web-2] GET /api/items/CUP-0001 200 26ms
+2026-12-03T05:34:34.163Z DEBUG [worker-1] heartbeat queue_depth=11
+2026-12-03T05:35:08.985Z INFO  [web-1] GET /api/items/TEA-0002 200 31ms
+2026-12-03T05:35:33.948Z DEBUG [web-2] heartbeat queue_depth=8
+2026-12-03T05:35:41.576Z INFO  [worker-1] order O61408 placed lines=POT-0001x4 reserved warehouse=WH-BJ-02
+2026-12-03T05:35:42.422Z DEBUG [worker-1] heartbeat queue_depth=14
+2026-12-03T05:35:54.891Z INFO  [web-1] order O61409 placed lines=TEA-0001x4 reserved warehouse=WH-SZ-01
+2026-12-03T05:36:14.945Z INFO  [worker-1] order O61403 cancelled from=placed released=yes
+2026-12-03T05:36:33.254Z INFO  [web-2] order O61410 placed lines=SET-0002x1 reserved warehouse=WH-SZ-01
+2026-12-03T05:36:57.002Z DEBUG [web-2] heartbeat queue_depth=11
+2026-12-03T05:37:07.471Z INFO  [web-2] order O61390 cancelled from=placed released=yes
+2026-12-03T05:37:08.882Z INFO  [web-1] order O61383 cancelled from=placed released=yes
+2026-12-03T05:37:16.783Z INFO  [web-1] order O61411 placed lines=CUP-0004x3 reserved warehouse=WH-SZ-01
+2026-12-03T05:37:35.283Z DEBUG [web-1] heartbeat queue_depth=1
+2026-12-03T05:37:59.156Z INFO  [web-1] GET /api/items/TEA-0002 200 13ms
+2026-12-03T05:38:23.253Z INFO  [worker-1] order O61412 placed lines=CUP-0001x4 reserved warehouse=WH-SZ-01
+2026-12-03T05:38:49.314Z INFO  [web-1] GET /api/items/TEA-0007 200 20ms
+2026-12-03T05:39:19.087Z INFO  [web-2] order O61393 cancelled from=paid released=no refund=queued
+2026-12-03T05:39:53.617Z INFO  [worker-1] order O61413 placed lines=POT-0003x3 reserved warehouse=WH-SZ-01
+2026-12-03T05:40:07.321Z INFO  [worker-1] order O61414 placed lines=POT-0003x2 reserved warehouse=WH-SZ-01
+2026-12-03T05:40:33.322Z INFO  [worker-1] order O61391 cancelled from=placed released=yes
+2026-12-03T05:40:55.911Z INFO  [web-1] GET /api/items/CUP-0001 200 32ms
+2026-12-03T05:40:59.612Z INFO  [web-2] order O61415 placed lines=POT-0001x4 reserved warehouse=WH-BJ-02
+2026-12-03T05:41:16.763Z INFO  [worker-1] order O61416 placed lines=SET-0002x4 reserved warehouse=WH-SZ-01
+2026-12-03T05:41:50.747Z INFO  [worker-1] order O61411 cancelled from=paid released=no refund=queued
+2026-12-03T05:42:16.968Z INFO  [worker-1] order O61409 cancelled from=placed released=yes
+2026-12-03T05:42:49.943Z INFO  [worker-1] GET /api/items/CUP-0004 200 16ms
+2026-12-03T05:43:05.358Z INFO  [worker-1] order O61417 placed lines=TEA-0002x3 reserved warehouse=WH-BJ-02
+2026-12-03T05:43:26.027Z INFO  [web-1] order O61418 placed lines=POT-0003x4 reserved warehouse=WH-CD-03
+2026-12-03T05:43:35.553Z INFO  [web-1] order O61396 cancelled from=paid released=no refund=queued
+2026-12-03T05:44:04.606Z INFO  [worker-1] order O61419 placed lines=POT-0003x2 reserved warehouse=WH-SZ-01
+2026-12-03T05:44:10.623Z DEBUG [worker-1] heartbeat queue_depth=4
+2026-12-03T05:44:19.707Z INFO  [web-2] order O61420 placed lines=TEA-0007x1 reserved warehouse=WH-SZ-01
+2026-12-03T05:44:40.432Z INFO  [web-1] order O61397 cancelled from=paid released=no refund=queued
+2026-12-03T05:45:14.188Z INFO  [web-2] order O61421 placed lines=TEA-0007x4 reserved warehouse=WH-BJ-02
+2026-12-03T05:45:44.487Z INFO  [worker-1] order O61422 placed lines=TEA-0007x4 reserved warehouse=WH-BJ-02
+2026-12-03T05:46:18.046Z DEBUG [web-2] heartbeat queue_depth=10
+2026-12-03T05:46:41.424Z DEBUG [web-1] heartbeat queue_depth=4
+2026-12-03T05:47:05.929Z DEBUG [web-1] heartbeat queue_depth=8
+2026-12-03T05:47:28.295Z INFO  [web-1] order O61423 placed lines=POT-0001x3 reserved warehouse=WH-CD-03
+2026-12-03T05:47:35.460Z DEBUG [web-1] heartbeat queue_depth=7
+2026-12-03T05:47:46.662Z INFO  [web-1] order O61424 placed lines=TEA-0007x4 reserved warehouse=WH-BJ-02
+2026-12-03T05:48:11.759Z DEBUG [worker-1] heartbeat queue_depth=11
+2026-12-03T05:48:33.248Z INFO  [web-1] order O61425 placed lines=CUP-0004x2 reserved warehouse=WH-SZ-01
+2026-12-03T05:48:58.461Z INFO  [web-2] order O61426 placed lines=POT-0003x4 reserved warehouse=WH-CD-03
+2026-12-03T05:49:08.247Z INFO  [worker-1] order O61427 placed lines=POT-0003x3 reserved warehouse=WH-CD-03
+2026-12-03T05:49:24.593Z INFO  [web-2] GET /api/items/TEA-0002 200 39ms
+2026-12-03T05:49:42.763Z DEBUG [worker-1] heartbeat queue_depth=16
+2026-12-03T05:50:03.651Z INFO  [web-1] order O61402 cancelled from=placed released=yes
+2026-12-03T05:50:32.066Z DEBUG [worker-1] heartbeat queue_depth=15
+2026-12-03T05:50:46.065Z INFO  [web-1] order O61428 placed lines=TEA-0007x3 reserved warehouse=WH-BJ-02
+2026-12-03T05:50:47.972Z INFO  [worker-1] GET /api/items/SET-0002 200 34ms
+2026-12-03T05:51:13.369Z INFO  [web-1] order O61401 cancelled from=paid released=no refund=queued
+2026-12-03T05:51:44.792Z INFO  [web-1] order O61429 placed lines=CUP-0004x3 reserved warehouse=WH-SZ-01
+2026-12-03T05:52:07.718Z INFO  [worker-1] GET /api/items/POT-0003 200 11ms
+2026-12-03T05:52:38.722Z INFO  [web-1] order O61430 placed lines=TEA-0002x3 reserved warehouse=WH-CD-03
+2026-12-03T05:52:59.343Z INFO  [web-2] order O61431 placed lines=CUP-0001x1 reserved warehouse=WH-SZ-01
+2026-12-03T05:53:08.509Z INFO  [worker-1] order O61432 placed lines=TEA-0001x4 reserved warehouse=WH-CD-03
+2026-12-03T05:53:19.936Z INFO  [web-2] order O61433 placed lines=POT-0001x2 reserved warehouse=WH-BJ-02
+2026-12-03T05:53:33.947Z INFO  [web-1] order O61434 placed lines=CUP-0001x3 reserved warehouse=WH-CD-03
+2026-12-03T05:53:41.104Z WARN  [worker-1] stock audit SET-0002@WH-BJ-02 reserved=14 open_orders_reserving=2 mismatch
+2026-12-03T05:53:42.990Z INFO  [worker-1] order O61435 placed lines=SET-0002x4 reserved warehouse=WH-CD-03
+2026-12-03T05:53:43.091Z INFO  [web-1] order O61432 cancelled from=placed released=yes
+2026-12-03T05:53:45.426Z INFO  [web-1] order O61436 placed lines=CUP-0004x4 reserved warehouse=WH-CD-03
+2026-12-03T05:54:06.486Z INFO  [worker-1] order O61415 cancelled from=paid released=no refund=queued
+2026-12-03T05:54:09.277Z INFO  [web-1] order O61437 placed lines=CUP-0004x2 reserved warehouse=WH-SZ-01
+2026-12-03T05:54:27.320Z DEBUG [web-2] heartbeat queue_depth=6
+2026-12-03T05:54:34.031Z INFO  [web-2] order O61438 placed lines=SET-0002x1 reserved warehouse=WH-SZ-01
+2026-12-03T05:55:08.615Z INFO  [web-2] GET /api/items/CUP-0004 200 18ms
+2026-12-03T05:55:15.849Z INFO  [worker-1] order O61436 cancelled from=paid released=no refund=queued
+2026-12-03T05:55:17.420Z INFO  [web-1] GET /api/items/TEA-0007 200 10ms
+2026-12-03T05:55:18.858Z INFO  [web-1] GET /api/items/TEA-0001 200 33ms
+2026-12-03T05:55:38.457Z INFO  [worker-1] order O61415 cancelled from=placed released=yes
+2026-12-03T05:56:11.782Z INFO  [web-2] order O61439 placed lines=TEA-0007x4 reserved warehouse=WH-SZ-01
+2026-12-03T05:56:11.937Z INFO  [worker-1] GET /api/items/TEA-0002 200 11ms
+2026-12-03T05:56:13.402Z INFO  [web-2] GET /api/items/POT-0001 200 37ms
+2026-12-03T05:56:29.834Z DEBUG [web-2] heartbeat queue_depth=9
+2026-12-03T05:56:55.714Z INFO  [worker-1] order O61440 placed lines=TEA-0007x1 reserved warehouse=WH-SZ-01
+2026-12-03T05:57:28.197Z DEBUG [web-1] heartbeat queue_depth=15
+2026-12-03T05:57:48.049Z INFO  [web-2] GET /api/items/TEA-0002 200 28ms
+2026-12-03T05:57:48.623Z INFO  [web-2] GET /api/items/CUP-0001 200 39ms
+2026-12-03T05:58:18.845Z DEBUG [worker-1] heartbeat queue_depth=12
+2026-12-03T05:58:22.451Z INFO  [web-2] order O61441 placed lines=CUP-0004x1 reserved warehouse=WH-BJ-02
+2026-12-03T05:58:27.806Z INFO  [web-2] order O61442 placed lines=TEA-0001x1 reserved warehouse=WH-CD-03
+2026-12-03T05:59:02.020Z INFO  [web-2] GET /api/items/TEA-0001 200 3ms
+2026-12-03T05:59:16.800Z INFO  [web-2] GET /api/items/TEA-0001 200 31ms
+2026-12-03T05:59:43.077Z INFO  [worker-1] GET /api/items/POT-0001 200 26ms
+2026-12-03T06:00:11.480Z INFO  [worker-1] order O61443 placed lines=CUP-0004x4 reserved warehouse=WH-BJ-02
+2026-12-03T06:00:42.615Z INFO  [web-2] order O61419 cancelled from=placed released=yes
+2026-12-03T06:00:57.236Z DEBUG [web-2] heartbeat queue_depth=10
+2026-12-03T06:01:02.933Z INFO  [web-1] order O61444 placed lines=SET-0002x4 reserved warehouse=WH-BJ-02
+2026-12-03T06:01:22.669Z INFO  [web-1] GET /api/items/TEA-0007 200 5ms
+2026-12-03T06:01:24.414Z INFO  [web-1] order O61415 cancelled from=paid released=no refund=queued
+2026-12-03T06:01:48.720Z INFO  [web-2] order O61432 cancelled from=paid released=no refund=queued
+2026-12-03T06:01:53.768Z INFO  [web-2] order O61445 placed lines=TEA-0002x4 reserved warehouse=WH-BJ-02
+2026-12-03T06:02:06.612Z DEBUG [worker-1] heartbeat queue_depth=17
+2026-12-03T06:02:30.980Z INFO  [web-2] order O61446 placed lines=POT-0003x2 reserved warehouse=WH-SZ-01
+2026-12-03T06:02:42.966Z INFO  [worker-1] order O61427 cancelled from=paid released=no refund=queued
+2026-12-03T06:02:54.808Z DEBUG [web-2] heartbeat queue_depth=15
+2026-12-03T06:03:23.103Z INFO  [worker-1] order O61447 placed lines=SET-0002x4 reserved warehouse=WH-SZ-01
+2026-12-03T06:03:46.920Z WARN  [worker-1] stock audit TEA-0002@WH-BJ-02 reserved=11 open_orders_reserving=1 mismatch
+2026-12-03T06:04:07.434Z INFO  [web-1] GET /api/items/CUP-0001 200 6ms
+2026-12-03T06:04:36.760Z INFO  [web-2] GET /api/items/TEA-0007 200 37ms
+2026-12-03T06:04:45.949Z DEBUG [worker-1] heartbeat queue_depth=17
+2026-12-03T06:04:50.661Z INFO  [worker-1] order O61437 cancelled from=placed released=yes
+2026-12-03T06:05:02.199Z INFO  [web-1] GET /api/items/CUP-0001 200 16ms
+2026-12-03T06:05:18.050Z DEBUG [web-2] heartbeat queue_depth=19
+2026-12-03T06:05:37.779Z INFO  [web-2] GET /api/items/POT-0001 200 10ms
+2026-12-03T06:05:49.376Z DEBUG [web-2] heartbeat queue_depth=10
+2026-12-03T06:06:05.139Z INFO  [web-2] GET /api/items/POT-0003 200 40ms
+2026-12-03T06:06:16.330Z WARN  [worker-1] stock audit CUP-0004@WH-SZ-01 reserved=5 open_orders_reserving=0 mismatch
+2026-12-03T06:06:26.004Z DEBUG [worker-1] heartbeat queue_depth=5
+2026-12-03T06:06:51.993Z INFO  [web-2] order O61433 cancelled from=paid released=no refund=queued
+2026-12-03T06:07:10.760Z DEBUG [web-1] heartbeat queue_depth=7
+2026-12-03T06:07:43.373Z DEBUG [web-1] heartbeat queue_depth=14
+2026-12-03T06:07:43.460Z INFO  [web-1] GET /api/items/CUP-0001 200 15ms
+2026-12-03T06:08:10.584Z WARN  [worker-1] stock audit TEA-0007@WH-BJ-02 reserved=8 open_orders_reserving=2 mismatch
+2026-12-03T06:08:18.941Z DEBUG [worker-1] heartbeat queue_depth=4
+2026-12-03T06:08:38.657Z INFO  [web-1] order O61448 placed lines=POT-0001x1 reserved warehouse=WH-BJ-02
+2026-12-03T06:08:43.367Z INFO  [web-1] GET /api/items/TEA-0002 200 38ms
+2026-12-03T06:09:13.660Z INFO  [web-1] GET /api/items/SET-0002 200 27ms
+2026-12-03T06:09:44.437Z INFO  [web-2] GET /api/items/TEA-0007 200 34ms
+2026-12-03T06:09:55.793Z INFO  [worker-1] order O61445 cancelled from=placed released=yes
+2026-12-03T06:10:04.269Z INFO  [web-1] GET /api/items/TEA-0002 200 31ms
+2026-12-03T06:10:14.918Z INFO  [web-2] order O61440 cancelled from=paid released=no refund=queued
+2026-12-03T06:10:27.976Z INFO  [web-1] order O61449 placed lines=CUP-0001x3 reserved warehouse=WH-CD-03
+2026-12-03T06:10:51.064Z INFO  [worker-1] order O61450 placed lines=CUP-0004x1 reserved warehouse=WH-CD-03
+2026-12-03T06:11:11.672Z INFO  [web-1] GET /api/items/POT-0001 200 38ms
+2026-12-03T06:11:30.181Z INFO  [worker-1] GET /api/items/TEA-0007 200 33ms
+2026-12-03T06:11:34.749Z INFO  [worker-1] GET /api/items/POT-0003 200 10ms
+2026-12-03T06:11:37.987Z INFO  [web-2] order O61439 cancelled from=paid released=no refund=queued
+2026-12-03T06:11:40.058Z INFO  [web-2] order O61430 cancelled from=placed released=yes
+2026-12-03T06:12:06.847Z INFO  [worker-1] order O61451 placed lines=SET-0002x4 reserved warehouse=WH-BJ-02
+2026-12-03T06:12:11.283Z INFO  [web-1] order O61452 placed lines=CUP-0001x2 reserved warehouse=WH-CD-03
+2026-12-03T06:12:30.289Z INFO  [web-2] order O61453 placed lines=TEA-0002x4 reserved warehouse=WH-CD-03
+2026-12-03T06:12:55.019Z INFO  [worker-1] order O61449 cancelled from=placed released=yes
+2026-12-03T06:13:08.760Z INFO  [web-1] GET /api/items/POT-0003 200 4ms
+2026-12-03T06:13:13.395Z DEBUG [web-1] heartbeat queue_depth=8
+2026-12-03T06:13:21.577Z INFO  [worker-1] GET /api/items/TEA-0001 200 28ms
+2026-12-03T06:13:35.459Z INFO  [web-2] GET /api/items/CUP-0004 200 12ms
+2026-12-03T06:14:08.248Z INFO  [worker-1] order O61454 placed lines=TEA-0001x4 reserved warehouse=WH-CD-03
+2026-12-03T06:14:12.108Z INFO  [worker-1] order O61455 placed lines=SET-0002x2 reserved warehouse=WH-BJ-02
+2026-12-03T06:14:41.473Z DEBUG [web-1] heartbeat queue_depth=11
+2026-12-03T06:15:11.088Z INFO  [web-1] order O61456 placed lines=POT-0003x4 reserved warehouse=WH-CD-03
+2026-12-03T06:15:27.159Z INFO  [web-1] order O61436 cancelled from=placed released=yes
+2026-12-03T06:16:00.869Z INFO  [worker-1] GET /api/items/SET-0002 200 26ms
+2026-12-03T06:16:25.875Z INFO  [web-2] order O61457 placed lines=TEA-0002x2 reserved warehouse=WH-BJ-02
+2026-12-03T06:16:58.429Z DEBUG [web-2] heartbeat queue_depth=12
+2026-12-03T06:16:59.023Z INFO  [worker-1] order O61458 placed lines=TEA-0007x1 reserved warehouse=WH-CD-03
+2026-12-03T06:17:33.526Z INFO  [worker-1] order O61459 placed lines=SET-0002x2 reserved warehouse=WH-BJ-02
+2026-12-03T06:18:05.375Z INFO  [web-2] order O61460 placed lines=POT-0001x4 reserved warehouse=WH-SZ-01
+2026-12-03T06:18:11.407Z INFO  [worker-1] order O61432 cancelled from=paid released=no refund=queued
+2026-12-03T06:18:30.829Z INFO  [worker-1] GET /api/items/TEA-0001 200 11ms
+2026-12-03T06:18:35.746Z INFO  [web-1] GET /api/items/CUP-0004 200 25ms
+2026-12-03T06:19:07.379Z INFO  [web-1] order O61460 cancelled from=placed released=yes
+2026-12-03T06:19:07.717Z INFO  [web-1] order O61461 placed lines=POT-0001x4 reserved warehouse=WH-SZ-01
+2026-12-03T06:19:10.280Z INFO  [web-1] GET /api/items/SET-0002 200 15ms
+2026-12-03T06:19:36.839Z DEBUG [web-1] heartbeat queue_depth=19
+2026-12-03T06:19:45.603Z INFO  [web-1] order O61462 placed lines=TEA-0002x4 reserved warehouse=WH-SZ-01
+2026-12-03T06:20:14.252Z INFO  [worker-1] order O61462 cancelled from=paid released=no refund=queued
+2026-12-03T06:20:38.664Z INFO  [web-1] order O61463 placed lines=CUP-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T06:20:43.892Z INFO  [worker-1] order O61464 placed lines=SET-0002x1 reserved warehouse=WH-SZ-01
+2026-12-03T06:21:13.727Z INFO  [web-2] order O61465 placed lines=TEA-0007x2 reserved warehouse=WH-BJ-02
+2026-12-03T06:21:25.425Z INFO  [web-2] order O61451 cancelled from=placed released=yes
+2026-12-03T06:21:36.609Z DEBUG [worker-1] heartbeat queue_depth=17
+2026-12-03T06:21:52.682Z INFO  [web-2] order O61466 placed lines=TEA-0001x4 reserved warehouse=WH-SZ-01
+2026-12-03T06:22:27.466Z INFO  [web-1] GET /api/items/CUP-0001 200 4ms
+2026-12-03T06:22:32.256Z DEBUG [web-2] heartbeat queue_depth=11
+2026-12-03T06:22:46.516Z WARN  [worker-1] stock audit CUP-0001@WH-SZ-01 reserved=7 open_orders_reserving=2 mismatch
+2026-12-03T06:23:00.949Z DEBUG [web-2] heartbeat queue_depth=10
+2026-12-03T06:23:20.132Z INFO  [worker-1] GET /api/items/SET-0002 200 42ms
+2026-12-03T06:23:22.300Z INFO  [web-1] order O61459 cancelled from=placed released=yes
+2026-12-03T06:23:50.156Z INFO  [worker-1] order O61437 cancelled from=placed released=yes
+2026-12-03T06:24:13.702Z INFO  [web-2] order O61464 cancelled from=paid released=no refund=queued
+2026-12-03T06:24:14.543Z INFO  [web-2] order O61467 placed lines=POT-0003x1 reserved warehouse=WH-SZ-01
+2026-12-03T06:24:48.755Z INFO  [web-1] order O61468 placed lines=CUP-0001x4 reserved warehouse=WH-CD-03
+2026-12-03T06:24:59.530Z INFO  [web-2] order O61463 cancelled from=paid released=no refund=queued
+2026-12-03T06:25:00.127Z INFO  [web-1] GET /api/items/TEA-0001 200 38ms
+2026-12-03T06:25:27.652Z WARN  [worker-1] stock audit SET-0002@WH-BJ-02 reserved=14 open_orders_reserving=1 mismatch
+2026-12-03T06:25:31.461Z INFO  [worker-1] order O61469 placed lines=TEA-0001x2 reserved warehouse=WH-BJ-02
+2026-12-03T06:25:38.569Z INFO  [web-1] order O61470 placed lines=TEA-0002x2 reserved warehouse=WH-SZ-01
+2026-12-03T06:26:13.005Z INFO  [web-2] order O61443 cancelled from=paid released=no refund=queued
+2026-12-03T06:26:46.105Z WARN  [worker-1] stock audit CUP-0004@WH-BJ-02 reserved=4 open_orders_reserving=0 mismatch
+2026-12-03T06:27:00.629Z INFO  [web-1] order O61471 placed lines=CUP-0004x4 reserved warehouse=WH-BJ-02
+2026-12-03T06:27:07.916Z INFO  [worker-1] GET /api/items/POT-0001 200 33ms
+2026-12-03T06:27:13.963Z DEBUG [worker-1] heartbeat queue_depth=0
+2026-12-03T06:27:39.112Z INFO  [web-1] order O61472 placed lines=TEA-0007x4 reserved warehouse=WH-SZ-01
+2026-12-03T06:27:44.193Z DEBUG [web-2] heartbeat queue_depth=0
+2026-12-03T06:27:48.539Z INFO  [worker-1] order O61473 placed lines=CUP-0004x1 reserved warehouse=WH-SZ-01
+2026-12-03T06:27:56.974Z DEBUG [web-1] heartbeat queue_depth=17
+2026-12-03T06:28:25.036Z INFO  [web-1] order O61451 cancelled from=placed released=yes
+2026-12-03T06:28:48.830Z INFO  [worker-1] GET /api/items/TEA-0007 200 24ms
+2026-12-03T06:28:56.258Z INFO  [web-1] order O61474 placed lines=CUP-0001x4 reserved warehouse=WH-SZ-01
+2026-12-03T06:29:22.880Z INFO  [worker-1] order O61475 placed lines=CUP-0001x1 reserved warehouse=WH-CD-03
+2026-12-03T06:29:39.730Z INFO  [web-1] order O61476 placed lines=CUP-0001x3 reserved warehouse=WH-CD-03
+2026-12-03T06:29:57.373Z INFO  [web-2] order O61477 placed lines=TEA-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T06:30:25.759Z INFO  [worker-1] order O61478 placed lines=CUP-0004x1 reserved warehouse=WH-CD-03
+2026-12-03T06:30:51.081Z INFO  [web-2] order O61452 cancelled from=placed released=yes
+2026-12-03T06:31:15.261Z INFO  [web-2] GET /api/items/TEA-0002 200 3ms
+2026-12-03T06:31:25.741Z INFO  [web-1] order O61460 cancelled from=placed released=yes
+2026-12-03T06:31:26.565Z INFO  [web-2] GET /api/items/CUP-0001 200 26ms
+2026-12-03T06:31:31.636Z INFO  [web-1] GET /api/items/TEA-0002 200 22ms
+2026-12-03T06:31:51.132Z INFO  [web-2] order O61479 placed lines=TEA-0007x1 reserved warehouse=WH-SZ-01
+2026-12-03T06:32:06.703Z INFO  [web-2] GET /api/items/SET-0002 200 18ms
+2026-12-03T06:32:41.239Z INFO  [web-2] GET /api/items/SET-0002 200 29ms
+2026-12-03T06:32:55.365Z DEBUG [web-1] heartbeat queue_depth=2
+2026-12-03T06:33:26.869Z DEBUG [web-2] heartbeat queue_depth=2
+2026-12-03T06:33:34.231Z INFO  [web-2] GET /api/items/CUP-0001 200 16ms
+2026-12-03T06:34:07.488Z DEBUG [web-2] heartbeat queue_depth=4
+2026-12-03T06:34:23.290Z INFO  [web-1] order O61480 placed lines=TEA-0007x4 reserved warehouse=WH-BJ-02
+2026-12-03T06:34:23.324Z INFO  [worker-1] order O61481 placed lines=CUP-0004x4 reserved warehouse=WH-CD-03
+2026-12-03T06:34:35.256Z INFO  [worker-1] GET /api/items/CUP-0004 200 8ms
+2026-12-03T06:34:46.892Z INFO  [worker-1] order O61482 placed lines=TEA-0007x3 reserved warehouse=WH-CD-03
+2026-12-03T06:35:14.745Z DEBUG [worker-1] heartbeat queue_depth=18
+2026-12-03T06:35:32.475Z INFO  [web-1] GET /api/items/TEA-0007 200 8ms
+2026-12-03T06:35:38.644Z INFO  [web-1] GET /api/items/POT-0003 200 17ms
+2026-12-03T06:36:13.311Z INFO  [web-2] order O61483 placed lines=POT-0001x1 reserved warehouse=WH-CD-03
+2026-12-03T06:36:39.255Z INFO  [web-1] order O61484 placed lines=SET-0002x2 reserved warehouse=WH-CD-03
+2026-12-03T06:37:10.510Z DEBUG [web-1] heartbeat queue_depth=1
+2026-12-03T06:37:23.271Z INFO  [web-1] order O61465 cancelled from=placed released=yes
+2026-12-03T06:37:38.847Z INFO  [web-1] order O61485 placed lines=TEA-0002x2 reserved warehouse=WH-SZ-01
+2026-12-03T06:37:54.296Z DEBUG [web-1] heartbeat queue_depth=5
+2026-12-03T06:38:25.302Z WARN  [worker-1] stock audit TEA-0007@WH-BJ-02 reserved=12 open_orders_reserving=0 mismatch
+2026-12-03T06:38:47.668Z DEBUG [worker-1] heartbeat queue_depth=18
+2026-12-03T06:38:51.482Z INFO  [web-1] order O61459 cancelled from=placed released=yes
+2026-12-03T06:39:09.626Z INFO  [web-2] order O61486 placed lines=TEA-0007x1 reserved warehouse=WH-CD-03
+2026-12-03T06:39:40.541Z INFO  [worker-1] GET /api/items/POT-0001 200 38ms
+2026-12-03T06:39:47.884Z INFO  [worker-1] order O61487 placed lines=CUP-0004x1 reserved warehouse=WH-SZ-01
+2026-12-03T06:40:00.123Z INFO  [worker-1] GET /api/items/POT-0003 200 15ms
+2026-12-03T06:40:13.039Z INFO  [web-2] order O61475 cancelled from=placed released=yes
+2026-12-03T06:40:27.066Z INFO  [web-1] order O61488 placed lines=CUP-0001x2 reserved warehouse=WH-SZ-01
+2026-12-03T06:40:49.574Z INFO  [web-2] order O61489 placed lines=CUP-0001x4 reserved warehouse=WH-BJ-02
+2026-12-03T06:40:55.829Z INFO  [worker-1] order O61476 cancelled from=placed released=yes
+2026-12-03T06:41:14.042Z INFO  [web-1] order O61470 cancelled from=paid released=no refund=queued
+2026-12-03T06:41:35.083Z INFO  [web-1] GET /api/items/CUP-0001 200 30ms
+2026-12-03T06:42:07.304Z DEBUG [worker-1] heartbeat queue_depth=4
+2026-12-03T06:42:08.777Z DEBUG [web-2] heartbeat queue_depth=10
+2026-12-03T06:42:37.049Z INFO  [web-1] GET /api/items/CUP-0001 200 38ms
+2026-12-03T06:42:57.299Z DEBUG [worker-1] heartbeat queue_depth=0
+2026-12-03T06:43:14.867Z INFO  [web-2] order O61490 placed lines=TEA-0002x4 reserved warehouse=WH-SZ-01
+2026-12-03T06:43:17.211Z INFO  [web-2] GET /api/items/POT-0003 200 33ms
+2026-12-03T06:43:35.691Z INFO  [web-1] order O61491 placed lines=POT-0001x3 reserved warehouse=WH-CD-03
+2026-12-03T06:43:56.808Z INFO  [worker-1] order O61492 placed lines=SET-0002x4 reserved warehouse=WH-SZ-01
+2026-12-03T06:44:11.004Z INFO  [web-1] order O61493 placed lines=SET-0002x4 reserved warehouse=WH-CD-03
+2026-12-03T06:44:11.564Z INFO  [worker-1] order O61494 placed lines=POT-0001x1 reserved warehouse=WH-CD-03
+2026-12-03T06:44:19.801Z INFO  [web-1] order O61473 cancelled from=paid released=no refund=queued
+2026-12-03T06:44:43.349Z INFO  [web-1] order O61495 placed lines=SET-0002x4 reserved warehouse=WH-BJ-02
+2026-12-03T06:44:59.713Z INFO  [web-1] order O61496 placed lines=TEA-0001x4 reserved warehouse=WH-BJ-02
+2026-12-03T06:45:14.800Z WARN  [worker-1] stock audit TEA-0007@WH-SZ-01 reserved=12 open_orders_reserving=2 mismatch
+2026-12-03T06:45:42.360Z INFO  [web-1] order O61497 placed lines=CUP-0004x1 reserved warehouse=WH-CD-03
+2026-12-03T06:46:09.448Z INFO  [web-1] order O61498 placed lines=TEA-0001x3 reserved warehouse=WH-BJ-02
+2026-12-03T06:46:34.195Z DEBUG [worker-1] heartbeat queue_depth=17
+2026-12-03T06:46:40.624Z INFO  [web-1] GET /api/items/TEA-0007 200 25ms
+2026-12-03T06:47:11.111Z INFO  [web-2] order O61471 cancelled from=placed released=yes
+2026-12-03T06:47:22.072Z INFO  [web-2] order O61499 placed lines=CUP-0004x3 reserved warehouse=WH-SZ-01
+2026-12-03T06:47:38.919Z DEBUG [worker-1] heartbeat queue_depth=1
+2026-12-03T06:47:46.122Z INFO  [worker-1] GET /api/items/TEA-0007 200 35ms
+2026-12-03T06:48:00.896Z DEBUG [web-2] heartbeat queue_depth=15
+2026-12-03T06:48:32.395Z DEBUG [web-2] heartbeat queue_depth=17
+2026-12-03T06:48:38.830Z INFO  [web-1] order O61500 placed lines=POT-0003x3 reserved warehouse=WH-SZ-01
+2026-12-03T06:49:07.786Z DEBUG [web-1] heartbeat queue_depth=1
+2026-12-03T06:49:27.731Z INFO  [web-1] order O61494 cancelled from=paid released=no refund=queued
+2026-12-03T06:49:38.438Z INFO  [web-2] GET /api/items/POT-0001 200 10ms
+2026-12-03T06:49:45.100Z DEBUG [web-1] heartbeat queue_depth=13
+2026-12-03T06:49:59.794Z INFO  [web-1] order O61482 cancelled from=placed released=yes
+2026-12-03T06:50:23.684Z INFO  [worker-1] order O61501 placed lines=SET-0002x4 reserved warehouse=WH-CD-03
+2026-12-03T06:50:43.961Z INFO  [web-2] order O61502 placed lines=TEA-0007x4 reserved warehouse=WH-CD-03
+2026-12-03T06:50:46.990Z INFO  [worker-1] GET /api/items/CUP-0004 200 3ms
+2026-12-03T06:50:56.332Z INFO  [web-2] order O61503 placed lines=CUP-0004x4 reserved warehouse=WH-SZ-01
+2026-12-03T06:51:25.859Z INFO  [web-2] GET /api/items/POT-0003 200 42ms
+2026-12-03T06:51:36.489Z INFO  [web-1] order O61481 cancelled from=placed released=yes
+2026-12-03T06:51:37.047Z INFO  [web-1] GET /api/items/SET-0002 200 37ms
+2026-12-03T06:52:01.746Z INFO  [web-2] order O61490 cancelled from=placed released=yes
+2026-12-03T06:52:14.199Z INFO  [worker-1] GET /api/items/POT-0001 200 27ms
+2026-12-03T06:52:47.143Z INFO  [web-1] order O61504 placed lines=POT-0003x3 reserved warehouse=WH-BJ-02
+2026-12-03T06:52:50.914Z DEBUG [web-2] heartbeat queue_depth=10
+2026-12-03T06:53:14.588Z DEBUG [worker-1] heartbeat queue_depth=15
+2026-12-03T06:53:38.043Z INFO  [web-2] order O61505 placed lines=CUP-0001x1 reserved warehouse=WH-CD-03
+2026-12-03T06:54:06.310Z INFO  [worker-1] GET /api/items/TEA-0001 200 3ms
+2026-12-03T06:54:30.227Z DEBUG [web-2] heartbeat queue_depth=7
+2026-12-03T06:54:32.815Z INFO  [web-2] GET /api/items/TEA-0001 200 40ms
+2026-12-03T06:54:33.394Z INFO  [web-2] order O61506 placed lines=TEA-0002x4 reserved warehouse=WH-CD-03
+2026-12-03T06:54:46.032Z INFO  [worker-1] order O61490 cancelled from=paid released=no refund=queued
+2026-12-03T06:55:08.363Z INFO  [worker-1] order O61507 placed lines=TEA-0007x4 reserved warehouse=WH-SZ-01
+2026-12-03T06:55:14.935Z INFO  [web-1] GET /api/items/CUP-0004 200 38ms
+2026-12-03T06:55:36.654Z INFO  [worker-1] order O61508 placed lines=TEA-0007x2 reserved warehouse=WH-SZ-01
+2026-12-03T06:55:50.690Z INFO  [web-2] order O61509 placed lines=TEA-0001x4 reserved warehouse=WH-BJ-02
+2026-12-03T06:56:11.337Z DEBUG [web-2] heartbeat queue_depth=3
+2026-12-03T06:56:12.809Z DEBUG [worker-1] heartbeat queue_depth=8
+2026-12-03T06:56:13.583Z INFO  [web-2] order O61499 cancelled from=placed released=yes
+2026-12-03T06:56:15.369Z INFO  [worker-1] order O61487 cancelled from=placed released=yes
+2026-12-03T06:56:36.384Z INFO  [web-2] order O61506 cancelled from=placed released=yes
+2026-12-03T06:56:43.546Z DEBUG [worker-1] heartbeat queue_depth=14
+2026-12-03T06:56:52.319Z INFO  [web-1] order O61510 placed lines=CUP-0001x3 reserved warehouse=WH-CD-03
+2026-12-03T06:57:08.978Z DEBUG [web-2] heartbeat queue_depth=15
+2026-12-03T06:57:27.741Z INFO  [web-2] GET /api/items/CUP-0004 200 9ms
+2026-12-03T06:57:44.784Z DEBUG [worker-1] heartbeat queue_depth=9
+2026-12-03T06:58:06.731Z INFO  [worker-1] GET /api/items/TEA-0001 200 18ms
+2026-12-03T06:58:11.549Z DEBUG [web-1] heartbeat queue_depth=12
+2026-12-03T06:58:33.254Z INFO  [web-1] GET /api/items/POT-0003 200 11ms
+2026-12-03T06:58:43.349Z DEBUG [web-1] heartbeat queue_depth=8
+2026-12-03T06:58:49.722Z INFO  [worker-1] GET /api/items/CUP-0004 200 10ms
+2026-12-03T06:59:22.692Z INFO  [web-1] GET /api/items/CUP-0001 200 37ms
+2026-12-03T06:59:50.792Z WARN  [worker-1] stock audit POT-0001@WH-SZ-01 reserved=13 open_orders_reserving=0 mismatch
+2026-12-03T07:00:00.449Z INFO  [worker-1] order O61511 placed lines=POT-0001x4 reserved warehouse=WH-SZ-01
+2026-12-03T07:00:28.060Z INFO  [web-1] order O61512 placed lines=TEA-0001x4 reserved warehouse=WH-SZ-01
+2026-12-03T07:00:34.501Z INFO  [web-2] order O61513 placed lines=TEA-0002x4 reserved warehouse=WH-SZ-01
+2026-12-03T07:00:47.114Z INFO  [web-2] order O61488 cancelled from=placed released=yes
+2026-12-03T07:01:14.596Z INFO  [web-1] order O61499 cancelled from=placed released=yes
+2026-12-03T07:01:34.211Z INFO  [web-1] GET /api/items/TEA-0002 200 4ms
+2026-12-03T07:01:59.875Z INFO  [worker-1] GET /api/items/POT-0003 200 3ms
+2026-12-03T07:02:25.238Z INFO  [worker-1] GET /api/items/POT-0001 200 37ms
+2026-12-03T07:02:40.300Z INFO  [web-1] order O61502 cancelled from=paid released=no refund=queued
+2026-12-03T07:02:52.015Z INFO  [web-1] GET /api/items/SET-0002 200 26ms
+2026-12-03T07:03:12.829Z INFO  [worker-1] order O61514 placed lines=TEA-0001x1 reserved warehouse=WH-SZ-01
+2026-12-03T07:03:30.209Z DEBUG [worker-1] heartbeat queue_depth=13
+2026-12-03T07:03:33.676Z INFO  [web-1] order O61515 placed lines=SET-0002x4 reserved warehouse=WH-CD-03
+2026-12-03T07:03:59.367Z DEBUG [web-1] heartbeat queue_depth=3
+2026-12-03T07:04:17.013Z INFO  [worker-1] order O61515 cancelled from=paid released=no refund=queued
+2026-12-03T07:04:33.151Z INFO  [web-1] order O61516 placed lines=TEA-0002x3 reserved warehouse=WH-SZ-01
+2026-12-03T07:04:43.222Z INFO  [web-1] order O61498 cancelled from=paid released=no refund=queued
+2026-12-03T07:05:00.643Z INFO  [worker-1] GET /api/items/TEA-0002 200 21ms
+2026-12-03T07:05:21.615Z INFO  [worker-1] GET /api/items/POT-0001 200 7ms
+2026-12-03T07:05:24.067Z INFO  [web-2] order O61517 placed lines=TEA-0002x1 reserved warehouse=WH-BJ-02
+2026-12-03T07:05:49.655Z DEBUG [web-2] heartbeat queue_depth=10
+2026-12-03T07:06:09.152Z INFO  [web-1] order O61488 cancelled from=placed released=yes
+2026-12-03T07:06:31.959Z INFO  [web-1] order O61518 placed lines=TEA-0001x4 reserved warehouse=WH-SZ-01
+2026-12-03T07:06:44.389Z INFO  [web-1] order O61519 placed lines=CUP-0004x2 reserved warehouse=WH-SZ-01
+2026-12-03T07:06:55.495Z INFO  [worker-1] order O61520 placed lines=CUP-0001x4 reserved warehouse=WH-BJ-02
+2026-12-03T07:07:01.874Z DEBUG [web-2] heartbeat queue_depth=7
+2026-12-03T07:07:11.537Z INFO  [web-1] GET /api/items/SET-0002 200 37ms
+2026-12-03T07:07:45.252Z INFO  [worker-1] order O61494 cancelled from=paid released=no refund=queued
+2026-12-03T07:08:18.600Z INFO  [worker-1] order O61521 placed lines=TEA-0002x3 reserved warehouse=WH-BJ-02
+2026-12-03T07:08:19.413Z DEBUG [web-1] heartbeat queue_depth=18
+2026-12-03T07:08:45.606Z INFO  [worker-1] order O61522 placed lines=POT-0003x2 reserved warehouse=WH-CD-03
+2026-12-03T07:08:54.857Z INFO  [worker-1] order O61523 placed lines=POT-0001x3 reserved warehouse=WH-BJ-02
+2026-12-03T07:09:15.142Z INFO  [web-2] GET /api/items/CUP-0004 200 36ms
+2026-12-03T07:09:39.778Z INFO  [web-1] GET /api/items/TEA-0002 200 22ms
+2026-12-03T07:10:09.902Z INFO  [web-1] GET /api/items/CUP-0004 200 28ms
+2026-12-03T07:10:16.167Z INFO  [worker-1] order O61524 placed lines=CUP-0001x4 reserved warehouse=WH-CD-03
+2026-12-03T07:10:31.332Z INFO  [worker-1] order O61497 cancelled from=paid released=no refund=queued
+2026-12-03T07:10:56.096Z INFO  [worker-1] GET /api/items/TEA-0001 200 18ms
+2026-12-03T07:11:08.401Z INFO  [worker-1] order O61525 placed lines=CUP-0004x1 reserved warehouse=WH-BJ-02
+2026-12-03T07:11:10.064Z WARN  [worker-1] stock audit CUP-0001@WH-BJ-02 reserved=11 open_orders_reserving=0 mismatch
+2026-12-03T07:11:34.166Z INFO  [web-2] order O61526 placed lines=TEA-0007x2 reserved warehouse=WH-SZ-01
+2026-12-03T07:11:51.881Z DEBUG [worker-1] heartbeat queue_depth=3
+2026-12-03T07:12:14.254Z DEBUG [worker-1] heartbeat queue_depth=12
+2026-12-03T07:12:32.133Z INFO  [web-2] order O61527 placed lines=POT-0003x1 reserved warehouse=WH-BJ-02
+2026-12-03T07:12:37.419Z INFO  [web-1] order O61528 placed lines=SET-0002x3 reserved warehouse=WH-SZ-01
+2026-12-03T07:13:09.726Z INFO  [worker-1] GET /api/items/CUP-0004 200 31ms
+2026-12-03T07:13:20.860Z INFO  [web-2] GET /api/items/POT-0003 200 22ms
+2026-12-03T07:13:52.932Z INFO  [worker-1] GET /api/items/POT-0003 200 27ms
+2026-12-03T07:14:18.619Z INFO  [web-1] order O61501 cancelled from=placed released=yes
+2026-12-03T07:14:32.281Z DEBUG [web-2] heartbeat queue_depth=14
+2026-12-03T07:14:39.970Z INFO  [web-1] GET /api/items/POT-0003 200 10ms
+2026-12-03T07:14:48.211Z INFO  [web-2] order O61529 placed lines=TEA-0007x1 reserved warehouse=WH-BJ-02
+2026-12-03T07:15:09.461Z INFO  [worker-1] order O61511 cancelled from=placed released=yes
+2026-12-03T07:15:38.668Z INFO  [web-1] order O61530 placed lines=CUP-0004x2 reserved warehouse=WH-CD-03
+2026-12-03T07:15:53.468Z DEBUG [web-2] heartbeat queue_depth=11
+2026-12-03T07:16:23.800Z DEBUG [web-1] heartbeat queue_depth=7
+2026-12-03T07:16:30.332Z INFO  [web-2] order O61531 placed lines=POT-0003x1 reserved warehouse=WH-BJ-02
+2026-12-03T07:17:04.779Z INFO  [worker-1] GET /api/items/TEA-0007 200 40ms
+2026-12-03T07:17:08.384Z INFO  [worker-1] order O61532 placed lines=SET-0002x1 reserved warehouse=WH-SZ-01
+2026-12-03T07:17:40.553Z INFO  [worker-1] order O61533 placed lines=CUP-0001x4 reserved warehouse=WH-BJ-02
+2026-12-03T07:18:09.523Z INFO  [web-2] GET /api/items/POT-0001 200 17ms
+2026-12-03T07:18:09.736Z INFO  [web-1] order O61523 cancelled from=placed released=yes
+2026-12-03T07:18:27.804Z DEBUG [web-2] heartbeat queue_depth=3
+2026-12-03T07:18:28.659Z INFO  [worker-1] GET /api/items/TEA-0002 200 29ms
+2026-12-03T07:18:50.008Z INFO  [web-2] GET /api/items/CUP-0004 200 26ms
+2026-12-03T07:19:13.365Z INFO  [web-2] order O61534 placed lines=SET-0002x1 reserved warehouse=WH-BJ-02
+2026-12-03T07:19:21.645Z INFO  [web-1] order O61535 placed lines=TEA-0001x2 reserved warehouse=WH-SZ-01
+2026-12-03T07:19:56.099Z DEBUG [web-2] heartbeat queue_depth=19
+2026-12-03T07:20:26.866Z INFO  [web-1] order O61536 placed lines=TEA-0001x3 reserved warehouse=WH-BJ-02
+2026-12-03T07:20:50.002Z INFO  [web-1] order O61525 cancelled from=paid released=no refund=queued
+2026-12-03T07:20:51.196Z INFO  [web-1] order O61537 placed lines=SET-0002x4 reserved warehouse=WH-CD-03
+2026-12-03T07:21:10.805Z INFO  [worker-1] order O61532 cancelled from=placed released=yes
+2026-12-03T07:21:20.625Z INFO  [worker-1] order O61538 placed lines=CUP-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T07:21:52.399Z DEBUG [web-2] heartbeat queue_depth=2
+2026-12-03T07:22:05.650Z INFO  [worker-1] order O61539 placed lines=POT-0003x2 reserved warehouse=WH-CD-03
+2026-12-03T07:22:38.498Z INFO  [worker-1] GET /api/items/CUP-0001 200 27ms
+2026-12-03T07:23:10.099Z INFO  [web-1] order O61540 placed lines=TEA-0007x3 reserved warehouse=WH-BJ-02
+2026-12-03T07:23:25.904Z INFO  [worker-1] order O61541 placed lines=CUP-0001x3 reserved warehouse=WH-CD-03
+2026-12-03T07:23:57.252Z DEBUG [worker-1] heartbeat queue_depth=4
+2026-12-03T07:24:09.024Z INFO  [web-1] GET /api/items/TEA-0007 200 9ms
+2026-12-03T07:24:33.148Z INFO  [worker-1] GET /api/items/TEA-0007 200 33ms
+2026-12-03T07:24:47.260Z INFO  [web-2] order O61542 placed lines=SET-0002x4 reserved warehouse=WH-BJ-02
+2026-12-03T07:24:54.454Z INFO  [web-2] order O61543 placed lines=CUP-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T07:25:24.215Z INFO  [web-2] GET /api/items/SET-0002 200 23ms
+2026-12-03T07:25:33.264Z DEBUG [worker-1] heartbeat queue_depth=2
+2026-12-03T07:25:38.946Z INFO  [web-1] order O61544 placed lines=SET-0002x3 reserved warehouse=WH-BJ-02
+2026-12-03T07:25:58.552Z INFO  [web-2] order O61545 placed lines=POT-0003x1 reserved warehouse=WH-SZ-01
+2026-12-03T07:26:20.429Z INFO  [worker-1] GET /api/items/TEA-0001 200 28ms
+2026-12-03T07:26:38.969Z INFO  [web-1] GET /api/items/TEA-0007 200 37ms
+2026-12-03T07:26:44.036Z DEBUG [web-1] heartbeat queue_depth=3
+2026-12-03T07:26:53.689Z DEBUG [worker-1] heartbeat queue_depth=11
+2026-12-03T07:26:56.766Z INFO  [web-2] order O61546 placed lines=POT-0003x2 reserved warehouse=WH-SZ-01
+2026-12-03T07:27:17.674Z INFO  [web-1] GET /api/items/CUP-0001 200 28ms
+2026-12-03T07:27:21.772Z INFO  [web-1] order O61547 placed lines=CUP-0004x4 reserved warehouse=WH-SZ-01
+2026-12-03T07:27:55.373Z INFO  [web-1] order O61541 cancelled from=placed released=yes
+2026-12-03T07:27:56.213Z DEBUG [web-2] heartbeat queue_depth=11
+2026-12-03T07:27:59.062Z INFO  [web-2] GET /api/items/TEA-0001 200 34ms
+2026-12-03T07:28:00.508Z INFO  [worker-1] order O61548 placed lines=SET-0002x2 reserved warehouse=WH-BJ-02
+2026-12-03T07:28:03.997Z DEBUG [worker-1] heartbeat queue_depth=14
+2026-12-03T07:28:29.781Z INFO  [web-1] order O61549 placed lines=POT-0003x2 reserved warehouse=WH-CD-03
+2026-12-03T07:28:36.483Z INFO  [web-2] order O61550 placed lines=CUP-0001x3 reserved warehouse=WH-CD-03
+2026-12-03T07:28:40.412Z INFO  [worker-1] order O61551 placed lines=CUP-0001x2 reserved warehouse=WH-SZ-01
+2026-12-03T07:28:46.632Z DEBUG [web-1] heartbeat queue_depth=12
+2026-12-03T07:29:19.177Z INFO  [web-2] order O61530 cancelled from=paid released=no refund=queued
+2026-12-03T07:29:29.834Z INFO  [web-1] order O61552 placed lines=CUP-0004x4 reserved warehouse=WH-CD-03
+2026-12-03T07:30:00.050Z INFO  [web-2] order O61528 cancelled from=paid released=no refund=queued
+2026-12-03T07:30:06.186Z INFO  [worker-1] GET /api/items/POT-0003 200 27ms
+2026-12-03T07:30:38.794Z INFO  [worker-1] order O61553 placed lines=TEA-0002x4 reserved warehouse=WH-BJ-02
+2026-12-03T07:30:49.680Z INFO  [web-1] order O61554 placed lines=POT-0001x4 reserved warehouse=WH-CD-03
+2026-12-03T07:31:05.462Z INFO  [web-1] order O61555 placed lines=POT-0001x2 reserved warehouse=WH-SZ-01
+2026-12-03T07:31:30.149Z INFO  [worker-1] order O61551 cancelled from=paid released=no refund=queued
+2026-12-03T07:31:35.270Z DEBUG [worker-1] heartbeat queue_depth=4
+2026-12-03T07:32:00.459Z INFO  [web-2] order O61556 placed lines=CUP-0004x4 reserved warehouse=WH-BJ-02
+2026-12-03T07:32:20.318Z INFO  [web-2] GET /api/items/SET-0002 200 14ms
+2026-12-03T07:32:37.869Z INFO  [web-2] GET /api/items/CUP-0001 200 26ms
+2026-12-03T07:32:58.833Z INFO  [worker-1] GET /api/items/POT-0003 200 30ms
+2026-12-03T07:33:27.334Z INFO  [web-1] order O61527 cancelled from=placed released=yes
+2026-12-03T07:33:32.964Z INFO  [web-1] order O61557 placed lines=CUP-0004x1 reserved warehouse=WH-SZ-01
+2026-12-03T07:33:58.156Z DEBUG [web-1] heartbeat queue_depth=3
+2026-12-03T07:34:06.736Z INFO  [worker-1] order O61558 placed lines=TEA-0001x4 reserved warehouse=WH-CD-03
+2026-12-03T07:34:27.765Z INFO  [web-1] order O61540 cancelled from=placed released=yes
+2026-12-03T07:34:44.886Z INFO  [web-1] GET /api/items/POT-0001 200 42ms
+2026-12-03T07:35:02.435Z DEBUG [worker-1] heartbeat queue_depth=18
+2026-12-03T07:35:17.521Z INFO  [worker-1] GET /api/items/POT-0001 200 15ms
+2026-12-03T07:35:36.156Z INFO  [worker-1] order O61559 placed lines=TEA-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T07:36:10.734Z DEBUG [worker-1] heartbeat queue_depth=4
+2026-12-03T07:36:18.138Z INFO  [worker-1] GET /api/items/TEA-0007 200 32ms
+2026-12-03T07:36:28.019Z INFO  [web-2] GET /api/items/TEA-0001 200 21ms
+2026-12-03T07:36:44.433Z DEBUG [web-2] heartbeat queue_depth=15
+2026-12-03T07:36:44.714Z INFO  [worker-1] order O61553 cancelled from=paid released=no refund=queued
+2026-12-03T07:37:10.324Z INFO  [web-1] order O61546 cancelled from=paid released=no refund=queued
+2026-12-03T07:37:40.620Z INFO  [web-2] GET /api/items/CUP-0001 200 33ms
+2026-12-03T07:38:01.666Z INFO  [web-2] order O61560 placed lines=CUP-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T07:38:24.685Z INFO  [web-2] order O61561 placed lines=SET-0002x3 reserved warehouse=WH-CD-03
+2026-12-03T07:38:45.228Z INFO  [web-1] GET /api/items/POT-0003 200 8ms
+2026-12-03T07:39:15.237Z INFO  [web-1] order O61554 cancelled from=placed released=yes
+2026-12-03T07:39:47.412Z DEBUG [web-2] heartbeat queue_depth=7
+2026-12-03T07:40:22.219Z INFO  [web-2] order O61562 placed lines=POT-0001x1 reserved warehouse=WH-BJ-02
+2026-12-03T07:40:35.169Z INFO  [worker-1] order O61563 placed lines=TEA-0002x4 reserved warehouse=WH-CD-03
+2026-12-03T07:40:41.691Z DEBUG [web-1] heartbeat queue_depth=17
+2026-12-03T07:41:01.635Z INFO  [worker-1] order O61564 placed lines=SET-0002x1 reserved warehouse=WH-SZ-01
+2026-12-03T07:41:15.715Z INFO  [web-2] order O61565 placed lines=POT-0003x2 reserved warehouse=WH-BJ-02
+2026-12-03T07:41:40.503Z DEBUG [web-1] heartbeat queue_depth=6
+2026-12-03T07:42:13.986Z DEBUG [web-2] heartbeat queue_depth=3
+2026-12-03T07:42:47.398Z INFO  [web-2] GET /api/items/POT-0001 200 25ms
+2026-12-03T07:43:13.570Z INFO  [web-1] GET /api/items/CUP-0001 200 27ms
+2026-12-03T07:43:41.950Z INFO  [web-2] order O61563 cancelled from=placed released=yes
+2026-12-03T07:43:55.496Z INFO  [worker-1] order O61566 placed lines=TEA-0001x1 reserved warehouse=WH-SZ-01
+2026-12-03T07:44:27.444Z INFO  [worker-1] GET /api/items/TEA-0002 200 18ms
+2026-12-03T07:44:33.273Z INFO  [web-2] order O61567 placed lines=POT-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T07:44:40.040Z INFO  [web-1] order O61568 placed lines=CUP-0004x3 reserved warehouse=WH-SZ-01
+2026-12-03T07:45:03.721Z INFO  [web-2] order O61569 placed lines=CUP-0001x2 reserved warehouse=WH-SZ-01
+2026-12-03T07:45:14.783Z INFO  [worker-1] order O61559 cancelled from=placed released=yes
+2026-12-03T07:45:30.963Z INFO  [web-2] GET /api/items/TEA-0007 200 7ms
+2026-12-03T07:45:56.819Z INFO  [web-2] order O61570 placed lines=POT-0001x2 reserved warehouse=WH-CD-03
+2026-12-03T07:46:07.437Z DEBUG [web-1] heartbeat queue_depth=19
+2026-12-03T07:46:12.138Z INFO  [web-1] GET /api/items/POT-0003 200 39ms
+2026-12-03T07:46:16.883Z INFO  [web-2] order O61571 placed lines=TEA-0002x2 reserved warehouse=WH-SZ-01
+2026-12-03T07:46:45.986Z INFO  [web-2] order O61557 cancelled from=placed released=yes
+2026-12-03T07:47:03.942Z DEBUG [web-2] heartbeat queue_depth=15
+2026-12-03T07:47:16.985Z INFO  [web-1] GET /api/items/CUP-0001 200 22ms
+2026-12-03T07:47:22.205Z INFO  [web-1] GET /api/items/TEA-0002 200 9ms
+2026-12-03T07:47:37.716Z INFO  [web-1] order O61572 placed lines=TEA-0007x3 reserved warehouse=WH-SZ-01
+2026-12-03T07:47:43.567Z DEBUG [worker-1] heartbeat queue_depth=13
+2026-12-03T07:47:59.703Z DEBUG [web-1] heartbeat queue_depth=7
+2026-12-03T07:48:28.692Z INFO  [web-1] order O61573 placed lines=TEA-0002x3 reserved warehouse=WH-BJ-02
+2026-12-03T07:48:59.617Z INFO  [web-1] order O61567 cancelled from=placed released=yes
+2026-12-03T07:49:04.713Z INFO  [web-1] GET /api/items/POT-0003 200 8ms
+2026-12-03T07:49:17.158Z DEBUG [web-2] heartbeat queue_depth=4
+2026-12-03T07:49:35.243Z INFO  [web-2] order O61549 cancelled from=placed released=yes
+2026-12-03T07:49:48.207Z INFO  [worker-1] order O61574 placed lines=TEA-0001x1 reserved warehouse=WH-BJ-02
+2026-12-03T07:50:05.201Z INFO  [worker-1] GET /api/items/POT-0003 200 34ms
+2026-12-03T07:50:08.889Z INFO  [worker-1] order O61558 cancelled from=placed released=yes
+2026-12-03T07:50:25.968Z INFO  [web-2] order O61575 placed lines=POT-0001x1 reserved warehouse=WH-SZ-01
+2026-12-03T07:50:26.315Z INFO  [web-1] order O61568 cancelled from=placed released=yes
+2026-12-03T07:50:46.324Z INFO  [web-1] order O61551 cancelled from=paid released=no refund=queued
+2026-12-03T07:51:00.815Z DEBUG [worker-1] heartbeat queue_depth=9
+2026-12-03T07:51:10.864Z INFO  [web-1] order O61576 placed lines=TEA-0002x2 reserved warehouse=WH-CD-03
+2026-12-03T07:51:33.952Z INFO  [web-2] order O61577 placed lines=POT-0001x2 reserved warehouse=WH-SZ-01
+2026-12-03T07:52:04.021Z INFO  [web-2] order O61578 placed lines=CUP-0004x4 reserved warehouse=WH-SZ-01
+2026-12-03T07:52:18.801Z DEBUG [web-1] heartbeat queue_depth=14
+2026-12-03T07:52:18.910Z INFO  [web-2] GET /api/items/TEA-0002 200 9ms
+2026-12-03T07:52:50.238Z INFO  [web-1] order O61579 placed lines=POT-0001x4 reserved warehouse=WH-SZ-01
+2026-12-03T07:53:09.777Z INFO  [worker-1] GET /api/items/POT-0001 200 16ms
+2026-12-03T07:53:17.490Z DEBUG [web-1] heartbeat queue_depth=7
+2026-12-03T07:53:31.378Z INFO  [web-1] order O61580 placed lines=POT-0001x1 reserved warehouse=WH-CD-03
+2026-12-03T07:53:54.888Z DEBUG [web-1] heartbeat queue_depth=7
+2026-12-03T07:54:15.887Z INFO  [web-1] order O61579 cancelled from=paid released=no refund=queued
+2026-12-03T07:54:38.561Z WARN  [worker-1] stock audit TEA-0002@WH-SZ-01 reserved=14 open_orders_reserving=0 mismatch
+2026-12-03T07:55:01.841Z INFO  [web-2] GET /api/items/POT-0001 200 12ms
+2026-12-03T07:55:12.192Z INFO  [web-1] GET /api/items/CUP-0001 200 41ms
+2026-12-03T07:55:33.486Z INFO  [worker-1] order O61581 placed lines=CUP-0004x4 reserved warehouse=WH-CD-03
+2026-12-03T07:55:51.778Z INFO  [web-1] GET /api/items/POT-0003 200 12ms
+2026-12-03T07:56:26.561Z INFO  [web-2] GET /api/items/CUP-0004 200 22ms
+2026-12-03T07:56:29.145Z INFO  [web-2] GET /api/items/TEA-0002 200 16ms
+2026-12-03T07:56:37.482Z INFO  [worker-1] order O61582 placed lines=TEA-0001x2 reserved warehouse=WH-BJ-02
+2026-12-03T07:56:51.039Z INFO  [web-2] order O61583 placed lines=CUP-0001x1 reserved warehouse=WH-CD-03
+2026-12-03T07:57:18.653Z WARN  [worker-1] stock audit POT-0003@WH-BJ-02 reserved=10 open_orders_reserving=0 mismatch
+2026-12-03T07:57:45.047Z INFO  [web-2] GET /api/items/SET-0002 200 28ms
+2026-12-03T07:58:08.578Z INFO  [web-2] order O61584 placed lines=CUP-0004x4 reserved warehouse=WH-SZ-01
+2026-12-03T07:58:30.345Z DEBUG [web-1] heartbeat queue_depth=4
+2026-12-03T07:58:31.949Z INFO  [web-2] order O61585 placed lines=SET-0002x4 reserved warehouse=WH-BJ-02
+2026-12-03T07:58:44.793Z INFO  [worker-1] order O61586 placed lines=TEA-0001x1 reserved warehouse=WH-SZ-01
+2026-12-03T07:59:13.422Z INFO  [web-1] order O61587 placed lines=CUP-0004x1 reserved warehouse=WH-SZ-01
+2026-12-03T07:59:28.619Z DEBUG [web-1] heartbeat queue_depth=15
+2026-12-03T07:59:57.079Z INFO  [web-1] order O61588 placed lines=TEA-0007x1 reserved warehouse=WH-SZ-01
+2026-12-03T08:00:13.653Z INFO  [web-1] order O61575 cancelled from=paid released=no refund=queued
+2026-12-03T08:00:20.003Z DEBUG [web-1] heartbeat queue_depth=15
+2026-12-03T08:00:40.593Z DEBUG [web-2] heartbeat queue_depth=8
+2026-12-03T08:01:04.003Z INFO  [web-1] order O61589 placed lines=POT-0001x4 reserved warehouse=WH-BJ-02
+2026-12-03T08:01:23.596Z DEBUG [web-1] heartbeat queue_depth=0
+2026-12-03T08:01:42.603Z INFO  [web-2] GET /api/items/CUP-0004 200 16ms
+2026-12-03T08:01:45.287Z INFO  [web-1] order O61586 cancelled from=paid released=no refund=queued
+2026-12-03T08:01:56.034Z INFO  [worker-1] order O61572 cancelled from=placed released=yes
+2026-12-03T08:02:27.144Z INFO  [web-2] GET /api/items/CUP-0004 200 15ms
+2026-12-03T08:02:39.926Z DEBUG [worker-1] heartbeat queue_depth=1
+2026-12-03T08:03:08.120Z INFO  [worker-1] GET /api/items/CUP-0001 200 33ms
+2026-12-03T08:03:36.797Z INFO  [web-2] GET /api/items/TEA-0002 200 3ms
+2026-12-03T08:03:49.416Z INFO  [web-2] order O61590 placed lines=POT-0003x4 reserved warehouse=WH-BJ-02
+2026-12-03T08:04:06.231Z INFO  [worker-1] order O61583 cancelled from=placed released=yes
+2026-12-03T08:04:26.976Z INFO  [web-1] GET /api/items/CUP-0001 200 32ms
+2026-12-03T08:04:38.225Z INFO  [web-2] order O61591 placed lines=CUP-0004x4 reserved warehouse=WH-CD-03
+2026-12-03T08:05:05.633Z DEBUG [web-2] heartbeat queue_depth=10
+2026-12-03T08:05:39.524Z INFO  [web-1] GET /api/items/TEA-0007 200 31ms
+2026-12-03T08:06:09.186Z DEBUG [worker-1] heartbeat queue_depth=18
+2026-12-03T08:06:19.878Z INFO  [web-2] order O61591 cancelled from=placed released=yes
+2026-12-03T08:06:22.369Z INFO  [web-1] GET /api/items/SET-0002 200 39ms
+2026-12-03T08:06:56.200Z INFO  [web-1] order O61592 placed lines=TEA-0007x2 reserved warehouse=WH-CD-03
+2026-12-03T08:07:28.745Z INFO  [web-2] order O61575 cancelled from=placed released=yes
+2026-12-03T08:08:01.533Z INFO  [web-1] GET /api/items/TEA-0007 200 39ms
+2026-12-03T08:08:01.775Z INFO  [worker-1] order O61593 placed lines=CUP-0001x1 reserved warehouse=WH-SZ-01
+2026-12-03T08:08:35.649Z INFO  [worker-1] order O61594 placed lines=CUP-0004x1 reserved warehouse=WH-CD-03
+2026-12-03T08:08:46.133Z INFO  [web-1] GET /api/items/TEA-0001 200 27ms
+2026-12-03T08:09:19.345Z INFO  [web-1] GET /api/items/TEA-0002 200 28ms
+2026-12-03T08:09:38.932Z INFO  [web-1] GET /api/items/POT-0001 200 42ms
+2026-12-03T08:09:39.101Z DEBUG [web-1] heartbeat queue_depth=13
+2026-12-03T08:09:55.275Z DEBUG [worker-1] heartbeat queue_depth=2
+2026-12-03T08:10:08.698Z INFO  [worker-1] order O61595 placed lines=POT-0001x4 reserved warehouse=WH-CD-03
+2026-12-03T08:10:41.432Z INFO  [worker-1] order O61596 placed lines=TEA-0001x3 reserved warehouse=WH-BJ-02
+2026-12-03T08:10:45.909Z INFO  [worker-1] order O61572 cancelled from=paid released=no refund=queued
+2026-12-03T08:11:07.626Z INFO  [web-2] order O61576 cancelled from=paid released=no refund=queued
+2026-12-03T08:11:27.631Z INFO  [web-2] order O61588 cancelled from=paid released=no refund=queued
+2026-12-03T08:12:01.628Z DEBUG [worker-1] heartbeat queue_depth=2
+2026-12-03T08:12:18.931Z INFO  [worker-1] order O61597 placed lines=POT-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T08:12:20.828Z INFO  [web-2] GET /api/items/TEA-0001 200 3ms
+2026-12-03T08:12:49.981Z INFO  [worker-1] order O61598 placed lines=POT-0003x1 reserved warehouse=WH-BJ-02
+2026-12-03T08:12:58.173Z INFO  [web-2] order O61599 placed lines=CUP-0001x2 reserved warehouse=WH-SZ-01
+2026-12-03T08:13:24.260Z INFO  [worker-1] order O61600 placed lines=TEA-0007x2 reserved warehouse=WH-SZ-01
+2026-12-03T08:13:59.195Z WARN  [worker-1] stock audit SET-0002@WH-SZ-01 reserved=6 open_orders_reserving=1 mismatch
+2026-12-03T08:14:12.967Z INFO  [worker-1] order O61576 cancelled from=placed released=yes
+2026-12-03T08:14:25.866Z INFO  [web-2] GET /api/items/TEA-0001 200 16ms
+2026-12-03T08:14:56.395Z INFO  [web-1] order O61599 cancelled from=placed released=yes
+2026-12-03T08:15:25.168Z INFO  [worker-1] order O61601 placed lines=TEA-0002x2 reserved warehouse=WH-BJ-02
+2026-12-03T08:15:31.099Z INFO  [web-2] order O61594 cancelled from=placed released=yes
+2026-12-03T08:15:39.441Z DEBUG [worker-1] heartbeat queue_depth=10
+2026-12-03T08:16:12.673Z INFO  [worker-1] order O61602 placed lines=POT-0001x1 reserved warehouse=WH-CD-03
+2026-12-03T08:16:20.133Z DEBUG [worker-1] heartbeat queue_depth=17
+2026-12-03T08:16:47.503Z INFO  [web-1] GET /api/items/POT-0003 200 33ms
+2026-12-03T08:16:55.224Z INFO  [web-1] GET /api/items/SET-0002 200 32ms
+2026-12-03T08:17:05.545Z DEBUG [web-1] heartbeat queue_depth=17
+2026-12-03T08:17:25.650Z INFO  [web-2] order O61593 cancelled from=paid released=no refund=queued
+2026-12-03T08:17:41.047Z INFO  [web-2] GET /api/items/TEA-0007 200 5ms
+2026-12-03T08:17:59.350Z INFO  [worker-1] GET /api/items/SET-0002 200 37ms
+2026-12-03T08:18:11.613Z INFO  [web-1] GET /api/items/TEA-0007 200 23ms
+2026-12-03T08:18:16.912Z INFO  [worker-1] order O61595 cancelled from=placed released=yes
+2026-12-03T08:18:37.078Z DEBUG [web-2] heartbeat queue_depth=11
+2026-12-03T08:18:39.110Z INFO  [web-2] order O61603 placed lines=CUP-0001x4 reserved warehouse=WH-CD-03
+2026-12-03T08:19:05.119Z INFO  [worker-1] order O61604 placed lines=TEA-0001x1 reserved warehouse=WH-CD-03
+2026-12-03T08:19:13.848Z INFO  [worker-1] GET /api/items/POT-0003 200 41ms
+2026-12-03T08:19:40.988Z INFO  [worker-1] GET /api/items/CUP-0001 200 6ms
+2026-12-03T08:19:49.277Z INFO  [worker-1] GET /api/items/POT-0001 200 10ms
+2026-12-03T08:20:05.217Z INFO  [worker-1] order O61605 placed lines=TEA-0002x3 reserved warehouse=WH-CD-03
+2026-12-03T08:20:10.211Z INFO  [worker-1] GET /api/items/TEA-0001 200 33ms
+2026-12-03T08:20:31.122Z INFO  [web-1] order O61606 placed lines=CUP-0001x4 reserved warehouse=WH-CD-03
+2026-12-03T08:21:00.939Z INFO  [worker-1] GET /api/items/POT-0001 200 30ms
+2026-12-03T08:21:17.233Z INFO  [web-2] GET /api/items/TEA-0002 200 27ms
+2026-12-03T08:21:32.476Z INFO  [web-1] order O61607 placed lines=CUP-0001x2 reserved warehouse=WH-SZ-01
+2026-12-03T08:21:34.956Z INFO  [web-2] order O61608 placed lines=POT-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T08:21:58.989Z INFO  [web-2] order O61609 placed lines=POT-0001x4 reserved warehouse=WH-BJ-02
+2026-12-03T08:22:12.512Z DEBUG [web-1] heartbeat queue_depth=1
+2026-12-03T08:22:45.334Z INFO  [web-2] GET /api/items/TEA-0002 200 12ms
+2026-12-03T08:23:13.116Z INFO  [web-1] GET /api/items/SET-0002 200 39ms
+2026-12-03T08:23:21.781Z INFO  [web-1] order O61600 cancelled from=placed released=yes
+2026-12-03T08:23:26.694Z INFO  [web-1] order O61610 placed lines=TEA-0007x2 reserved warehouse=WH-SZ-01
+2026-12-03T08:23:57.099Z WARN  [worker-1] stock audit CUP-0004@WH-SZ-01 reserved=10 open_orders_reserving=0 mismatch
+2026-12-03T08:24:19.727Z INFO  [worker-1] GET /api/items/TEA-0001 200 5ms
+2026-12-03T08:24:38.525Z INFO  [worker-1] order O61604 cancelled from=placed released=yes
+2026-12-03T08:24:40.789Z INFO  [web-1] GET /api/items/TEA-0007 200 3ms
+2026-12-03T08:25:02.470Z INFO  [worker-1] GET /api/items/TEA-0007 200 36ms
+2026-12-03T08:25:30.376Z INFO  [web-2] GET /api/items/TEA-0002 200 25ms
+2026-12-03T08:25:53.999Z INFO  [web-1] order O61594 cancelled from=paid released=no refund=queued
+2026-12-03T08:26:05.682Z INFO  [web-2] order O61611 placed lines=CUP-0001x4 reserved warehouse=WH-SZ-01
+2026-12-03T08:26:14.170Z DEBUG [worker-1] heartbeat queue_depth=9
+2026-12-03T08:26:22.241Z INFO  [web-1] order O61612 placed lines=TEA-0001x3 reserved warehouse=WH-BJ-02
+2026-12-03T08:26:28.531Z INFO  [web-1] order O61613 placed lines=CUP-0001x1 reserved warehouse=WH-SZ-01
+2026-12-03T08:27:01.415Z INFO  [worker-1] order O61614 placed lines=CUP-0004x4 reserved warehouse=WH-SZ-01
+2026-12-03T08:27:13.351Z INFO  [web-1] order O61615 placed lines=TEA-0001x1 reserved warehouse=WH-CD-03
+2026-12-03T08:27:17.005Z DEBUG [web-1] heartbeat queue_depth=17
+2026-12-03T08:27:38.986Z INFO  [web-2] GET /api/items/POT-0001 200 23ms
+2026-12-03T08:27:57.471Z WARN  [worker-1] stock audit TEA-0001@WH-BJ-02 reserved=7 open_orders_reserving=2 mismatch
+2026-12-03T08:28:15.407Z DEBUG [worker-1] heartbeat queue_depth=9
+2026-12-03T08:28:35.344Z DEBUG [web-1] heartbeat queue_depth=12
+2026-12-03T08:28:47.366Z INFO  [worker-1] order O61616 placed lines=SET-0002x1 reserved warehouse=WH-CD-03
+2026-12-03T08:29:15.105Z INFO  [worker-1] order O61617 placed lines=CUP-0001x2 reserved warehouse=WH-BJ-02
+2026-12-03T08:29:34.190Z INFO  [web-2] order O61618 placed lines=TEA-0001x2 reserved warehouse=WH-BJ-02
+2026-12-03T08:29:39.109Z INFO  [web-2] order O61617 cancelled from=paid released=no refund=queued
+2026-12-03T08:30:08.919Z INFO  [web-1] order O61619 placed lines=CUP-0004x4 reserved warehouse=WH-SZ-01
+2026-12-03T08:30:34.722Z INFO  [web-1] GET /api/items/TEA-0002 200 15ms
+2026-12-03T08:31:06.260Z INFO  [web-2] GET /api/items/TEA-0002 200 3ms
+2026-12-03T08:31:18.204Z INFO  [worker-1] GET /api/items/TEA-0001 200 24ms
+2026-12-03T08:31:19.075Z INFO  [web-2] order O61620 placed lines=SET-0002x3 reserved warehouse=WH-CD-03
+2026-12-03T08:31:49.775Z DEBUG [web-1] heartbeat queue_depth=15
+2026-12-03T08:31:58.837Z INFO  [web-1] order O61608 cancelled from=placed released=yes
+2026-12-03T08:32:04.453Z INFO  [worker-1] order O61596 cancelled from=paid released=no refund=queued
+2026-12-03T08:32:39.086Z DEBUG [web-1] heartbeat queue_depth=5
+2026-12-03T08:32:58.140Z INFO  [worker-1] order O61621 placed lines=TEA-0007x4 reserved warehouse=WH-CD-03
+2026-12-03T08:33:01.989Z INFO  [web-1] order O61599 cancelled from=placed released=yes
+2026-12-03T08:33:06.224Z INFO  [web-1] order O61622 placed lines=CUP-0004x1 reserved warehouse=WH-CD-03
+2026-12-03T08:33:25.645Z INFO  [web-1] order O61604 cancelled from=paid released=no refund=queued
+2026-12-03T08:33:33.188Z INFO  [web-2] order O61623 placed lines=SET-0002x3 reserved warehouse=WH-CD-03
+2026-12-03T08:33:38.261Z DEBUG [web-2] heartbeat queue_depth=6
+2026-12-03T08:34:10.894Z INFO  [web-2] order O61624 placed lines=SET-0002x3 reserved warehouse=WH-BJ-02
+2026-12-03T08:34:13.924Z INFO  [web-1] order O61602 cancelled from=paid released=no refund=queued
+2026-12-03T08:34:19.208Z DEBUG [web-1] heartbeat queue_depth=13
+2026-12-03T08:34:48.542Z INFO  [web-2] order O61625 placed lines=POT-0001x2 reserved warehouse=WH-CD-03
+2026-12-03T08:35:05.843Z INFO  [worker-1] order O61618 cancelled from=placed released=yes
+2026-12-03T08:35:18.005Z INFO  [worker-1] GET /api/items/SET-0002 200 41ms
+2026-12-03T08:35:34.632Z INFO  [web-1] order O61620 cancelled from=paid released=no refund=queued
+2026-12-03T08:35:42.144Z INFO  [web-1] order O61626 placed lines=TEA-0007x2 reserved warehouse=WH-SZ-01
+2026-12-03T08:35:56.827Z DEBUG [worker-1] heartbeat queue_depth=4
+2026-12-03T08:36:17.857Z INFO  [web-1] order O61627 placed lines=CUP-0004x4 reserved warehouse=WH-BJ-02
+2026-12-03T08:36:31.509Z DEBUG [web-2] heartbeat queue_depth=0
+2026-12-03T08:37:01.241Z INFO  [worker-1] order O61628 placed lines=TEA-0007x4 reserved warehouse=WH-SZ-01
+2026-12-03T08:37:18.084Z INFO  [worker-1] order O61629 placed lines=SET-0002x1 reserved warehouse=WH-BJ-02
+2026-12-03T08:37:35.647Z DEBUG [worker-1] heartbeat queue_depth=10
+2026-12-03T08:37:40.825Z DEBUG [web-2] heartbeat queue_depth=3
+2026-12-03T08:38:08.195Z INFO  [web-2] order O61628 cancelled from=paid released=no refund=queued
+2026-12-03T08:38:16.069Z INFO  [web-2] order O61630 placed lines=POT-0001x1 reserved warehouse=WH-BJ-02
+2026-12-03T08:38:40.687Z INFO  [web-2] order O61601 cancelled from=paid released=no refund=queued
+2026-12-03T08:38:45.429Z INFO  [web-1] GET /api/items/SET-0002 200 24ms
+2026-12-03T08:39:11.444Z INFO  [web-1] order O61631 placed lines=TEA-0002x4 reserved warehouse=WH-SZ-01
+2026-12-03T08:39:40.625Z INFO  [web-1] order O61605 cancelled from=placed released=yes
+2026-12-03T08:40:13.283Z INFO  [worker-1] order O61632 placed lines=POT-0001x3 reserved warehouse=WH-CD-03
+2026-12-03T08:40:36.360Z INFO  [web-2] order O61633 placed lines=TEA-0002x3 reserved warehouse=WH-CD-03
+2026-12-03T08:40:43.565Z DEBUG [web-1] heartbeat queue_depth=0
+2026-12-03T08:40:57.850Z INFO  [worker-1] order O61624 cancelled from=paid released=no refund=queued
+2026-12-03T08:41:21.687Z INFO  [web-2] order O61618 cancelled from=placed released=yes
+2026-12-03T08:41:54.800Z INFO  [web-2] order O61634 placed lines=TEA-0007x1 reserved warehouse=WH-CD-03
+2026-12-03T08:42:11.878Z WARN  [worker-1] stock audit CUP-0004@WH-SZ-01 reserved=3 open_orders_reserving=2 mismatch
+2026-12-03T08:42:39.663Z DEBUG [worker-1] heartbeat queue_depth=0
+2026-12-03T08:42:41.298Z INFO  [worker-1] GET /api/items/POT-0001 200 28ms
+2026-12-03T08:42:48.039Z DEBUG [web-1] heartbeat queue_depth=14
+2026-12-03T08:43:02.917Z DEBUG [web-2] heartbeat queue_depth=3
+2026-12-03T08:43:13.548Z INFO  [web-2] order O61635 placed lines=CUP-0004x3 reserved warehouse=WH-SZ-01
+2026-12-03T08:43:16.176Z INFO  [web-2] order O61606 cancelled from=placed released=yes
+2026-12-03T08:43:46.717Z INFO  [web-1] GET /api/items/POT-0003 200 7ms
+2026-12-03T08:44:18.201Z DEBUG [web-2] heartbeat queue_depth=10
+2026-12-03T08:44:35.141Z INFO  [worker-1] order O61636 placed lines=SET-0002x2 reserved warehouse=WH-BJ-02
+2026-12-03T08:44:39.743Z INFO  [worker-1] order O61637 placed lines=SET-0002x2 reserved warehouse=WH-CD-03
+2026-12-03T08:45:12.819Z INFO  [web-1] order O61638 placed lines=POT-0003x3 reserved warehouse=WH-CD-03
+2026-12-03T08:45:23.972Z INFO  [web-2] order O61639 placed lines=CUP-0004x4 reserved warehouse=WH-BJ-02
+2026-12-03T08:45:33.357Z INFO  [web-2] GET /api/items/POT-0003 200 12ms
+2026-12-03T08:45:49.178Z DEBUG [web-2] heartbeat queue_depth=16
+2026-12-03T08:46:00.567Z INFO  [web-1] order O61640 placed lines=CUP-0004x4 reserved warehouse=WH-SZ-01
+2026-12-03T08:46:14.508Z INFO  [web-2] order O61641 placed lines=POT-0003x1 reserved warehouse=WH-CD-03
+2026-12-03T08:46:24.480Z INFO  [web-2] order O61642 placed lines=TEA-0007x2 reserved warehouse=WH-BJ-02
+2026-12-03T08:46:36.125Z DEBUG [web-2] heartbeat queue_depth=13
+2026-12-03T08:46:57.221Z INFO  [worker-1] GET /api/items/TEA-0001 200 19ms
+2026-12-03T08:47:17.673Z INFO  [web-1] order O61623 cancelled from=placed released=yes
+2026-12-03T08:47:25.756Z INFO  [web-1] order O61626 cancelled from=placed released=yes
+2026-12-03T08:47:44.989Z INFO  [worker-1] order O61643 placed lines=SET-0002x4 reserved warehouse=WH-CD-03
+2026-12-03T08:47:46.468Z INFO  [web-1] order O61644 placed lines=CUP-0001x4 reserved warehouse=WH-BJ-02
+2026-12-03T08:47:53.388Z INFO  [worker-1] order O61619 cancelled from=placed released=yes
+2026-12-03T08:48:15.587Z DEBUG [web-2] heartbeat queue_depth=13
+2026-12-03T08:48:44.909Z INFO  [web-1] GET /api/items/CUP-0001 200 38ms
+2026-12-03T08:48:52.389Z INFO  [web-2] order O61637 cancelled from=placed released=yes
+2026-12-03T08:49:09.276Z DEBUG [worker-1] heartbeat queue_depth=13
+2026-12-03T08:49:15.443Z INFO  [web-2] order O61645 placed lines=TEA-0002x2 reserved warehouse=WH-SZ-01
+2026-12-03T08:49:29.689Z INFO  [web-2] order O61646 placed lines=TEA-0007x2 reserved warehouse=WH-SZ-01
+2026-12-03T08:49:55.510Z INFO  [worker-1] order O61647 placed lines=POT-0003x3 reserved warehouse=WH-CD-03
+2026-12-03T08:50:03.300Z INFO  [web-1] order O61648 placed lines=POT-0003x3 reserved warehouse=WH-CD-03
+2026-12-03T08:50:35.865Z INFO  [web-2] GET /api/items/TEA-0007 200 38ms
+2026-12-03T08:50:57.769Z INFO  [web-2] order O61649 placed lines=CUP-0001x1 reserved warehouse=WH-CD-03
+2026-12-03T08:51:19.911Z INFO  [worker-1] order O61650 placed lines=POT-0001x3 reserved warehouse=WH-BJ-02
+2026-12-03T08:51:20.733Z INFO  [web-2] order O61649 cancelled from=placed released=yes
+2026-12-03T08:51:33.205Z INFO  [worker-1] GET /api/items/TEA-0001 200 29ms
+2026-12-03T08:51:37.049Z INFO  [web-2] GET /api/items/CUP-0004 200 15ms
+2026-12-03T08:51:47.377Z INFO  [web-1] order O61651 placed lines=POT-0003x3 reserved warehouse=WH-CD-03
+2026-12-03T08:52:11.682Z INFO  [web-2] GET /api/items/TEA-0002 200 10ms
+2026-12-03T08:52:13.376Z INFO  [web-2] GET /api/items/TEA-0002 200 11ms
+2026-12-03T08:52:32.818Z INFO  [web-2] order O61645 cancelled from=placed released=yes
+2026-12-03T08:52:47.583Z INFO  [web-1] order O61648 cancelled from=paid released=no refund=queued
+2026-12-03T08:52:50.108Z INFO  [worker-1] order O61624 cancelled from=paid released=no refund=queued
+2026-12-03T08:52:57.019Z INFO  [worker-1] order O61646 cancelled from=paid released=no refund=queued
+2026-12-03T08:53:11.276Z INFO  [web-2] GET /api/items/TEA-0007 200 30ms
+2026-12-03T08:53:43.129Z DEBUG [web-1] heartbeat queue_depth=0
+2026-12-03T08:54:11.401Z INFO  [web-1] order O61652 placed lines=TEA-0007x2 reserved warehouse=WH-CD-03
+2026-12-03T08:54:32.175Z INFO  [web-1] order O61653 placed lines=TEA-0001x3 reserved warehouse=WH-CD-03
+2026-12-03T08:54:49.982Z WARN  [worker-1] stock audit SET-0002@WH-SZ-01 reserved=6 open_orders_reserving=1 mismatch
+2026-12-03T08:55:11.901Z DEBUG [web-1] heartbeat queue_depth=11
+2026-12-03T08:55:34.093Z INFO  [worker-1] order O61654 placed lines=SET-0002x3 reserved warehouse=WH-CD-03
+2026-12-03T08:55:39.267Z INFO  [worker-1] GET /api/items/POT-0003 200 4ms
+2026-12-03T08:56:05.325Z INFO  [worker-1] GET /api/items/POT-0003 200 14ms
+2026-12-03T08:56:30.473Z DEBUG [web-2] heartbeat queue_depth=9
+2026-12-03T08:56:51.918Z INFO  [web-1] order O61632 cancelled from=paid released=no refund=queued
+2026-12-03T08:57:25.529Z INFO  [web-1] GET /api/items/TEA-0001 200 27ms
+2026-12-03T08:57:35.873Z INFO  [worker-1] order O61655 placed lines=CUP-0004x1 reserved warehouse=WH-SZ-01
+2026-12-03T08:57:41.265Z INFO  [web-1] order O61656 placed lines=POT-0001x1 reserved warehouse=WH-CD-03
+2026-12-03T08:58:06.738Z WARN  [worker-1] stock audit POT-0003@WH-BJ-02 reserved=11 open_orders_reserving=0 mismatch
+2026-12-03T08:58:40.313Z INFO  [worker-1] order O61651 cancelled from=paid released=no refund=queued
+2026-12-03T08:59:11.073Z INFO  [worker-1] order O61657 placed lines=CUP-0001x4 reserved warehouse=WH-CD-03
+2026-12-03T08:59:22.865Z INFO  [web-1] GET /api/items/CUP-0001 200 3ms
+2026-12-03T08:59:33.705Z DEBUG [web-2] heartbeat queue_depth=6
+2026-12-03T09:00:04.410Z INFO  [web-2] GET /api/items/TEA-0007 200 25ms
+2026-12-03T09:00:15.983Z INFO  [worker-1] order O61658 placed lines=SET-0002x1 reserved warehouse=WH-SZ-01
+2026-12-03T09:00:25.158Z INFO  [web-1] GET /api/items/CUP-0001 200 3ms
+2026-12-03T09:00:58.216Z INFO  [worker-1] order O61653 cancelled from=placed released=yes
+2026-12-03T09:01:08.569Z INFO  [web-1] GET /api/items/TEA-0002 200 24ms
+2026-12-03T09:01:33.768Z DEBUG [worker-1] heartbeat queue_depth=11
+2026-12-03T09:01:57.156Z INFO  [web-2] order O61659 placed lines=POT-0001x1 reserved warehouse=WH-SZ-01
+2026-12-03T09:02:24.020Z INFO  [web-1] order O61648 cancelled from=placed released=yes
+2026-12-03T09:02:45.337Z INFO  [web-2] order O61660 placed lines=TEA-0002x4 reserved warehouse=WH-CD-03
+2026-12-03T09:02:50.068Z INFO  [web-2] GET /api/items/TEA-0001 200 13ms
+2026-12-03T09:03:04.319Z INFO  [worker-1] order O61661 placed lines=TEA-0001x4 reserved warehouse=WH-CD-03
+2026-12-03T09:03:21.162Z INFO  [web-1] order O61662 placed lines=TEA-0007x3 reserved warehouse=WH-BJ-02
+2026-12-03T09:03:54.047Z INFO  [web-1] GET /api/items/TEA-0001 200 23ms
+2026-12-03T09:04:07.553Z DEBUG [worker-1] heartbeat queue_depth=11
+2026-12-03T09:04:16.005Z INFO  [worker-1] order O61663 placed lines=CUP-0004x4 reserved warehouse=WH-SZ-01
+2026-12-03T09:04:26.337Z INFO  [web-1] GET /api/items/TEA-0001 200 4ms
+2026-12-03T09:04:30.575Z INFO  [worker-1] GET /api/items/TEA-0007 200 6ms
+2026-12-03T09:04:36.003Z INFO  [worker-1] GET /api/items/POT-0001 200 19ms
+2026-12-03T09:05:05.859Z INFO  [worker-1] order O61642 cancelled from=placed released=yes
+2026-12-03T09:05:28.048Z INFO  [web-1] GET /api/items/TEA-0002 200 36ms
+2026-12-03T09:05:39.300Z INFO  [worker-1] order O61664 placed lines=POT-0001x3 reserved warehouse=WH-BJ-02
+2026-12-03T09:06:04.432Z INFO  [worker-1] GET /api/items/TEA-0002 200 22ms
+2026-12-03T09:06:30.504Z INFO  [worker-1] order O61665 placed lines=POT-0003x2 reserved warehouse=WH-CD-03
+2026-12-03T09:06:52.530Z DEBUG [web-1] heartbeat queue_depth=15
+2026-12-03T09:07:07.668Z DEBUG [web-1] heartbeat queue_depth=5
+2026-12-03T09:07:29.842Z INFO  [worker-1] order O61648 cancelled from=paid released=no refund=queued
+2026-12-03T09:07:44.487Z INFO  [web-1] order O61666 placed lines=POT-0003x3 reserved warehouse=WH-BJ-02
+2026-12-03T09:08:02.264Z INFO  [web-1] order O61667 placed lines=TEA-0001x2 reserved warehouse=WH-SZ-01
+2026-12-03T09:08:21.331Z INFO  [worker-1] GET /api/items/TEA-0001 200 23ms
+2026-12-03T09:08:45.010Z DEBUG [web-2] heartbeat queue_depth=15
+2026-12-03T09:08:54.121Z DEBUG [worker-1] heartbeat queue_depth=19
+2026-12-03T09:08:56.037Z INFO  [web-1] GET /api/items/TEA-0001 200 36ms
+2026-12-03T09:09:20.041Z INFO  [worker-1] order O61668 placed lines=POT-0001x1 reserved warehouse=WH-CD-03
+2026-12-03T09:09:25.860Z INFO  [web-2] GET /api/items/TEA-0001 200 14ms
+2026-12-03T09:09:40.143Z INFO  [worker-1] GET /api/items/TEA-0007 200 28ms
+2026-12-03T09:09:57.403Z INFO  [web-2] order O61669 placed lines=TEA-0007x3 reserved warehouse=WH-SZ-01
+2026-12-03T09:10:11.722Z INFO  [worker-1] GET /api/items/SET-0002 200 5ms
+2026-12-03T09:10:25.009Z INFO  [worker-1] GET /api/items/TEA-0001 200 36ms
+2026-12-03T09:10:40.432Z INFO  [web-1] order O61670 placed lines=TEA-0002x2 reserved warehouse=WH-BJ-02
+2026-12-03T09:10:40.728Z INFO  [worker-1] order O61671 placed lines=CUP-0004x2 reserved warehouse=WH-CD-03
+2026-12-03T09:10:47.832Z INFO  [worker-1] order O61672 placed lines=TEA-0007x2 reserved warehouse=WH-SZ-01
+2026-12-03T09:11:22.243Z INFO  [worker-1] order O61673 placed lines=TEA-0001x1 reserved warehouse=WH-CD-03
+2026-12-03T09:11:23.328Z DEBUG [worker-1] heartbeat queue_depth=10
+2026-12-03T09:11:26.406Z INFO  [worker-1] GET /api/items/POT-0003 200 28ms
+2026-12-03T09:11:36.399Z INFO  [web-2] order O61674 placed lines=TEA-0002x2 reserved warehouse=WH-CD-03
+2026-12-03T09:11:57.591Z INFO  [worker-1] order O61675 placed lines=POT-0003x3 reserved warehouse=WH-CD-03
+2026-12-03T09:12:21.966Z INFO  [worker-1] order O61676 placed lines=POT-0003x4 reserved warehouse=WH-SZ-01
+2026-12-03T09:12:41.362Z INFO  [web-2] order O61677 placed lines=POT-0003x2 reserved warehouse=WH-SZ-01
+2026-12-03T09:12:55.994Z INFO  [web-1] GET /api/items/TEA-0001 200 33ms
+2026-12-03T09:13:27.400Z INFO  [web-1] order O61655 cancelled from=placed released=yes
+2026-12-03T09:13:52.617Z INFO  [web-2] GET /api/items/POT-0003 200 42ms
+2026-12-03T09:13:54.818Z INFO  [worker-1] order O61651 cancelled from=placed released=yes
+2026-12-03T09:14:15.669Z INFO  [worker-1] GET /api/items/SET-0002 200 24ms
+2026-12-03T09:14:50.448Z INFO  [worker-1] GET /api/items/TEA-0007 200 38ms
+2026-12-03T09:14:55.702Z INFO  [worker-1] order O61676 cancelled from=placed released=yes
+2026-12-03T09:15:02.357Z INFO  [worker-1] GET /api/items/CUP-0004 200 5ms
+2026-12-03T09:15:07.276Z DEBUG [web-1] heartbeat queue_depth=14
+2026-12-03T09:15:30.557Z INFO  [worker-1] order O61678 placed lines=POT-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T09:16:01.829Z INFO  [web-1] GET /api/items/TEA-0001 200 32ms
+2026-12-03T09:16:17.930Z INFO  [web-1] order O61679 placed lines=CUP-0001x3 reserved warehouse=WH-CD-03
+2026-12-03T09:16:31.628Z DEBUG [web-2] heartbeat queue_depth=2
+2026-12-03T09:16:38.179Z DEBUG [worker-1] heartbeat queue_depth=6
+2026-12-03T09:16:55.023Z INFO  [worker-1] GET /api/items/TEA-0002 200 34ms
+2026-12-03T09:17:23.782Z INFO  [web-1] order O61673 cancelled from=paid released=no refund=queued
+2026-12-03T09:17:43.125Z INFO  [web-1] order O61680 placed lines=POT-0001x3 reserved warehouse=WH-BJ-02
+2026-12-03T09:17:49.896Z INFO  [web-1] GET /api/items/POT-0001 200 17ms
+2026-12-03T09:18:03.458Z INFO  [web-1] GET /api/items/TEA-0002 200 27ms
+2026-12-03T09:18:29.161Z INFO  [web-1] GET /api/items/POT-0001 200 26ms
+2026-12-03T09:18:54.817Z INFO  [worker-1] order O61680 cancelled from=placed released=yes
+2026-12-03T09:19:08.578Z INFO  [web-1] GET /api/items/CUP-0001 200 5ms
+2026-12-03T09:19:10.395Z INFO  [web-1] GET /api/items/CUP-0001 200 40ms
+2026-12-03T09:19:42.359Z DEBUG [web-1] heartbeat queue_depth=17
+2026-12-03T09:19:46.496Z INFO  [web-2] GET /api/items/CUP-0004 200 3ms
+2026-12-03T09:19:47.513Z INFO  [web-1] order O61681 placed lines=CUP-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T09:20:12.340Z DEBUG [web-2] heartbeat queue_depth=12
+2026-12-03T09:20:25.358Z WARN  [worker-1] stock audit SET-0002@WH-SZ-01 reserved=11 open_orders_reserving=2 mismatch
+2026-12-03T09:20:27.341Z INFO  [web-1] order O61667 cancelled from=placed released=yes
+2026-12-03T09:20:56.579Z INFO  [web-2] order O61682 placed lines=CUP-0004x4 reserved warehouse=WH-SZ-01
+2026-12-03T09:20:57.707Z INFO  [web-2] order O61683 placed lines=TEA-0007x3 reserved warehouse=WH-BJ-02
+2026-12-03T09:21:25.783Z DEBUG [worker-1] heartbeat queue_depth=12
+2026-12-03T09:21:31.285Z INFO  [web-2] GET /api/items/POT-0003 200 10ms
+2026-12-03T09:21:39.136Z INFO  [web-2] order O61656 cancelled from=paid released=no refund=queued
+2026-12-03T09:21:52.736Z INFO  [web-2] GET /api/items/SET-0002 200 41ms
+2026-12-03T09:22:24.422Z DEBUG [worker-1] heartbeat queue_depth=6
+2026-12-03T09:22:32.696Z INFO  [web-1] order O61684 placed lines=POT-0003x3 reserved warehouse=WH-BJ-02
+2026-12-03T09:22:47.917Z INFO  [web-1] order O61685 placed lines=CUP-0004x3 reserved warehouse=WH-BJ-02
+2026-12-03T09:23:20.230Z INFO  [worker-1] GET /api/items/CUP-0004 200 32ms
+2026-12-03T09:23:21.880Z INFO  [worker-1] GET /api/items/SET-0002 200 21ms
+2026-12-03T09:23:43.793Z INFO  [web-2] order O61686 placed lines=TEA-0002x1 reserved warehouse=WH-SZ-01
+2026-12-03T09:23:49.411Z DEBUG [worker-1] heartbeat queue_depth=9
+2026-12-03T09:23:55.949Z INFO  [worker-1] order O61687 placed lines=POT-0001x2 reserved warehouse=WH-BJ-02
+2026-12-03T09:24:07.283Z INFO  [web-2] order O61683 cancelled from=paid released=no refund=queued
+2026-12-03T09:24:22.022Z INFO  [worker-1] GET /api/items/SET-0002 200 18ms
+2026-12-03T09:24:53.375Z DEBUG [web-1] heartbeat queue_depth=14
+2026-12-03T09:25:10.875Z INFO  [worker-1] GET /api/items/CUP-0001 200 40ms
+2026-12-03T09:25:40.646Z INFO  [web-2] order O61688 placed lines=TEA-0007x2 reserved warehouse=WH-BJ-02
+2026-12-03T09:26:00.905Z DEBUG [worker-1] heartbeat queue_depth=14
+2026-12-03T09:26:05.015Z INFO  [web-2] order O61689 placed lines=TEA-0002x1 reserved warehouse=WH-SZ-01
+2026-12-03T09:26:38.100Z INFO  [web-2] order O61664 cancelled from=placed released=yes
+2026-12-03T09:27:05.551Z DEBUG [web-1] heartbeat queue_depth=12
+2026-12-03T09:27:23.409Z INFO  [worker-1] order O61672 cancelled from=paid released=no refund=queued
+2026-12-03T09:27:37.089Z INFO  [web-1] order O61690 placed lines=SET-0002x3 reserved warehouse=WH-SZ-01
+2026-12-03T09:28:00.310Z DEBUG [web-2] heartbeat queue_depth=8
+2026-12-03T09:28:07.863Z INFO  [worker-1] order O61691 placed lines=CUP-0004x2 reserved warehouse=WH-SZ-01
+2026-12-03T09:28:10.952Z INFO  [worker-1] order O61689 cancelled from=paid released=no refund=queued
+2026-12-03T09:28:26.280Z INFO  [web-2] order O61692 placed lines=POT-0003x3 reserved warehouse=WH-CD-03
+2026-12-03T09:28:42.585Z INFO  [worker-1] order O61693 placed lines=TEA-0002x2 reserved warehouse=WH-SZ-01
+2026-12-03T09:29:04.626Z INFO  [web-1] order O61694 placed lines=POT-0001x2 reserved warehouse=WH-SZ-01
+2026-12-03T09:29:17.628Z INFO  [worker-1] order O61695 placed lines=TEA-0002x2 reserved warehouse=WH-BJ-02
+2026-12-03T09:29:51.845Z INFO  [web-2] order O61696 placed lines=TEA-0001x4 reserved warehouse=WH-BJ-02
+2026-12-03T09:30:14.606Z INFO  [web-2] order O61697 placed lines=CUP-0004x3 reserved warehouse=WH-CD-03
+2026-12-03T09:30:23.096Z INFO  [web-1] order O61698 placed lines=CUP-0001x1 reserved warehouse=WH-BJ-02
+2026-12-03T09:30:56.463Z INFO  [worker-1] order O61679 cancelled from=paid released=no refund=queued
+2026-12-03T09:31:23.174Z INFO  [web-2] order O61699 placed lines=TEA-0002x3 reserved warehouse=WH-CD-03
+2026-12-03T09:31:28.115Z INFO  [web-2] order O61673 cancelled from=placed released=yes
+2026-12-03T09:31:33.520Z INFO  [web-2] GET /api/items/TEA-0002 200 34ms
+2026-12-03T09:31:48.572Z INFO  [web-2] GET /api/items/TEA-0001 200 18ms
+2026-12-03T09:32:18.898Z INFO  [worker-1] order O61680 cancelled from=placed released=yes
+2026-12-03T09:32:28.155Z INFO  [web-1] GET /api/items/TEA-0001 200 37ms
+2026-12-03T09:32:43.669Z INFO  [web-2] order O61700 placed lines=TEA-0001x3 reserved warehouse=WH-BJ-02
+2026-12-03T09:32:49.788Z DEBUG [web-2] heartbeat queue_depth=18
+2026-12-03T09:32:50.650Z DEBUG [web-2] heartbeat queue_depth=3
+2026-12-03T09:33:18.982Z INFO  [web-2] order O61701 placed lines=SET-0002x1 reserved warehouse=WH-BJ-02
+2026-12-03T09:33:38.694Z DEBUG [web-2] heartbeat queue_depth=17
+2026-12-03T09:34:03.652Z INFO  [worker-1] GET /api/items/TEA-0007 200 27ms
+2026-12-03T09:34:27.603Z INFO  [web-1] order O61702 placed lines=TEA-0007x2 reserved warehouse=WH-CD-03
+2026-12-03T09:34:33.635Z DEBUG [web-1] heartbeat queue_depth=18
+2026-12-03T09:34:51.454Z INFO  [web-1] GET /api/items/POT-0001 200 33ms
+2026-12-03T09:35:07.346Z INFO  [worker-1] GET /api/items/SET-0002 200 13ms
+2026-12-03T09:35:29.205Z DEBUG [web-2] heartbeat queue_depth=9
+2026-12-03T09:35:40.124Z DEBUG [web-1] heartbeat queue_depth=5
+2026-12-03T09:36:06.669Z INFO  [worker-1] GET /api/items/CUP-0001 200 15ms
+2026-12-03T09:36:18.095Z INFO  [web-2] GET /api/items/SET-0002 200 18ms
+2026-12-03T09:36:30.323Z INFO  [web-2] order O61691 cancelled from=placed released=yes
+2026-12-03T09:36:47.895Z INFO  [web-2] order O61688 cancelled from=placed released=yes
+2026-12-03T09:37:20.195Z INFO  [worker-1] order O61703 placed lines=TEA-0002x2 reserved warehouse=WH-BJ-02
+2026-12-03T09:37:30.227Z DEBUG [web-2] heartbeat queue_depth=13
+2026-12-03T09:37:57.098Z DEBUG [web-2] heartbeat queue_depth=3
+2026-12-03T09:38:18.339Z INFO  [web-2] order O61704 placed lines=CUP-0001x4 reserved warehouse=WH-CD-03
+2026-12-03T09:38:31.947Z INFO  [worker-1] GET /api/items/POT-0001 200 4ms
+2026-12-03T09:38:55.286Z INFO  [web-1] GET /api/items/POT-0001 200 21ms
+2026-12-03T09:39:02.373Z INFO  [web-2] GET /api/items/TEA-0002 200 24ms
+2026-12-03T09:39:32.750Z DEBUG [web-1] heartbeat queue_depth=16
+2026-12-03T09:39:38.501Z DEBUG [web-2] heartbeat queue_depth=1
+2026-12-03T09:39:42.774Z INFO  [web-1] GET /api/items/SET-0002 200 25ms
+2026-12-03T09:39:53.504Z INFO  [web-1] order O61705 placed lines=POT-0001x4 reserved warehouse=WH-CD-03
+2026-12-03T09:40:27.954Z INFO  [web-1] order O61706 placed lines=TEA-0001x3 reserved warehouse=WH-BJ-02
+2026-12-03T09:40:34.705Z INFO  [web-1] order O61707 placed lines=TEA-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T09:40:48.771Z INFO  [worker-1] GET /api/items/TEA-0001 200 10ms
+2026-12-03T09:41:08.231Z INFO  [worker-1] order O61708 placed lines=CUP-0001x1 reserved warehouse=WH-BJ-02
+2026-12-03T09:41:38.760Z DEBUG [web-2] heartbeat queue_depth=0
+2026-12-03T09:41:41.400Z DEBUG [worker-1] heartbeat queue_depth=10
+2026-12-03T09:41:58.834Z DEBUG [web-2] heartbeat queue_depth=0
+2026-12-03T09:42:00.237Z INFO  [web-2] order O61706 cancelled from=placed released=yes
+2026-12-03T09:42:33.585Z INFO  [web-1] order O61709 placed lines=TEA-0002x2 reserved warehouse=WH-BJ-02
+2026-12-03T09:42:38.236Z INFO  [web-2] order O61710 placed lines=CUP-0004x3 reserved warehouse=WH-SZ-01
+2026-12-03T09:42:55.761Z INFO  [worker-1] GET /api/items/CUP-0001 200 7ms
+2026-12-03T09:43:27.055Z DEBUG [web-1] heartbeat queue_depth=9
+2026-12-03T09:44:01.597Z INFO  [worker-1] GET /api/items/POT-0001 200 4ms
+2026-12-03T09:44:04.056Z INFO  [web-2] order O61711 placed lines=POT-0001x1 reserved warehouse=WH-SZ-01
+2026-12-03T09:44:29.363Z DEBUG [web-1] heartbeat queue_depth=0
+2026-12-03T09:44:53.281Z INFO  [web-1] order O61712 placed lines=POT-0003x4 reserved warehouse=WH-CD-03
+2026-12-03T09:45:22.163Z INFO  [worker-1] order O61713 placed lines=SET-0002x2 reserved warehouse=WH-BJ-02
+2026-12-03T09:45:34.368Z INFO  [web-2] GET /api/items/TEA-0007 200 15ms
+2026-12-03T09:45:52.837Z INFO  [web-1] order O61714 placed lines=CUP-0001x4 reserved warehouse=WH-SZ-01
+2026-12-03T09:46:09.230Z INFO  [web-1] order O61715 placed lines=POT-0003x4 reserved warehouse=WH-BJ-02
+2026-12-03T09:46:41.778Z INFO  [worker-1] order O61716 placed lines=TEA-0001x4 reserved warehouse=WH-SZ-01
+2026-12-03T09:46:47.269Z INFO  [web-2] order O61687 cancelled from=placed released=yes
+2026-12-03T09:47:02.066Z INFO  [web-2] order O61717 placed lines=CUP-0001x2 reserved warehouse=WH-BJ-02
+2026-12-03T09:47:20.005Z INFO  [worker-1] GET /api/items/TEA-0007 200 40ms
+2026-12-03T09:47:48.118Z INFO  [worker-1] GET /api/items/POT-0003 200 28ms
+2026-12-03T09:48:22.648Z INFO  [worker-1] order O61718 placed lines=TEA-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T09:48:57.228Z DEBUG [web-2] heartbeat queue_depth=2
+2026-12-03T09:48:59.688Z INFO  [worker-1] GET /api/items/CUP-0004 200 17ms
+2026-12-03T09:49:21.182Z INFO  [web-2] order O61719 placed lines=CUP-0001x4 reserved warehouse=WH-BJ-02
+2026-12-03T09:49:54.787Z DEBUG [web-1] heartbeat queue_depth=1
+2026-12-03T09:49:57.072Z INFO  [worker-1] order O61699 cancelled from=placed released=yes
+2026-12-03T09:50:07.048Z INFO  [web-2] GET /api/items/TEA-0001 200 12ms
+2026-12-03T09:50:17.395Z INFO  [web-2] order O61720 placed lines=POT-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T09:50:31.408Z INFO  [worker-1] GET /api/items/POT-0001 200 41ms
+2026-12-03T09:50:55.682Z WARN  [worker-1] stock audit POT-0001@WH-SZ-01 reserved=6 open_orders_reserving=1 mismatch
+2026-12-03T09:51:11.275Z INFO  [web-1] GET /api/items/POT-0001 200 37ms
+2026-12-03T09:51:32.421Z WARN  [worker-1] stock audit TEA-0002@WH-SZ-01 reserved=4 open_orders_reserving=0 mismatch
+2026-12-03T09:51:37.385Z INFO  [web-1] order O61721 placed lines=SET-0002x2 reserved warehouse=WH-CD-03
+2026-12-03T09:52:00.426Z DEBUG [web-2] heartbeat queue_depth=19
+2026-12-03T09:52:31.835Z DEBUG [web-1] heartbeat queue_depth=3
+2026-12-03T09:52:51.030Z DEBUG [web-1] heartbeat queue_depth=5
+2026-12-03T09:52:58.280Z INFO  [worker-1] order O61722 placed lines=TEA-0002x1 reserved warehouse=WH-SZ-01
+2026-12-03T09:53:06.105Z DEBUG [worker-1] heartbeat queue_depth=18
+2026-12-03T09:53:31.044Z INFO  [web-2] GET /api/items/CUP-0001 200 27ms
+2026-12-03T09:54:00.040Z INFO  [worker-1] GET /api/items/TEA-0002 200 25ms
+2026-12-03T09:54:09.253Z INFO  [worker-1] order O61723 placed lines=SET-0002x2 reserved warehouse=WH-CD-03
+2026-12-03T09:54:27.926Z INFO  [web-1] order O61702 cancelled from=paid released=no refund=queued
+2026-12-03T09:54:31.065Z DEBUG [web-2] heartbeat queue_depth=19
+2026-12-03T09:54:44.274Z DEBUG [worker-1] heartbeat queue_depth=16
+2026-12-03T09:54:56.151Z WARN  [worker-1] stock audit CUP-0004@WH-SZ-01 reserved=4 open_orders_reserving=2 mismatch
+2026-12-03T09:55:23.251Z INFO  [web-1] order O61709 cancelled from=placed released=yes
+2026-12-03T09:55:44.220Z INFO  [worker-1] order O61703 cancelled from=placed released=yes
+2026-12-03T09:56:01.561Z INFO  [web-1] GET /api/items/CUP-0001 200 18ms
+2026-12-03T09:56:08.906Z DEBUG [web-2] heartbeat queue_depth=11
+2026-12-03T09:56:35.892Z DEBUG [web-2] heartbeat queue_depth=1
+2026-12-03T09:56:46.674Z INFO  [web-1] order O61724 placed lines=CUP-0001x2 reserved warehouse=WH-SZ-01
+2026-12-03T09:57:09.644Z INFO  [web-1] order O61724 cancelled from=placed released=yes
+2026-12-03T09:57:36.699Z INFO  [web-1] GET /api/items/POT-0003 200 33ms
+2026-12-03T09:58:11.358Z INFO  [web-1] order O61725 placed lines=TEA-0002x2 reserved warehouse=WH-CD-03
+2026-12-03T09:58:21.061Z INFO  [worker-1] order O61724 cancelled from=placed released=yes
+2026-12-03T09:58:43.173Z INFO  [web-1] GET /api/items/CUP-0001 200 42ms
+2026-12-03T09:59:13.696Z INFO  [worker-1] GET /api/items/SET-0002 200 32ms
+2026-12-03T09:59:42.087Z INFO  [web-2] GET /api/items/CUP-0001 200 12ms
+2026-12-03T10:00:01.131Z INFO  [web-1] order O61726 placed lines=SET-0002x2 reserved warehouse=WH-SZ-01
+2026-12-03T10:00:21.474Z INFO  [worker-1] order O61710 cancelled from=paid released=no refund=queued
+2026-12-03T10:00:32.996Z INFO  [web-2] order O61707 cancelled from=paid released=no refund=queued
+2026-12-03T10:01:00.311Z INFO  [web-1] order O61727 placed lines=TEA-0001x1 reserved warehouse=WH-BJ-02
+2026-12-03T10:01:07.900Z INFO  [web-2] order O61728 placed lines=POT-0001x4 reserved warehouse=WH-CD-03
+2026-12-03T10:01:27.222Z INFO  [web-1] order O61719 cancelled from=placed released=yes
+2026-12-03T10:01:50.709Z INFO  [web-1] order O61729 placed lines=TEA-0002x1 reserved warehouse=WH-CD-03
+2026-12-03T10:02:14.586Z INFO  [web-2] order O61730 placed lines=CUP-0001x2 reserved warehouse=WH-CD-03
+2026-12-03T10:02:43.535Z INFO  [web-2] GET /api/items/TEA-0007 200 26ms
+2026-12-03T10:02:59.714Z INFO  [web-1] order O61731 placed lines=TEA-0007x2 reserved warehouse=WH-SZ-01
+2026-12-03T10:03:20.862Z INFO  [worker-1] order O61732 placed lines=TEA-0007x4 reserved warehouse=WH-SZ-01
+2026-12-03T10:03:32.764Z DEBUG [worker-1] heartbeat queue_depth=18
+2026-12-03T10:03:58.111Z INFO  [worker-1] order O61733 placed lines=TEA-0007x1 reserved warehouse=WH-CD-03
+2026-12-03T10:04:11.107Z DEBUG [worker-1] heartbeat queue_depth=2
+2026-12-03T10:04:13.826Z DEBUG [web-2] heartbeat queue_depth=17
+2026-12-03T10:04:42.901Z INFO  [web-2] GET /api/items/TEA-0001 200 8ms
+2026-12-03T10:04:49.991Z INFO  [web-1] GET /api/items/TEA-0002 200 32ms
+2026-12-03T10:05:12.605Z DEBUG [web-2] heartbeat queue_depth=4
+2026-12-03T10:05:26.426Z INFO  [worker-1] order O61729 cancelled from=placed released=yes
+2026-12-03T10:05:40.815Z INFO  [worker-1] order O61709 cancelled from=paid released=no refund=queued
+2026-12-03T10:06:12.628Z INFO  [web-1] GET /api/items/CUP-0001 200 19ms
+2026-12-03T10:06:39.618Z DEBUG [web-1] heartbeat queue_depth=19
+2026-12-03T10:06:43.472Z INFO  [worker-1] GET /api/items/TEA-0002 200 32ms
+2026-12-03T10:07:08.829Z INFO  [worker-1] order O61716 cancelled from=placed released=yes
+2026-12-03T10:07:41.113Z INFO  [web-2] order O61734 placed lines=SET-0002x4 reserved warehouse=WH-SZ-01
+2026-12-03T10:07:56.887Z INFO  [worker-1] order O61735 placed lines=POT-0001x2 reserved warehouse=WH-CD-03
+2026-12-03T10:07:58.942Z DEBUG [web-2] heartbeat queue_depth=2
+2026-12-03T10:08:08.052Z INFO  [worker-1] order O61736 placed lines=POT-0003x4 reserved warehouse=WH-CD-03
+2026-12-03T10:08:39.864Z INFO  [web-2] order O61726 cancelled from=placed released=yes
+2026-12-03T10:09:09.697Z DEBUG [web-2] heartbeat queue_depth=4
+2026-12-03T10:09:12.301Z INFO  [web-1] GET /api/items/POT-0003 200 31ms
+2026-12-03T10:09:35.087Z INFO  [web-2] GET /api/items/TEA-0001 200 15ms
+2026-12-03T10:09:35.991Z INFO  [web-2] order O61719 cancelled from=placed released=yes
+2026-12-03T10:10:01.932Z INFO  [worker-1] GET /api/items/TEA-0002 200 24ms
+2026-12-03T10:10:09.894Z INFO  [web-1] order O61737 placed lines=SET-0002x4 reserved warehouse=WH-SZ-01
+2026-12-03T10:10:38.131Z DEBUG [web-2] heartbeat queue_depth=7
+2026-12-03T10:11:02.072Z INFO  [worker-1] order O61738 placed lines=POT-0003x2 reserved warehouse=WH-CD-03
+2026-12-03T10:11:18.610Z DEBUG [worker-1] heartbeat queue_depth=15
+2026-12-03T10:11:44.986Z INFO  [web-2] order O61739 placed lines=CUP-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T10:11:45.565Z INFO  [web-1] order O61740 placed lines=POT-0001x4 reserved warehouse=WH-BJ-02
+2026-12-03T10:12:09.356Z INFO  [web-1] order O61741 placed lines=TEA-0007x1 reserved warehouse=WH-CD-03
+2026-12-03T10:12:30.775Z INFO  [web-1] GET /api/items/TEA-0002 200 35ms
+2026-12-03T10:13:03.889Z DEBUG [web-1] heartbeat queue_depth=17
+2026-12-03T10:13:13.717Z DEBUG [web-2] heartbeat queue_depth=10
+2026-12-03T10:13:23.582Z DEBUG [web-2] heartbeat queue_depth=11
+2026-12-03T10:13:48.511Z INFO  [worker-1] GET /api/items/TEA-0002 200 31ms
+2026-12-03T10:14:14.277Z INFO  [web-2] order O61719 cancelled from=placed released=yes
+2026-12-03T10:14:44.466Z INFO  [web-2] order O61742 placed lines=TEA-0007x2 reserved warehouse=WH-BJ-02
+2026-12-03T10:14:55.006Z INFO  [web-1] order O61719 cancelled from=placed released=yes
+2026-12-03T10:14:56.345Z DEBUG [web-2] heartbeat queue_depth=17
+2026-12-03T10:15:07.720Z INFO  [worker-1] order O61743 placed lines=TEA-0002x2 reserved warehouse=WH-CD-03
+2026-12-03T10:15:18.284Z INFO  [web-1] order O61744 placed lines=CUP-0004x3 reserved warehouse=WH-SZ-01
+2026-12-03T10:15:52.235Z INFO  [worker-1] order O61730 cancelled from=paid released=no refund=queued
+2026-12-03T10:16:20.127Z INFO  [worker-1] GET /api/items/CUP-0004 200 39ms
+2026-12-03T10:16:41.314Z INFO  [web-2] GET /api/items/CUP-0004 200 26ms
+2026-12-03T10:17:06.002Z INFO  [worker-1] GET /api/items/TEA-0001 200 39ms
+2026-12-03T10:17:12.697Z INFO  [web-2] order O61745 placed lines=CUP-0001x2 reserved warehouse=WH-SZ-01
+2026-12-03T10:17:27.429Z DEBUG [web-2] heartbeat queue_depth=3
+2026-12-03T10:17:57.802Z INFO  [web-2] GET /api/items/CUP-0001 200 8ms
+2026-12-03T10:18:27.227Z INFO  [web-1] GET /api/items/TEA-0007 200 21ms
+2026-12-03T10:18:47.863Z INFO  [worker-1] order O61718 cancelled from=placed released=yes
+2026-12-03T10:19:03.181Z DEBUG [web-1] heartbeat queue_depth=9
+2026-12-03T10:19:03.524Z INFO  [web-1] GET /api/items/POT-0003 200 39ms
+2026-12-03T10:19:15.057Z INFO  [worker-1] GET /api/items/POT-0001 200 23ms
+2026-12-03T10:19:27.184Z INFO  [worker-1] GET /api/items/POT-0001 200 24ms
+2026-12-03T10:19:54.106Z INFO  [web-2] GET /api/items/POT-0001 200 12ms
+2026-12-03T10:20:03.343Z INFO  [worker-1] GET /api/items/TEA-0001 200 18ms
+2026-12-03T10:20:10.346Z DEBUG [web-1] heartbeat queue_depth=11
+2026-12-03T10:20:27.175Z WARN  [worker-1] stock audit CUP-0004@WH-BJ-02 reserved=9 open_orders_reserving=2 mismatch
+2026-12-03T10:20:56.980Z INFO  [web-2] GET /api/items/TEA-0001 200 5ms
+2026-12-03T10:21:28.697Z DEBUG [web-2] heartbeat queue_depth=6
+2026-12-03T10:21:31.720Z INFO  [worker-1] order O61719 cancelled from=paid released=no refund=queued
+2026-12-03T10:21:56.221Z INFO  [web-2] order O61746 placed lines=TEA-0001x3 reserved warehouse=WH-SZ-01
+2026-12-03T10:22:01.975Z INFO  [web-1] GET /api/items/TEA-0001 200 42ms
+2026-12-03T10:22:33.163Z WARN  [worker-1] stock audit CUP-0004@WH-BJ-02 reserved=4 open_orders_reserving=0 mismatch
+2026-12-03T10:23:03.221Z INFO  [worker-1] order O61747 placed lines=POT-0003x2 reserved warehouse=WH-SZ-01
+2026-12-03T10:23:11.080Z INFO  [web-2] order O61748 placed lines=TEA-0002x2 reserved warehouse=WH-SZ-01
+2026-12-03T10:23:40.485Z INFO  [web-1] order O61749 placed lines=TEA-0002x3 reserved warehouse=WH-CD-03
+2026-12-03T10:24:00.111Z DEBUG [worker-1] heartbeat queue_depth=7
+2026-12-03T10:24:14.524Z INFO  [web-1] GET /api/items/POT-0003 200 33ms
+2026-12-03T10:24:41.611Z INFO  [worker-1] order O61726 cancelled from=placed released=yes
+2026-12-03T10:24:45.012Z INFO  [web-1] order O61750 placed lines=POT-0001x1 reserved warehouse=WH-BJ-02
+2026-12-03T10:25:01.517Z DEBUG [web-1] heartbeat queue_depth=8
+2026-12-03T10:25:34.225Z INFO  [web-2] order O61751 placed lines=CUP-0001x1 reserved warehouse=WH-CD-03
+2026-12-03T10:25:41.841Z DEBUG [worker-1] heartbeat queue_depth=6
+2026-12-03T10:25:53.401Z DEBUG [web-2] heartbeat queue_depth=14
+2026-12-03T10:26:21.190Z INFO  [worker-1] order O61752 placed lines=SET-0002x1 reserved warehouse=WH-CD-03
+2026-12-03T10:26:32.722Z INFO  [web-1] order O61727 cancelled from=placed released=yes
+2026-12-03T10:26:58.897Z DEBUG [web-2] heartbeat queue_depth=10
+2026-12-03T10:27:25.342Z INFO  [web-2] order O61753 placed lines=POT-0003x4 reserved warehouse=WH-CD-03
+2026-12-03T10:27:41.830Z DEBUG [worker-1] heartbeat queue_depth=2
+2026-12-03T10:28:08.429Z INFO  [web-1] order O61754 placed lines=POT-0001x2 reserved warehouse=WH-BJ-02
+2026-12-03T10:28:37.848Z INFO  [web-2] order O61733 cancelled from=placed released=yes
+2026-12-03T10:29:01.278Z INFO  [web-2] order O61734 cancelled from=placed released=yes
+2026-12-03T10:29:15.399Z INFO  [web-2] GET /api/items/CUP-0004 200 12ms
+2026-12-03T10:29:50.131Z DEBUG [web-2] heartbeat queue_depth=0
+2026-12-03T10:29:51.466Z DEBUG [web-1] heartbeat queue_depth=0
+2026-12-03T10:30:00.383Z INFO  [worker-1] GET /api/items/TEA-0007 200 20ms
+2026-12-03T10:30:10.008Z INFO  [web-1] GET /api/items/SET-0002 200 32ms
+2026-12-03T10:30:25.469Z DEBUG [web-1] heartbeat queue_depth=11
+2026-12-03T10:30:25.886Z DEBUG [web-1] heartbeat queue_depth=0
+2026-12-03T10:30:27.451Z INFO  [web-1] order O61755 placed lines=CUP-0004x4 reserved warehouse=WH-CD-03
+2026-12-03T10:30:55.341Z DEBUG [worker-1] heartbeat queue_depth=1
+2026-12-03T10:31:28.195Z INFO  [web-2] GET /api/items/TEA-0001 200 18ms
+2026-12-03T10:31:37.948Z DEBUG [web-1] heartbeat queue_depth=8
+2026-12-03T10:32:10.239Z INFO  [web-2] order O61756 placed lines=POT-0003x4 reserved warehouse=WH-CD-03
+2026-12-03T10:32:43.842Z DEBUG [worker-1] heartbeat queue_depth=19
+2026-12-03T10:32:44.709Z INFO  [web-1] order O61735 cancelled from=placed released=yes
+2026-12-03T10:32:47.598Z INFO  [web-2] order O61737 cancelled from=placed released=yes
+2026-12-03T10:33:18.856Z INFO  [web-2] order O61735 cancelled from=paid released=no refund=queued
+2026-12-03T10:33:53.583Z INFO  [web-2] order O61756 cancelled from=paid released=no refund=queued
+2026-12-03T10:34:26.244Z INFO  [web-1] order O61757 placed lines=TEA-0002x1 reserved warehouse=WH-CD-03
+2026-12-03T10:34:43.576Z INFO  [worker-1] order O61758 placed lines=POT-0001x2 reserved warehouse=WH-SZ-01
+2026-12-03T10:34:49.285Z INFO  [worker-1] GET /api/items/TEA-0002 200 23ms
+2026-12-03T10:35:00.244Z WARN  [worker-1] stock audit TEA-0002@WH-SZ-01 reserved=7 open_orders_reserving=0 mismatch
+2026-12-03T10:35:20.354Z INFO  [web-1] order O61759 placed lines=TEA-0001x4 reserved warehouse=WH-SZ-01
+2026-12-03T10:35:39.145Z INFO  [web-2] order O61760 placed lines=SET-0002x4 reserved warehouse=WH-CD-03
+2026-12-03T10:36:07.128Z INFO  [worker-1] order O61761 placed lines=TEA-0002x1 reserved warehouse=WH-SZ-01
+2026-12-03T10:36:24.136Z INFO  [worker-1] order O61741 cancelled from=placed released=yes
+2026-12-03T10:36:45.020Z DEBUG [web-2] heartbeat queue_depth=16
+2026-12-03T10:37:04.191Z INFO  [worker-1] order O61762 placed lines=POT-0001x1 reserved warehouse=WH-CD-03
+2026-12-03T10:37:11.263Z DEBUG [worker-1] heartbeat queue_depth=16
+2026-12-03T10:37:13.535Z INFO  [worker-1] order O61763 placed lines=TEA-0001x2 reserved warehouse=WH-SZ-01
+2026-12-03T10:37:41.718Z INFO  [web-1] order O61764 placed lines=SET-0002x1 reserved warehouse=WH-SZ-01
+2026-12-03T10:38:04.689Z INFO  [worker-1] GET /api/items/POT-0003 200 17ms
+2026-12-03T10:38:36.520Z DEBUG [worker-1] heartbeat queue_depth=5

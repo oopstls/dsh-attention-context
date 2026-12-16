@@ -1,0 +1,5 @@
+[
+ "t05 low stock lists active items under the threshold, lowest first",
+ "t05 items without stock count as zero; inactive items are left out",
+ "t05 reservations reduce availability; ties sort by sku"
+]

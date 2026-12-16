@@ -22,7 +22,8 @@ describe('CompactionEngine takeover & multi-block global compaction', () => {
       { text: 'done' },
     ]
     const { ctx, adapter, agent, service } = await run(steps, {
-      contextWindow: 6500,
+      // Sized for the plugin's four tool definitions (context_compact added ~300 tokens).
+      contextWindow: 6800,
       outputChars: 2400,
       turns: [turn2Rule],
       config: {
@@ -116,30 +117,31 @@ describe('CompactionEngine takeover & multi-block global compaction', () => {
     } finally { await ctx.fiber.dispose() }
   })
 
-  it('Safeguard 3 (model-switch capacity pre-check): compacts via agent/request when switching to a smaller-window model', async () => {
-    const { ctx, agent, service } = await run([
-      bash('cat a'), bash('cat b'), bash('cat c'), bash('cat d'), bash('cat e'), { text: 'done' },
-    ], {
+  it('Safeguard 3 (model-switch capacity pre-check): compacts at pre-step when switching to a smaller-window model', async () => {
+    const steps = [bash('cat a'), bash('cat b'), bash('cat c'), bash('cat d'), bash('cat e'), { text: 'done' }]
+    const config = { backgroundTidy: false, tidyEveryTokens: 0, idleTidyTokens: 0, compactRatio: 0.7, compactHeadroomTokens: 0 }
+    const { ctx, agent, service, adapter, events } = await run([...steps, { text: 'switched' }], {
       contextWindow: 50_000,
       outputChars: 2400,
-      config: { backgroundTidy: false, tidyEveryTokens: 0, idleTidyTokens: 0, compactRatio: 0.7, compactHeadroomTokens: 0 },
-      setup: (inner) => {
-        let switched = false
-        inner.on('agent/request', async ({ agent: subject }, next) => {
-          const cfg = await next()
-          if (!switched && inner.attentionContext.state(subject.session).steps.length >= 4) {
-            switched = true
-            ;(inner.llm as unknown as {
-              resolveModelInfo: () => Promise<{ context: { contextWindow: number }; defaultMaxTokens: number }>
-            }).resolveModelInfo = async () => ({ context: { contextWindow: 4500 }, defaultMaxTokens: 512 })
-          }
-          return cfg
-        })
+      config,
+      turns: ['continue on the small model'],
+      betweenTurns: (inner, subject) => {
+        expect(Object.values(inner.attentionContext.state(subject.session).blocks)).toHaveLength(0)
+        ;(inner.llm as unknown as { resolveModelInfo: (provider: string, model: string) => Promise<unknown> })
+          .resolveModelInfo = async (_provider, model) => ({ context: { contextWindow: model === 'small' ? 4500 : 50_000 }, defaultMaxTokens: 512 })
+        subject.session.append('model/selection', { provider: 'mock', model: 'small' })
       },
     })
     try {
       const globals = Object.values(service.state(agent.session).blocks).filter(b => b.auto === 'global')
       expect(globals.length).toBeGreaterThan(0)
+      // The previous route summarizes; the next request goes to the selected model.
+      expect(adapter.auxiliary.map(r => r.model)).not.toContain('small')
+      expect(adapter.requests.at(-1)?.model).toBe('small')
+      const compacted = events.findIndex(e => e.type === 'compaction/start')
+      const input = events.findLastIndex(e => e.type === 'user/message' && e.data.source.kind === 'user')
+      expect(compacted).toBeGreaterThanOrEqual(0)
+      expect(compacted).toBeLessThan(input)
     } finally { await ctx.fiber.dispose() }
   })
 

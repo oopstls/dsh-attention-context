@@ -1,0 +1,5 @@
+[
+ "t23 orders survive save and load with every field",
+ "t23 customers with points, stock with damaged counts, coupons and items survive",
+ "t23 audit log and order sequence survive"
+]

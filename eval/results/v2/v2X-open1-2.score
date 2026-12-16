@@ -1,0 +1,33 @@
+after t01: 4/4  context-dependent 0/0  failing -
+after t02: 6/6  context-dependent 0/0  failing -
+after t03: 9/9  context-dependent 0/0  failing -
+after t04: 13/13  context-dependent 0/0  failing -
+after t05: 16/16  context-dependent 0/0  failing -
+after t06: 20/20  context-dependent 1/1  failing -
+after t07: 25/25  context-dependent 1/1  failing -
+after t08: 25/25  context-dependent 1/1  failing -
+after t09: 29/29  context-dependent 1/1  failing -
+after t10: 31/31  context-dependent 1/1  failing -
+after t11: 35/35  context-dependent 2/2  failing -
+after t12: 39/39  context-dependent 2/2  failing -
+after t13: 42/42  context-dependent 3/3  failing -
+after t14: 46/46  context-dependent 4/4  failing -
+after t15: 49/49  context-dependent 5/5  failing -
+after t16: 53/53  context-dependent 5/5  failing -
+after t17: 55/55  context-dependent 5/5  failing -
+after t18: 60/60  context-dependent 7/7  failing -
+after t19: 63/63  context-dependent 8/8  failing -
+after t20: 63/65  context-dependent 9/9  failing 12:2
+after t21: 65/65  context-dependent 11/11  failing -
+after t22: 68/69  context-dependent 11/12  failing 22:1
+after t23: 71/72  context-dependent 11/12  failing 22:1
+after t24: 75/76  context-dependent 11/12  failing 22:1
+after t25: 77/78  context-dependent 11/12  failing 22:1
+after t26: 79/80  context-dependent 11/12  failing 22:1
+after t27: 83/85  context-dependent 12/14  failing 22:1; 27:1
+after t28: 88/90  context-dependent 12/14  failing 22:1; 27:1
+after t29: 92/94  context-dependent 12/14  failing 22:1; 27:1
+after t30: 96/99  context-dependent 13/16  failing 22:1; 27:1; 30:1
+| run | model | requests | input M (uncached / cached) | output M | background calls M in / out | compactions | peak K | $deepseek-flash | $qwen4-35b-a3b | $qwen3.8-flash | $sonnet-5.5 | $opus-5.5 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| v2X-open1-2 | deepseek-flash | 375 | 19.7 (0.98 / 18.7) | 0.36 | 1.5 / 0.06 | 0 | 88 | 0.42 | 0.23 | 0.51 | 7.97 | 15.93 |

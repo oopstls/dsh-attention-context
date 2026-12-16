@@ -1,0 +1,6 @@
+[
+ "t01 taxRate per region",
+ "t01 tax on subtotal minus coupon, east",
+ "t01 tax rounds half up once per order, west",
+ "t01 half-cent rounds up"
+]

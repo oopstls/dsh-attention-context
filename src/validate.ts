@@ -85,10 +85,38 @@ export function incrementObjection(
       if (call.failed !== undefined && failedKinds.has(callKind(call))) {
         return `step ${step} failed the same way again (${call.name}: ${call.brief}), so this block's work may not be finished`
       }
-      const touched = files.find(file => pathMatches(file, call.brief)
-        || (call.effects ?? []).some(effect => pathMatches(file, effect.what)))
-      if (touched !== undefined) return `step ${step} works on ${touched}, which this block changed`
+      // Only a later change to the same file means the block's work on it may be unfinished; reading
+      // or grepping a hub file (config, main loop) happens in nearly every step of a coding task.
+      const touched = files.find(file => (call.effects ?? []).some(effect => effect.kind === 'file' && pathMatches(file, effect.what)))
+      if (touched !== undefined) return `step ${step} changes ${touched} again, which this block changed`
     }
   }
+  return undefined
+}
+
+/** Recent steps the rot signals look at. */
+export const ROT_WINDOW = 12
+
+/**
+ * Signs in the most recent steps that the agent is losing track of its context: the same failure
+ * three or more times, or the same file looked at four or more times without being changed in between.
+ * @returns a short reason, or `undefined` when nothing stands out.
+ */
+export function rotSignal(state: AttentionContextState, window = ROT_WINDOW): string | undefined {
+  const calls = state.steps.slice(-window).flatMap(step => step.calls).filter(call => !call.name.startsWith('context_'))
+  const failures = new Map<string, number>()
+  for (const call of calls) if (call.failed !== undefined) failures.set(callKind(call), (failures.get(callKind(call)) ?? 0) + 1)
+  for (const [kind, n] of failures) if (n >= 3) return `the same failure ${n} times in the last ${window} steps (${kind})`
+  const looks = new Map<string, number>()
+  for (const call of calls) {
+    const changes = (call.effects ?? []).filter(effect => effect.kind === 'file').map(effect => effect.what)
+    for (const match of call.brief.matchAll(PATH)) {
+      const file = match[0]
+      if (file.length < 4) continue
+      if (changes.some(what => pathMatches(file, what))) looks.delete(file)
+      else looks.set(file, (looks.get(file) ?? 0) + 1)
+    }
+  }
+  for (const [file, n] of looks) if (n >= 4) return `${file} looked at ${n} times in the last ${window} steps without a change`
   return undefined
 }

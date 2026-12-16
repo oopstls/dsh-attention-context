@@ -13,8 +13,9 @@ import CommandsPlugin from '@deepseek-ai/dsh-commands'
 import SubagentRuntime from '@deepseek-ai/dsh-subagent'
 import * as SubagentFork from '@deepseek-ai/dsh-subagent-fork-in-process'
 import * as SubagentTool from '@deepseek-ai/dsh-tool-subagent'
-import { SessionSeq } from '@deepseek-ai/dsh-session'
+import { SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
 import type { SessionEvent } from '@deepseek-ai/dsh-session'
+import type {} from '@deepseek-ai/dsh-session-data'
 import {
   applyEvent, createAttentionContextProjection, formatStatus, formatStrategy, initialState, PROJECTION_KEY,
 } from '../src/index.ts'
@@ -66,12 +67,12 @@ describe('wire projection (attentionContext)', () => {
       expect(wire.currentStep).toBe(5)
       expect(wire.strategy.compactRatio).toBe(0.7)
       const b1 = wire.blocks.find(b => b.id === 'B1')!
+      expect(b1).toMatchObject({ from: 2, to: 2 })
       expect(b1.toolCount).toBe(1)
       expect(b1.status).toBe('folded')
       expect(b1.currentTokens).toBe(b1.placeholderTokens)
-      const b2 = wire.blocks.find(b => b.id === 'B2')!
-      expect(b2.status).toBe('unfolded')
-      expect(b2.currentTokens).toBeGreaterThan(200)
+      // Step 1 was kept verbatim: it stays open, not a block.
+      expect(wire.blocks.some(b => b.from === 1)).toBe(false)
       expect(wire.totals.tailTokens).toBeGreaterThan(200)
       expect(def.wire.viewSchema.parse(wire)).toEqual(wire)
     } finally { await ctx.fiber.dispose() }
@@ -101,8 +102,8 @@ describe('human /attention slash command', () => {
       const status = await exec('/attention')
       expect(status.kind).toBe('success')
       expect(status.text).toContain('B1')
-      expect(status.text).toContain('B3')
-      expect(status.text).toContain('unfolded')
+      expect(status.text).toContain('B2')
+      expect(status.text).toContain('open steps 3')
 
       const strat = await exec('/attention strategy')
       expect(strat.kind).toBe('success')
@@ -122,12 +123,14 @@ describe('human /attention slash command', () => {
       expect(paged.text).toContain('Messages 3–')
       expect(service.state(agent.session).blocks['B1']!.recalls).toBe(0)
 
-      // Force-fold unfolded B3 immediately!
-      const folded = await exec('/attention fold B3')
+      // Force-fold open step 3 immediately (it becomes block B3).
+      const folded = await exec('/attention fold 3')
       expect(folded.kind).toBe('success')
       expect(folded.text).toContain('folded immediately')
-      expect(service.state(agent.session).blocks['B3']!.status).toBe('folded')
+      expect(service.state(agent.session).blocks['B3']!).toMatchObject({ from: 3, to: 3, status: 'folded', by: 'user' })
       expect(service.state(agent.session).blocks['B3']!.folded?.trigger).toBe('forced')
+      const notOpen = await exec('/attention fold 1-2')
+      expect(notOpen.kind).toBe('error')
 
       // Unknown subcommand returns usage error.
       const bad = await exec('/attention bogus')
@@ -345,7 +348,9 @@ describe('Auxiliary spend ledger & fork inheritance', () => {
       const parentState = service.state(agent.session)
       expect(parentState.blocks['B1']?.status).toBe('folded')
       expect(parentState.overhead.tidyCalls).toBeGreaterThanOrEqual(1)
-      const forked = (ctx as unknown as { sessions: { fork: (s: typeof agent.session) => typeof agent.session } }).sessions.fork(agent.session)
+      const source = agent.session.readonlyView()
+      const data = await source.fork(SessionId('attention-context-fork'), { at: SessionSeq(source.seq - 1) })
+      const forked = ctx.sessions.prepare(data, { mode: 'create' })
       const childSnap = ctx.sessionProjections.snapshot(forked)
       const wire = childSnap.values.attentionContext!
       expect(wire.inheritance).toMatchObject({ mode: 'fork', throughStep: parentState.steps.length, inheritedBlockCount: 1 })

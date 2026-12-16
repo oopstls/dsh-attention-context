@@ -1,0 +1,7 @@
+[
+ "t18 partial shipment commits only the shipped units",
+ "t18 finishing the shipment by lines or by shipOrder",
+ "t18 partially shipped orders cannot be cancelled",
+ "t18 error codes continue the orders numbering",
+ "t18 shipping is audited"
+]

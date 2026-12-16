@@ -18,8 +18,8 @@ const HELP_TEXT = [
   '  /attention strategy                     Show active partitioning and compaction rules',
   '  /attention show <B#>                    Show summary, kept facts, and activity/changes',
   '  /attention recall <B#> [--deep] [query] Read archived originals (--deep penetrates child blocks)',
-  '  /attention fold <B#> [summary]          Manually fold an unfolded block now',
-  '  /attention tidy                         Trigger a background tidy pass over new steps now',
+  '  /attention fold <B#|N|N-M> [summary]    Manually fold an unfolded block, or open steps N–M, now',
+  '  /attention tidy                         Trigger a background tidy pass over open steps now',
   '  /attention help                         Show this help',
 ].join('\n')
 
@@ -89,9 +89,12 @@ export function registerCommands(ctx: Context, service: AttentionContext): void 
               return { kind: 'success', text }
             }
             case 'fold': {
-              const id = normalizeBlockId(parts[1])
               const customSummary = parts.slice(2).join(' ').trim()
-              const message = service.userFoldBlock(session, id, customSummary.length > 0 ? customSummary : undefined)
+              const summary = customSummary.length > 0 ? customSummary : undefined
+              const range = /^(\d+)(?:[-–](\d+))?$/u.exec(parts[1] ?? '')
+              const message = range !== null
+                ? service.userFoldSteps(session, Number(range[1]), Number(range[2] ?? range[1]), summary)
+                : service.userFoldBlock(session, normalizeBlockId(parts[1]), summary)
               return { kind: 'success', text: message }
             }
             case 'tidy': {

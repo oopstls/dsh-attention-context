@@ -1,0 +1,5 @@
+# Tidy only after 150K tokens of growth, both in-turn and at turn end (point 5: fewer, larger folds).
+- id: attention-context
+  config:
+    tidyEveryTokens: 150000
+    idleTidyTokens: 150000

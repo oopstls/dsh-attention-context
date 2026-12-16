@@ -1,3 +1,0 @@
-- id: attention-context
-  config:
-    idleTidyTokens: 20000

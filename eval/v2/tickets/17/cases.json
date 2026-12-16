@@ -1,0 +1,4 @@
+[
+ "t17 audit appends entries with the store clock",
+ "t17 transfer and setNote are audited, failures are not"
+]

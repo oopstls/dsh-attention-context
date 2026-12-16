@@ -1,0 +1,5 @@
+[
+ "t13 damaged returns are counted in the main warehouse, not restocked",
+ "t13 damaged returns count towards the returned quantity",
+ "t13 stock report shows damaged counts"
+]

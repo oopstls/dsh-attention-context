@@ -1,0 +1,6 @@
+[
+ "t09 small parcel pays the base fee, untaxed",
+ "t09 each started 500 g above 1000 g adds 3.00",
+ "t09 free shipping looks at the amount after discount",
+ "t09 exactly 199.00 ships free"
+]
