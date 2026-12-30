@@ -52,7 +52,9 @@ const NUMBERED = /^\s*(\d+)(?:\t|→|\||:\s|\s{2,})/u
 
 /** Text lines with the numbers a reader sees: the result's own prefixes when it has them, else 1..n. */
 function numbered(text: string): { n: number; line: string }[] {
+  // A terminating newline is not another result line and must not dilute the prefix ratio.
   const lines = text.split('\n')
+  if (lines.at(-1) === '') lines.pop()
   const prefixed = lines.filter(line => NUMBERED.test(line)).length
   const own = lines.length > 0 && prefixed / lines.length >= 0.8
   return lines.map((line, i) => ({ n: own ? Number(NUMBERED.exec(line)?.[1] ?? Number.NaN) : i + 1, line }))
@@ -81,9 +83,20 @@ function byLines(text: string, spec: string): string | undefined {
   if (!m) return undefined
   const a = Number(m[1])
   const b = m[2] === undefined ? a : Number(m[2])
-  if (b < a) return undefined
-  const picked = numbered(text).filter(row => row.n >= a && row.n <= b)
-  return picked.length === 0 ? undefined : picked.map(row => row.line).join('\n')
+  const count = b - a + 1
+  if (!Number.isSafeInteger(a) || !Number.isSafeInteger(b) || count < 1 || count > MAX_QUOTE_LINES) return undefined
+  const picked: string[] = []
+  for (const { n, line } of numbered(text)) {
+    if (n >= a && n <= b) {
+      // Keep checking after the end of the span: a later duplicate makes it ambiguous.
+      if (n !== a + picked.length) return undefined
+      picked.push(line)
+    } else if (picked.length > 0 && picked.length < count) {
+      return undefined
+    }
+  }
+  // Preserve internal CRLFs without leaving half a line break at the end.
+  return picked.length === count ? picked.join('\n').replace(/\r$/u, '') : undefined
 }
 
 function byAnchors(text: string, start: string, end?: string): string | undefined {
